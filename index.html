@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BU USA</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#182a60">
+<meta name="theme-color" content="#182752">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="assets/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
 /* BU USA · tablet app, v2 (30.11.2026)
    Matches the 23.11 deck: light canvas, navy ink, two-tone headlines with a blue second line, navy stage panels.
    Nothing leaves the app: every deck, doc, site and source opens in the in-app viewer (#sheet). */
-:root{--ink:#14224f;--navy:#182a60;--navy2:#243c8a;--blue:#2b6cb8;--blue2:#1f4f99;--ice:#7cc8f0;--red:#c42830;--sky:#469de1;--coral:#fd515a;--green:#94c355;--yellow:#f5c550;
+:root{--ink:#182752;--navy:#182752;--navy2:#253D8E;--blue:#0080C7;--blue2:#006aa6;--ice:#7cc8f0;--red:#FD515A;--sky:#469de1;--coral:#fd515a;--green:#94c355;--yellow:#f5c550;
 --bg:#f4f6fa;--card:#fff;--soft:#e8eef8;--line:#dde3ef;--mute:#5a6482;--r:16px;color-scheme:light}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
@@ -24,7 +24,7 @@ button{cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 .app{display:grid;grid-template-columns:100px minmax(0,1fr);height:100dvh}
 /* rail */
-.rail{background:linear-gradient(180deg,#16285c,#21377f);display:flex;flex-direction:column;gap:2px;padding:14px 8px;overflow-y:auto;scrollbar-width:none}
+.rail{background:linear-gradient(180deg,#182853,#253D8E);display:flex;flex-direction:column;gap:2px;padding:14px 8px;overflow-y:auto;scrollbar-width:none}
 .rail .mk{height:64px;display:grid;place-items:center;margin-bottom:8px}.rail .mk img{height:46px}
 .rail button{background:none;border:0;border-radius:16px;color:#dfe6ff;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:calc(15px*var(--s,1));font-weight:500;line-height:1.15;text-align:center;padding:6px 2px}
 .rail svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -60,7 +60,7 @@ html.int .lockb{background:var(--coral);color:#fff}
 .dots button{width:11px;height:11px;border-radius:50%;border:0;padding:0;background:var(--line)}
 .dots button.on{background:var(--blue);width:28px;border-radius:999px}
 /* type */
-.k{font-size:calc(16px*var(--s,1));font-weight:500;letter-spacing:.08em;color:var(--red);margin:0 0 10px;text-transform:uppercase}
+.k{font-size:calc(17px*var(--s,1));font-weight:600;letter-spacing:.08em;color:var(--red);margin:0 0 10px;text-transform:uppercase}
 .k b{font-weight:500;color:var(--red);margin-inline-end:.35em}
 h2{font-size:clamp(30px,min(4.2vw,7vh),66px);line-height:1.06;margin:0 0 16px;font-weight:300;color:var(--navy);text-wrap:balance;letter-spacing:-.015em}
 h2 .b,h3 .b{color:var(--blue);font-weight:300}
@@ -90,7 +90,7 @@ ul.ticks li{position:relative;padding-inline-start:28px;font-size:calc(22px*var(
 ul.ticks li::before{content:"";position:absolute;inset-inline-start:0;top:.45em;width:12px;height:12px;border-radius:3px;background:var(--blue)}
 /* home */
 .home{padding:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
-.stage{background:linear-gradient(135deg,#16285c 0%,#243c8a 100%);color:#fff}
+.stage{background:linear-gradient(135deg,#182853 0%,#253D8E 100%);color:#fff}
 .home .l{padding:clamp(28px,4vw,60px);display:flex;flex-direction:column}
 .home .l img.lg{height:54px;align-self:flex-start}
 .home .kick{margin:auto 0 0;font-size:calc(17px*var(--s,1));font-weight:500;color:var(--sky);letter-spacing:.04em}
@@ -300,7 +300,7 @@ th{font-size:calc(17px*var(--s,1));color:var(--mute);font-weight:500}
 .bars{display:flex;align-items:flex-end;gap:28px;height:260px;padding:0 12px;border-bottom:2px solid var(--navy)}
 .bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
 .bars span.v{font-size:calc(20px*var(--s,1));color:var(--navy);direction:ltr}
-.bars span.c{width:100%;max-width:70px;background:linear-gradient(180deg,#243c8a,#16285c);border-radius:40px 40px 0 0}
+.bars span.c{width:100%;max-width:70px;background:linear-gradient(180deg,#253D8E,#182853);border-radius:40px 40px 0 0}
 .bars-x{display:flex;gap:28px;padding:6px 12px 0}.bars-x span{flex:1;text-align:center;font-size:calc(16px*var(--s,1));color:var(--mute)}
 .road{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:30px;flex:1;min-height:0}
 .contact{border-radius:16px;background:var(--card);border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:10px}
@@ -393,7 +393,7 @@ return [
  {h:`${lab('02','המודל','The model')}${hd(L('שני מסלולים.','Two paths.'),L('זהות בוגר אחת.','One graduate identity.'))}<p class="lead">${T(M.model.lead)}</p><div class="g2 fill" style="gap:30px">${M.model.paths.map(p=>`<div class="path"><div><img src="${esc(p.img)}" alt=""><span class="onum" style="display:block;margin-top:12px">${p.n}</span></div><div><h3>${T(p.t)}</h3><p class="sub">${T(p.s)}</p><p>${T(p.d)}</p></div></div>`).join('')}</div>`},
  {h:`${lab('03','עדות להשפעה','Evidence of impact')}${hd(T(M.evidence.lead))}<div class="ev4">${M.evidence.items.map(x=>`<div><b>${esc(x[0])}</b><span>${T(x[1])}</span></div>`).join('')}</div>
  <div class="g2 fill" style="margin-top:20px;gap:26px;align-items:start"><div><h3 style="color:var(--navy);font-weight:500">${L('למה BU','Why BU')}</h3><p style="font-size:calc(19px*var(--s,1));line-height:1.55;margin:0">${T(M.evidence.why)}</p></div><div class="qbox"><p>${T(M.evidence.quote)}</p><small>${T(M.evidence.who)}</small><span class="qm" aria-hidden="true">”</span></div></div>`},
- {h:`${lab('04','פרופיל פיננסי','Financial profile')}${hd(L('המדינה נושאת כמעט מחצית.','The state carries nearly half.'),L('הפילנתרופיה מממנת את הליווי.','Philanthropy funds the mentorship.'))}<div class="fin"><div><p class="sm" style="text-align:center;margin:0 0 12px">${T(F.note)}</p><div class="donut"><svg viewBox="0 0 220 220" role="img" aria-label="${T(F.note)}">${arcs}<text x="110" y="104" text-anchor="middle" font-size="20" fill="#182a60" font-family="Heebo">NIS</text><text x="110" y="132" text-anchor="middle" font-size="30" font-weight="300" fill="#182a60" font-family="Heebo">${F.total}M</text></svg><div class="legend">${F.rev.map(r=>`<div><b>${r[0]}%</b> <span class="sm" dir="ltr">NIS ${r[1]}M</span><br><span style="font-size:calc(17px*var(--s,1))"><i style="background:${r[3]}"></i>${T(r[2])}</span></div>`).join('')}</div></div></div><div class="vr"></div>
+ {h:`${lab('04','פרופיל פיננסי','Financial profile')}${hd(L('המדינה נושאת כמעט מחצית.','The state carries nearly half.'),L('הפילנתרופיה מממנת את הליווי.','Philanthropy funds the mentorship.'))}<div class="fin"><div><p class="sm" style="text-align:center;margin:0 0 12px">${T(F.note)}</p><div class="donut"><svg viewBox="0 0 220 220" role="img" aria-label="${T(F.note)}">${arcs}<text x="110" y="104" text-anchor="middle" font-size="20" fill="#182752" font-family="Heebo">NIS</text><text x="110" y="132" text-anchor="middle" font-size="30" font-weight="300" fill="#182752" font-family="Heebo">${F.total}M</text></svg><div class="legend">${F.rev.map(r=>`<div><b>${r[0]}%</b> <span class="sm" dir="ltr">NIS ${r[1]}M</span><br><span style="font-size:calc(17px*var(--s,1))"><i style="background:${r[3]}"></i>${T(r[2])}</span></div>`).join('')}</div></div></div><div class="vr"></div>
  <div><p class="sm" style="text-align:center;margin:0 0 12px">${L('תלמידים במסלול הטכנולוגי','Students in the technology track')}</p><div class="bars" dir="ltr">${F.growth.map(g=>`<div><span class="v">${g[1]===5000?'5,000+':g[1].toLocaleString('en')}</span><span class="c" style="height:${Math.max(4,g[1]/gmax*200)}px"></span></div>`).join('')}</div><div class="bars-x" dir="ltr">${F.growth.map(g=>`<span>${g[0]}</span>`).join('')}</div></div></div>${src}`},
  {h:`<div class="road"><div style="display:flex;flex-direction:column;min-height:0">${lab('05','שותפים ותומכים','Partners and supporters')}<div style="display:grid;gap:14px;margin-bottom:22px">${M.partners.map(p=>`<p style="margin:0;font-size:calc(18.5px*var(--s,1));line-height:1.5"><b style="color:var(--navy)">${T(p[0])}:</b> ${T(p[1])}</p>`).join('')}</div>
  ${lab('06','הדרך ל-2030','The road to 2030')}${hd(T(M.road.t),T(M.road.t2))}<div class="g3">${M.road.items.map(r=>`<div style="border-top:3px solid var(--navy);padding-top:12px"><h3 style="font-size:calc(23px*var(--s,1));color:var(--navy);font-weight:500">${T(r[0])}</h3><p class="sm" style="margin:0">${T(r[1])}</p></div>`).join('')}</div></div>
