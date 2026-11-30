@@ -1,5 +1,5 @@
 // BU USA — offline cache. Bump VERSION whenever content or assets change.
-const VERSION='buusa-2026-11-30g';
+const VERSION='buusa-2026-11-30i';
 const SHELL=['./','index.html','content.json','manifest.webmanifest','assets/vault.json',
  'assets/bu-mark-white.svg','assets/bu-logo-wide.svg','assets/bu-logo-wide-white.svg','assets/icon-192.png','assets/icon-512.png',
  'assets/wall.jpg','assets/screen.jpg','assets/mentor.jpg','assets/coders.jpg','assets/scope.jpg',

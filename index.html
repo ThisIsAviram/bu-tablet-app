@@ -322,6 +322,90 @@ th{font-size:calc(17px*var(--s,1));color:var(--mute);font-weight:500}
 :root{--s:1}
 @media (orientation:portrait) and (min-width:801px){.g4,.g5,.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-height:700px) and (orientation:landscape){.rail button{min-height:48px}.rail button span{font-size:calc(12px*var(--s,1))}}
+
+/* ===== Apple layer · derived to BU language ===== */
+:root{--spring:linear(0,.118,.329,.527,.682,.793,.868,.917,.949,.969,.981,.989,.993,.996,.998,.999,1);
+--spring-b:linear(0,.079,.248,.436,.608,.747,.851,.922,.968,.995,1.009,1.014,1.015,1.013,1.01,1.008,1.005,1.003,1.002,1.001,1);
+--r:22px;--line:rgba(24,39,82,.09);--soft:#EEF1F6;--bg:#F5F6F9;
+--sh1:0 1px 2px rgba(24,39,82,.04),0 4px 14px rgba(24,39,82,.05);
+--sh2:0 2px 6px rgba(24,39,82,.06),0 18px 44px rgba(24,39,82,.12)}
+html{-webkit-tap-highlight-color:transparent;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+body{font-feature-settings:"tnum" 0}
+/* type: size-specific tracking + leading */
+h2{font-weight:300;letter-spacing:-.022em;line-height:1.04}
+h3{font-weight:500;letter-spacing:-.01em}
+.lead{line-height:1.45;letter-spacing:-.003em}
+.onum,.stats b,[style*="font-weight:300"]{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.k{letter-spacing:.06em}
+/* surfaces: borderless cards, layered soft depth, continuous-feel radius */
+.card{border:0;box-shadow:var(--sh1);border-radius:var(--r)}
+.card.stage{box-shadow:0 10px 30px rgba(24,40,83,.25)}
+.leg{border-radius:28px;box-shadow:var(--sh1)}
+/* translucent chrome: header bar + pager pill as materials */
+.bar{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border-bottom:0;box-shadow:0 1px 0 rgba(24,39,82,.06);position:relative;z-index:5}
+.dots{background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 20px rgba(24,39,82,.12)}
+.dots button{transition:width .45s var(--spring),background .2s}
+.dots button[aria-current=true],.dots button.on{width:28px;border-radius:9px}
+/* rail: active pill moves with a spring, icons get SF-like weight */
+.rail button{transition:background .35s var(--spring),color .2s,transform .12s ease-out}
+.rail button svg{stroke-width:1.75}
+/* direct feedback on press (pointer-down), never on release */
+button,.card[onclick],.card[data-go],.leg,[role=button],a.btn{transition:transform .12s ease-out,box-shadow .3s var(--spring)}
+button:active,.leg:active,[role=button]:active,a.btn:active{transform:scale(.97)}
+.card[onclick]:active,.card[data-go]:active{transform:scale(.985)}
+@media (hover:hover){.leg:hover,.card[onclick]:hover{box-shadow:var(--sh2)}}
+/* sheet: materializes with a critically-damped spring from below */
+.sheet.on{animation:shIn .55s var(--spring) both}
+@keyframes shIn{from{opacity:0;transform:translateY(24px) scale(.985);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+/* page content settles in gently */
+.pg>*{animation:pgIn .6s var(--spring) both}
+.pg>*:nth-child(2){animation-delay:.03s}.pg>*:nth-child(3){animation-delay:.06s}.pg>*:nth-child(4){animation-delay:.09s}
+@keyframes pgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* focus ring: system-like, never removed */
+:focus-visible{outline:3px solid rgba(0,128,199,.55);outline-offset:3px;border-radius:12px}
+/* accessibility preferences */
+@media (prefers-reduced-motion:reduce){.sheet.on,.pg>*{animation:shFade .2s ease both!important}@keyframes shFade{from{opacity:0}to{opacity:1}}button:active,.leg:active{transform:none}}
+@media (prefers-reduced-transparency:reduce){.bar,.dots{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-contrast:more){.card{box-shadow:none;border:1px solid #182752}.k{color:#C8202F}}
+
+/* ===== Signature system · BU closure ===== */
+/* 1. brand stripe: the logo's red→blue→sky, a 3px signature on the chrome */
+.bar{background-image:linear-gradient(90deg,#C8202F 0 18%,#0080C7 18% 64%,#7DD3F5 64%);background-size:100% 3px;background-repeat:no-repeat;background-position:top}
+html[dir=rtl] .bar{background-image:linear-gradient(270deg,#C8202F 0 18%,#0080C7 18% 64%,#7DD3F5 64%)}
+/* 2. section label: "01 | LABEL" in coral, thin navy rule to the edge */
+.k,.ib{display:flex;align-items:center;gap:14px}
+.k::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(24,39,82,.18),rgba(24,39,82,0))}
+html[dir=rtl] .k::after{background:linear-gradient(270deg,rgba(24,39,82,.18),rgba(24,39,82,0))}
+.k b{font-weight:700;color:var(--red)}
+/* 3. one large rounded corner — the brand's photo/card signature */
+.card,.leg,.embed,.snap figure,.scard{border-radius:14px;border-end-start-radius:44px}
+.leg{border-end-start-radius:64px}
+.card.stage{border-end-start-radius:56px}
+/* 4. outlined page numeral — quiet wayfinding, large and light */
+.pg{position:relative}
+.pg[data-i]::before{display:none;content:attr(data-i);position:absolute;left:clamp(14px,2vw,34px);bottom:clamp(14px,2vh,26px);font:200 calc(150px*var(--s,1))/.8 Heebo,sans-serif;color:transparent;-webkit-text-stroke:1.2px rgba(0,128,199,.16);letter-spacing:-.04em;pointer-events:none;z-index:0;direction:ltr}
+.pg.flush[data-i]::before,.pg.free[data-i]::before,.pg.home[data-i]::before{display:none}
+.pg>*{position:relative;z-index:1}
+/* 5. ambient depth: a soft ice-blue light in the page corner, not flat grey */
+.pager{background:radial-gradient(1100px 600px at 100% 0%,rgba(125,211,245,.10),transparent 60%),radial-gradient(900px 500px at 0% 100%,rgba(37,61,142,.06),transparent 60%),var(--bg)}
+/* 6. live embeds sit in a framed, lit surface */
+.embed{position:relative;flex:1;min-height:0;overflow:hidden;background:#fff;box-shadow:var(--sh2);outline:1px solid rgba(24,39,82,.06)}
+.embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pg.flush{padding-bottom:clamp(70px,8vh,96px)}
+/* 7. numbers: big, light, blue — the one-pager stat style */
+.big,.stats b,.facts b{font-weight:200;color:var(--blue);letter-spacing:-.03em}
+/* 8. buttons: pill, quiet depth, brand blue */
+.btn{font-weight:600;box-shadow:0 6px 18px rgba(0,128,199,.28),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn.wh{box-shadow:0 6px 18px rgba(0,0,0,.18)}
+/* 9. rail: deep material, active item as a lit chip */
+.rail{background:linear-gradient(180deg,#182853,#253D8E);box-shadow:inset 1px 0 0 rgba(255,255,255,.06)}
+.rail button[aria-current=page]{box-shadow:0 6px 16px rgba(5,12,40,.35)}
+
+.proof{border:0;box-shadow:var(--sh1);border-radius:14px;border-end-start-radius:44px}
+.proof img{object-fit:contain;background:#182853;border-radius:10px;border-start-end-radius:36px}
+.story .who{border-radius:14px;border-end-start-radius:56px}
+.door{border-radius:14px;border-end-start-radius:40px;box-shadow:0 8px 22px rgba(24,39,82,.12)}
+.scard{box-shadow:var(--sh1)}
 </style>
 <script>(function(){function f(){var w=innerWidth,h=innerHeight,r=Math.min(w/1280,h/800);if(w<h)r=Math.min(w/900,h/1200);var v=Math.max(.82,Math.min(1.45,r));if(w<=800)v=Math.max(.85,Math.min(1,w/430));document.documentElement.style.setProperty('--s',v.toFixed(3))}f();addEventListener('resize',f);addEventListener('orientationchange',function(){setTimeout(f,150)})})()</script></head>
 <body>
@@ -457,7 +541,7 @@ return [
  {h:`<p class="k">${L('קבוצות שמגיעות לישראל','Groups visiting Israel')}</p>${hd(L('משעתיים','From two hours'),L('ועד שלושה ימים.','to three days.'))}<div class="g3 fill">${o.visits.map((v,i)=>`<div class="card" style="display:flex;flex-direction:column;gap:12px"><span class="big" style="font-size:calc(60px*var(--s,1))">${i+1}</span><h3 style="font-size:calc(29px*var(--s,1));color:var(--blue)">${T(v.t)}</h3><p style="font-size:calc(22px*var(--s,1))">${T(v.d)}</p></div>`).join('')}</div>`},
  ...(isInt()&&o.say?[{h:`<span class="ib">${L('פנימי','Internal')}</span>${hd(L('מה אומרים','What to say'),L('למי.','to whom.'))}<table><thead><tr><th>${L('קהל','Audience')}</th><th>${L('מובילים עם','Lead with')}</th><th>${L('לא אומרים','Don\'t say')}</th></tr></thead><tbody>${o.say.map(s=>`<tr><td><b>${T(s.a)}</b></td><td>${T(s.lead)}</td><td style="color:var(--coral)">${T(s.no)}</td></tr>`).join('')}</tbody></table>`}]:[])]};
 
-V.deck=()=>{const S=C.deckSlides,F=isInt()?(S.flags||{}):{};const D=(C.deck||[]).filter(d=>!d.internal||isInt());
+V.deck=()=>{if(ONLINE()){const S=C.deckSlides;return [{cls:'flush',h:`<div class="row" style="margin-bottom:16px"><div style="flex:1"><p class="k">${L('המצגת','The deck')}</p>${hd(T(S.title))}</div><button class="btn" data-open="deck">${ico.play}${L('מסך מלא','Full screen')}</button></div><div class="embed"><iframe src="${esc(C.meta.deckLive)}" title="${esc(T(S.title))}" loading="lazy" allow="fullscreen" allowfullscreen sandbox="allow-scripts allow-same-origin allow-presentation allow-popups-to-escape-sandbox"></iframe></div>`}]}const S=C.deckSlides,F=isInt()?(S.flags||{}):{};const D=(C.deck||[]).filter(d=>!d.internal||isInt());
 const body=d=>d.type==='price'?`<table style="margin-top:10px"><tbody>${d.rows.map(r=>`<tr><td>${T(r[0])}</td><td style="text-align:end;white-space:nowrap"><b>${T(r[1])}</b></td></tr>`).join('')}</tbody></table><p class="sm" style="margin-top:auto">${T(d.note)}</p>`
 :d.type==='stats'?`<div class="g2 fill" style="align-items:center"><div style="display:grid;gap:24px">${d.stats.map(s=>`<div><span class="big">${esc(s[0])}</span><p class="sm">${T(s[1])}</p></div>`).join('')}</div><ul class="ticks">${d.pts.map(p=>`<li>${T(p)}</li>`).join('')}</ul></div>`
 :d.type==='four'?`<div class="g4 fill" style="margin-top:12px">${d.four.map(f=>`<div class="step"><h3 style="color:var(--blue);direction:ltr;text-align:start">${esc(f[0])}</h3><p>${T(f[1])}</p></div>`).join('')}</div><p class="sm" style="margin-top:14px">${T(d.note)}</p>`
@@ -482,7 +566,7 @@ return Object.keys(G).map(g=>({g,ps:C.people.filter(p=>p.g===g&&(!p.internal||is
 V.room=()=>{if(!isInt())return [{h:`<div class="sh-msg" style="position:relative;flex:1"><div><h2>${L('החדר הפנימי נעול','The inner room is locked')}</h2><button class="btn" id="openLock">${L('פתיחה בסיסמה','Unlock')}</button></div></div>`}];
 const M=X.meetings,m=M.find(x=>x.id===mtg)||M[0],D=X.content.docs,d=D.find(x=>x.id===doc)||D[0],R=X.transcripts,r=R.find(x=>x.id===tr)||R[0],t=C.trip;
 return [
- {h:`<span class="ib">${L('פנימי · זמין גם בלי רשת','Internal · works offline')}</span>${hd(L('הנסיעה','The New York'),L('לניו יורק.','trip.'))}<div class="g2 fill">${t.days.map(dd=>`<div class="card" style="overflow-y:auto"><h3 style="color:var(--blue)">${T(dd.d)}</h3><ul class="sched">${dd.items.map(i=>`<li><b>${T(i.t)}</b><span>${T(i.w)}</span></li>`).join('')}</ul></div>`).join('')}</div><p class="sm" style="margin-top:10px">${T(t.note)}</p>`},
+ {h:`<span class="ib">${L('פנימי','Internal')}</span>${hd(L('הנסיעה','The New York'),L('לניו יורק.','trip.'))}<div class="g2 fill">${t.days.map(dd=>`<div class="card" style="overflow-y:auto"><h3 style="color:var(--blue)">${T(dd.d)}</h3><ul class="sched">${dd.items.map(i=>`<li><b>${T(i.t)}</b><span>${T(i.w)}</span></li>`).join('')}</ul></div>`).join('')}</div><p class="sm" style="margin-top:10px">${T(t.note)}</p>`},
  {h:`<span class="ib">${L('פנימי','Internal')}</span>${hd(L('כללי','Rules of'),L('החדר.','the room.'))}<ul class="ticks" style="max-width:900px">${t.rules.map(r=>`<li>${T(r)}</li>`).join('')}</ul>`},
  {h:`<div class="row" style="margin-bottom:14px">${M.map(x=>`<button class="chip" style="min-height:46px;padding:0 18px;border:0;font-size:calc(18px*var(--s,1));${x.id===m.id?'background:var(--blue);color:#fff':''}" data-mtg="${x.id}">${esc(x.t)}</button>`).join('')}</div>
 <h2 style="font-size:calc(36px*var(--s,1))">${esc(m.t)}</h2><p class="sm" style="margin:-6px 0 12px">${esc(m.d)} · ${esc(m.who)}</p><p style="font-size:calc(23px*var(--s,1));font-weight:500;margin:0 0 16px">${esc(m.bl)}</p>
@@ -503,14 +587,14 @@ return [{h:`<span class="ib">פנימי · עברית בלבד</span>${hd('מי 
 V.library=()=>[{cls:'free',h:`<p class="k">${L('חומרים','Materials')}</p>${hd(L('הכול נפתח','Everything opens'),L('כאן, בתוך האפליקציה.','right here, in the app.'))}
 <div class="g2 lib" style="align-content:start">${C.library.filter(g=>!g.internal||isInt()).map(g=>`<div><h3>${T(g.g)}</h3>${g.items.filter(i=>!i.internal||isInt()).map(i=>`<button data-open="${esc(i.open)}"><span>${T(i.t)}</span><span class="chip">${T(i.k)}</span></button>`).join('')}</div>`).join('')}</div>`}];
 
-V.site=()=>{const P=C.site.pages||[];const page=x=>{let b='';
+V.site=()=>{if(ONLINE())return [{cls:'flush',h:`<div class="row" style="margin-bottom:16px"><div style="flex:1"><p class="k">bu-tech.org</p>${hd(L('האתר של BU','BU’s website'))}</div><button class="btn" data-open="site:live">${ico.open}${L('מסך מלא','Full screen')}</button></div><div class="embed"><iframe src="${esc(C.site.url)}" title="bu-tech.org" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation"></iframe></div>`}];const P=C.site.pages||[];const page=x=>{let b='';
  if(x.timeline)b+=`<div class="g4" style="margin:8px 0 18px">${x.timeline.map(t=>`<div class="card"><b class="big" style="font-size:calc(40px*var(--s,1))">${esc(t[0])}</b><p class="sm" style="margin-top:8px">${T(t[1])}</p></div>`).join('')}</div><div class="g4">${x.how.map((h,i)=>`<div class="step" style="background:var(--card);border:1px solid var(--line)"><span class="n">${i+1}</span><h3>${T(h[0])}</h3><p class="sm">${T(h[1])}</p></div>`).join('')}</div>`;
  if(x.steps)b+=`<div class="g4 fill" style="margin-top:8px">${x.steps.map((h,i)=>`<div class="card" style="display:flex;flex-direction:column;gap:8px;border-top:8px solid var(--blue)"><span class="ib">${T(h[0])}</span><p style="font-size:calc(21px*var(--s,1))">${T(h[1])}</p></div>`).join('')}</div><div class="card stage" style="border:0;color:#fff;margin-top:14px"><p style="font-size:calc(21px*var(--s,1))">${T(x.note)}</p></div>`;
  if(x.nums)b+=`<div class="g3 fill" style="margin-top:8px;align-items:stretch">${x.nums.map(n=>`<div class="card" style="display:flex;flex-direction:column;justify-content:center"><span class="big">${esc(n[0])}</span><p style="font-size:calc(21px*var(--s,1));margin-top:10px">${T(n[1])}</p></div>`).join('')}</div>`;
  return {cls:x.id==='about'?'free':'',h:`<p class="k">${T(x.k)} · bu-tech.org</p>${hd(T(x.t))}<p class="lead">${T(x.lead)}</p>${b}<p class="src">${L('מקור: bu-tech.org, נכון ל-','Source: bu-tech.org, as of ')}${esc(C.site.asof)}</p>`}};
  return [{cls:'free',h:siteSnap(true)},...P.map(page)]};
 function siteSnap(inView){const s=C.site,S=C.stories.items;return `<div class="snap">${C.stories.photos?`<div class="g3">${C.stories.photos.map(p=>`<figure style="margin:0;position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/2"><img src="${esc(p.src)}" alt="${T(p.c)}" style="width:100%;height:100%;object-fit:cover;display:block"><figcaption class="chip" style="position:absolute;bottom:10px;inset-inline-start:10px;background:rgba(10,20,64,.8);color:#fff">${T(p.c)}</figcaption></figure>`).join('')}</div>`:''}<div class="hero stage"><div><img src="assets/brand/logo-on-dark.png" alt="BU" style="height:64px;margin-bottom:18px"><h2 dir="ltr" style="text-align:start">Be the <span class="b">future you.</span></h2><p>${T(s.about)}</p></div>
-<div style="display:grid;gap:12px">${inView?`<button class="btn wh" data-open="site:live">${ico.open}${L('האתר החי, בתוך האפליקציה','The live site, inside the app')}</button>`:''}<p class="src" style="color:#8e9bd0;margin:0">${L('תקציר שמור של bu-tech.org · נכון ל-','Saved summary of bu-tech.org · as of ')}${esc(s.asof)}</p></div></div>
+<div style="display:grid;gap:12px">${inView?`<button class="btn wh" data-open="site:live">${ico.open}${L('האתר החי, בתוך האפליקציה','The live site, inside the app')}</button>`:''}<p class="src" style="color:#8e9bd0;margin:0">${L('bu-tech.org · נכון ל-','bu-tech.org · as of ')}${esc(s.asof)}</p></div></div>
 <div class="g4 facts">${s.nums.map(n=>`<div class="card"><b>${esc(n[0])}</b><span class="sm">${T(n[1])}</span></div>`).join('')}</div>
 <h3>${L('סיפורים מהאתר','Stories on the site')}</h3><div class="g2">${S.map((x,i)=>`<button class="scard ${x.c}" data-story-full="${esc(x.id)}" style="min-height:130px"><span class="w">${T(x.where)} · ${esc(x.date)}</span><b style="font-size:calc(24px*var(--s,1))">${T(x.name)}</b><p>${T(x.to)}</p></button>`).join('')}</div></div>`}
 
@@ -520,21 +604,22 @@ function openV(o){SH.o=o;SH.ret=document.activeElement;$('#sheet').classList.add
 function closeV(){const b=$('#shB');b.querySelectorAll('video,iframe').forEach(x=>{if(x.tagName==='IFRAME')x.src='about:blank';else x.pause()});b.innerHTML='';$('#sheet').classList.remove('on');SH.o=null;if(SH.ret&&SH.ret.focus)SH.ret.focus()}
 function frame(url){return `<div class="sh-load" id="shL"><div><div class="spin"></div>${L('טוען…','Loading…')}</div></div><iframe src="${esc(url)}" title="${esc(SH.o.title||url)}" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation allow-downloads" allow="fullscreen; autoplay" referrerpolicy="no-referrer-when-downgrade"></iframe>`}
 function blocked(alt){return `<div class="sh-msg"><div class="card"><h3>${L('כאן, בתצוגה של claude.ai, אין הטמעה של אתרים חיצוניים','This claude.ai preview cannot embed outside sites')}</h3><p class="sm" style="margin:8px 0 18px">${L('באפליקציה המותקנת בטאבלט זה נפתח כאן, בתוך החלון. בינתיים: הגרסה השמורה.','In the installed tablet app this opens right here. Meanwhile, the saved version.')}</p>${alt?`<button class="btn" data-mode="${alt}">${L('לגרסה השמורה','Saved version')}</button>`:''}</div></div>`}
+const ONLINE=()=>!framed&&navigator.onLine;
 function live(url,alt){return framed?blocked(alt):navigator.onLine?frame(url):offline(alt)}
 function offline(alt){return `<div class="sh-msg"><div class="card"><h3>${L('אין חיבור לרשת','No connection')}</h3><p class="sm" style="margin:8px 0 18px">${L('הדף הזה נטען מהאינטרנט. ','This page loads from the internet. ')}${alt?L('בינתיים אפשר לעבור לגרסה השמורה.','Meanwhile, switch to the saved version.'):L('נסו שוב כשיש רשת.','Try again when online.')}</p><div class="row" style="justify-content:center">${alt?`<button class="btn" data-mode="${alt}">${L('לגרסה השמורה','Saved version')}</button>`:''}<button class="btn gh" data-mode="retry">${L('לנסות שוב','Retry')}</button></div></div></div>`}
 function drawV(){const o=SH.o,B=$('#shB'),tools=$('#shTools');$('#shXt').textContent=L('סגירה','Close');let h='',tl='';
  const seg=(ms)=>`<div class="seg" role="group">${ms.map(m=>`<button data-mode="${m[0]}" aria-pressed="${o.mode===m[0]}">${m[1]}</button>`).join('')}</div>`;
  if(o.kind==='deck'){const S=C.deckSlides,F=isInt()?(S.flags||{}):{};$('#shT').textContent=T(S.title);
-  tl=seg([['slides',L('שקפים · אופליין','Slides · offline')],['live',L('Canva חי','Live Canva')]]);
+  tl=ONLINE()?'':seg([['slides',L('שקפים','Slides')],['live','Canva']]);if(ONLINE())o.mode='live';
   if(o.mode==='live'){h=live(C.meta.deckLive,'slides')}
   else{const n=o.n||1;tl+=`<span class="cnt" id="shCnt" aria-live="polite">${n} / ${S.n}</span>`;const all=Array.from({length:S.n},(_,i)=>i+1);
    h=`<div class="sl" dir="ltr"><div class="track" id="slT">${all.map(k=>`<div class="one" data-n="${k}"><img src="${S.path.replace('{n}',k)}" alt="${L('שקף','Slide')} ${k}" ${Math.abs(k-n)>2?'loading="lazy"':''} draggable="false"></div>`).join('')}</div><span class="chip warn flag" id="slF" hidden></span><button class="ar pv" data-step="-1" aria-label="${L('הקודם','Previous')}">${arrow}</button><button class="ar nx" data-step="1" aria-label="${L('הבא','Next')}">${arrow}</button>
    <div class="strip">${all.map(k=>`<button data-slide="${k}" aria-label="${k}"><img src="${S.path.replace('{n}',k)}" alt="" loading="lazy" draggable="false"></button>`).join('')}</div></div>`}}
  else if(o.kind==='doc'){const D=(X?X.content.docs:C.docs),d=D.find(x=>x.id===o.id);$('#shT').textContent=d?T(d.t):'';h=d?`<div class="sh-doc"><article class="doc" dir="rtl">${d.img?`<img src="${esc(d.img)}" alt="">`:''}${d.html}</article></div>`:''}
- else if(o.kind==='site'){$('#shT').textContent='bu-tech.org';tl=seg([['snap',L('תקציר · אופליין','Summary · offline')],['live',L('האתר החי','Live site')]]);
+ else if(o.kind==='site'){$('#shT').textContent='bu-tech.org';tl=ONLINE()?'':seg([['snap',L('תקציר','Summary')],['live',L('האתר','Site')]]);if(ONLINE())o.mode='live';
   h=o.mode==='live'?live(o.url||C.site.url,'snap'):`<div class="sh-doc">${siteSnap(false)}</div>`}
  else if(o.kind==='story'){const x=C.stories.items.find(y=>y.id===o.id),F=x.full;$('#shT').textContent=T(x.name)+' · bu-tech.org';
-  tl=seg([['text',L('הכתבה · אופליין','Article · offline')],...(lang==='he'?[['en',L('המקור באנגלית','English original')]]:[]),['live',L('הדף החי','Live page')]]);
+  tl=ONLINE()?seg([['live',L('באתר','On the site')],...(lang==='he'?[['text',L('בעברית','In Hebrew')]]:[])]):seg([['text',L('הכתבה','Article')],...(lang==='he'?[['en','English']]:[])]);
   const paras=o.mode==='en'?F.en:(F[lang]||F.en),dir=o.mode==='en'||lang==='en'?'ltr':'rtl',ttl=o.mode==='en'?F.title.en:T(F.title);
   h=o.mode==='live'?live(x.url,'text'):`<div class="sh-doc"><article class="doc" dir="${dir}" style="font-size:calc(22px*var(--s,1))"><p class="ib">${T(x.where)} · ${esc(x.date)}</p><h2 style="font-size:calc(34px*var(--s,1))">${esc(ttl)}</h2>${paras.map(t=>`<p>${esc(t)}</p>`).join('')}<p class="src">${L('מקור: ','Source: ')}bu-tech.org/stories · ${esc(x.date)}${lang==='he'&&o.mode!=='en'?L(' · תרגום לעברית','')+'':''}</p></article></div>`}
  else{$('#shT').textContent=o.title||o.url;h=live(o.url,null)}
@@ -554,9 +639,9 @@ window.addEventListener('pointerup',e=>{if(!DR)return;const d=DR;DR=null;if(!d.m
  if(d.onEnd)d.onEnd(cur+step);else goSlide(cur+step+1)});
 document.addEventListener('click',e=>{if(noClick){e.stopPropagation();e.preventDefault()}},true);
 function openKey(k){const [a,b]=k.split(':');
- if(a==='deck')return openV({kind:'deck',mode:(b||framed)?'slides':'live',n:+b||1});
+ if(a==='deck')return openV({kind:'deck',mode:ONLINE()?'live':'slides',n:+b||1});
  if(a==='doc')return openV({kind:'doc',id:b});
- if(a==='site')return openV({kind:'site',mode:b==='live'?'live':'snap'});
+ if(a==='site')return openV({kind:'site',mode:ONLINE()||b==='live'?'live':'snap'});
  if(a==='stories'||a==='room'||a==='library')return show(a);}
 
 /* ---------- render ---------- */
@@ -570,7 +655,7 @@ let pg=null,pages=[];
 function render(keep){
  if((view==='room'||view==='intel')&&!isInt())view='home';if(view==='people')view='home';
  rail();chrome();pages=V[view]();const i=Math.min(keep?(idx[view]||0):0,pages.length-1);
- $('#view').innerHTML=`<div class="pager" id="pg">${pages.map(p=>`<section class="pg ${p.cls||''}">${p.h}</section>`).join('')}</div>`+(pages.length>1?`<div class="pnav"><button class="ar pv" aria-label="${L('הקודם','Previous')}">${arrow}</button><div class="dots">${pages.map((_,j)=>`<button data-dot="${j}" aria-label="${j+1}"></button>`).join('')}</div><button class="ar nx" aria-label="${L('הבא','Next')}">${arrow}</button></div>`:'');
+ $('#view').innerHTML=`<div class="pager" id="pg">${pages.map((p,j)=>`<section class="pg ${p.cls||''}" data-i="${String(j+1).padStart(2,'0')}">${p.h}</section>`).join('')}</div>`+(pages.length>1?`<div class="pnav"><button class="ar pv" aria-label="${L('הקודם','Previous')}">${arrow}</button><div class="dots">${pages.map((_,j)=>`<button data-dot="${j}" aria-label="${j+1}"></button>`).join('')}</div><button class="ar nx" aria-label="${L('הבא','Next')}">${arrow}</button></div>`:'');
  pg=$('#pg');goto(i,true);pg.addEventListener('scroll',onScroll,{passive:true});dragScroll(pg,k=>goto(k));
  if(SH.o)drawV();}
 function cur(){return Math.round(Math.abs(pg.scrollLeft)/pg.clientWidth)}
@@ -592,7 +677,7 @@ document.addEventListener('click',e=>{
  if(d.slide){goSlide(+d.slide);return}
  if(d.url){openV({kind:'url',url:d.url,title:d.title});return}
  if(d.open){openKey(d.open);return}
- if(d.storyFull){openV({kind:'story',id:d.storyFull,mode:'text'});return}
+ if(d.storyFull){openV({kind:'story',id:d.storyFull,mode:ONLINE()?'live':'text'});return}
  if(d.story){show('stories',+d.story);return}
  if(d.go){show(d.go);return}
  if(d.lang){lang=d.lang;ls.set('lang',lang);render(true);return}
@@ -616,7 +701,7 @@ document.addEventListener('keydown',e=>{
   return}
  if(e.key==='ArrowRight'||e.key==='ArrowLeft')goto(cur()+(fwd(e.key)?1:-1))});
 // swipe between slides in the viewer
-window.addEventListener('online',()=>{if(SH.o)drawV()});window.addEventListener('offline',()=>{if(SH.o)drawV()});
+window.addEventListener('online',()=>{render(true);if(SH.o)drawV()});window.addEventListener('offline',()=>{render(true);if(SH.o)drawV()});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1).split('-');if(!NAV.some(n=>n[0]===h[0]))return;const i=h[1]?(+h[1]-1):0;if(h[0]!==view){view=h[0];idx[view]=i;render(true)}else if(i!==idx[view])goto(i,true)});
 window.addEventListener('resize',()=>{if(pg)goto(idx[view]||0,true)});
 function clocks(){const f=z=>new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:z}).format(new Date());$('#cNY').textContent=f('America/New_York');$('#cIL').textContent=f('Asia/Jerusalem')}
@@ -644,5 +729,5 @@ fetch('content.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json
 if(!framed&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
-</body>
+<script>document.addEventListener("touchstart",function(){},{passive:true})</script></body>
 </html>
