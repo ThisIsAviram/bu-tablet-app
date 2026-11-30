@@ -8,9 +8,23 @@
 <meta name="theme-color" content="#182752">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="assets/icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preload" href="assets/fonts/plex-hebrew-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/frank-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'BU Sans';font-style:normal;font-weight:200;font-display:swap;src:url(assets/fonts/plex-hebrew-200.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'BU Sans';font-style:normal;font-weight:200;font-display:swap;src:url(assets/fonts/plex-latin-200.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'BU Sans';font-style:normal;font-weight:300;font-display:swap;src:url(assets/fonts/plex-hebrew-300.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'BU Sans';font-style:normal;font-weight:300;font-display:swap;src:url(assets/fonts/plex-latin-300.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'BU Sans';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/plex-hebrew-400.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'BU Sans';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/plex-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'BU Sans';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/plex-hebrew-500.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'BU Sans';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/plex-latin-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'BU Sans';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/plex-hebrew-600.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'BU Sans';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/plex-latin-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'BU Sans';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/plex-hebrew-700.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'BU Sans';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/plex-latin-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'BU Display';font-style:normal;font-weight:300 900;font-display:swap;src:url(assets/fonts/frank-hebrew.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'BU Display';font-style:normal;font-weight:300 900;font-display:swap;src:url(assets/fonts/frank-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
 /* BU USA · tablet app, v2 (30.11.2026)
    Matches the 23.11 deck: light canvas, navy ink, two-tone headlines with a blue second line, navy stage panels.
    Nothing leaves the app: every deck, doc, site and source opens in the in-app viewer (#sheet). */
@@ -18,7 +32,7 @@
 --bg:#f4f6fa;--card:#fff;--soft:#e8eef8;--line:#dde3ef;--mute:#5a6482;--r:16px;color-scheme:light}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:calc(21px*var(--s,1))/1.5 Heebo,system-ui,sans-serif;overflow:hidden;user-select:none}
+body{background:var(--bg);color:var(--ink);font:calc(21px*var(--s,1))/1.5 'BU Sans',system-ui,-apple-system,sans-serif;overflow:hidden;user-select:none}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
@@ -383,7 +397,7 @@ html[dir=rtl] .k::after{background:linear-gradient(270deg,rgba(24,39,82,.18),rgb
 .card.stage{border-end-start-radius:56px}
 /* 4. outlined page numeral — quiet wayfinding, large and light */
 .pg{position:relative}
-.pg[data-i]::before{display:none;content:attr(data-i);position:absolute;left:clamp(14px,2vw,34px);bottom:clamp(14px,2vh,26px);font:200 calc(150px*var(--s,1))/.8 Heebo,sans-serif;color:transparent;-webkit-text-stroke:1.2px rgba(0,128,199,.16);letter-spacing:-.04em;pointer-events:none;z-index:0;direction:ltr}
+.pg[data-i]::before{display:none;content:attr(data-i);position:absolute;left:clamp(14px,2vw,34px);bottom:clamp(14px,2vh,26px);font:200 calc(150px*var(--s,1))/.8 'BU Sans',sans-serif;color:transparent;-webkit-text-stroke:1.2px rgba(0,128,199,.16);letter-spacing:-.04em;pointer-events:none;z-index:0;direction:ltr}
 .pg.flush[data-i]::before,.pg.free[data-i]::before,.pg.home[data-i]::before{display:none}
 .pg>*{position:relative;z-index:1}
 /* 5. ambient depth: a soft ice-blue light in the page corner, not flat grey */
@@ -406,8 +420,106 @@ html[dir=rtl] .k::after{background:linear-gradient(270deg,rgba(24,39,82,.18),rgb
 .story .who{border-radius:14px;border-end-start-radius:56px}
 .door{border-radius:14px;border-end-start-radius:40px;box-shadow:0 8px 22px rgba(24,39,82,.12)}
 .scard{box-shadow:var(--sh1)}
+
+/* ===== Typography · BU Sans (IBM Plex Sans Hebrew) + BU Display (Frank Ruhl Libre) ===== */
+body{font-family:'BU Sans',system-ui,-apple-system,sans-serif;font-feature-settings:"kern"}
+.pg h2,.sheet h2,.who h2{font-family:'BU Display','BU Sans',serif;font-weight:400;letter-spacing:-.012em;line-height:1.08}
+.pg h2 span,.pg h2 em{font-style:normal}
+.big,.onum,.stats b,.facts b{font-family:'BU Sans',sans-serif}
+.lead{font-weight:300}
+h3{font-weight:500}
+.k,.ib,.chip,.btn,.rail{font-family:'BU Sans',sans-serif}
+
+/* ===== Sidebar · iPadOS floating glass ===== */
+.app{grid-template-columns:var(--railw) minmax(0,1fr);background:radial-gradient(900px 700px at 100% 0%,rgba(125,211,245,.18),transparent 60%),radial-gradient(800px 600px at 0% 100%,rgba(37,61,142,.10),transparent 60%),#EEF1F6;--railw:116px}
+.rail{position:relative;margin:12px;margin-inline-end:0;border-radius:30px;padding:14px 10px 16px;gap:4px;
+ background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);
+ box-shadow:0 0 0 1px rgba(255,255,255,.7) inset,0 1px 0 rgba(255,255,255,.9) inset,0 10px 40px rgba(24,39,82,.12),0 1px 3px rgba(24,39,82,.06);overflow-y:auto;overflow-x:hidden}
+.rail .mk{height:auto;display:flex;flex-direction:column;align-items:center;gap:6px;margin:4px 0 14px}
+.rail .mk img{height:40px;filter:drop-shadow(0 3px 8px rgba(24,39,82,.18))}
+.rail .wm{font-size:calc(12px*var(--s,1));letter-spacing:.14em;color:#5a6482;font-weight:500}.rail .wm b{color:var(--navy);font-weight:700}
+.rail .rl{display:flex;flex-direction:column;gap:2px;position:relative;z-index:1}
+.rail button{position:relative;background:none!important;box-shadow:none!important;color:#3b466a;border-radius:18px;min-height:62px;gap:5px;font-size:calc(13.5px*var(--s,1));font-weight:500;padding:8px 4px;transition:color .25s,transform .12s ease-out}
+.rail button svg{width:25px;height:25px;stroke-width:1.7;transition:transform .45s var(--spring-b)}
+.rail button .lb{line-height:1.15}
+.rail button[aria-current=page]{color:var(--blue)!important;font-weight:600}
+.rail button[aria-current=page] svg{stroke-width:2;transform:scale(1.06)}
+@media (hover:hover){.rail button:hover:not([aria-current]){color:var(--navy)}}
+.rail .ind{position:absolute;top:0;z-index:0;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(236,244,252,.95));
+ box-shadow:0 1px 0 #fff inset,0 0 0 1px rgba(0,128,199,.14),0 6px 18px rgba(0,128,199,.16);transition:transform .55s var(--spring),height .3s var(--spring);pointer-events:none;margin-top:var(--railTop,0)}
+.rail hr{border:0;border-top:1px solid rgba(24,39,82,.08);margin:10px 12px 6px}
+.rail .sec{display:block;text-align:center;font-size:calc(11px*var(--s,1));letter-spacing:.12em;color:#8a93ad;font-weight:600;margin-bottom:4px}
+/* wide landscape iPad (13"): expanded sidebar with inline labels */
+@media (min-width:1300px) and (orientation:landscape){
+ .app{--railw:232px}
+ .rail{padding:18px 12px}
+ .rail .mk{flex-direction:row;justify-content:flex-start;padding:0 10px;margin-bottom:18px}
+ .rail .mk img{height:36px}.rail .wm{font-size:calc(15px*var(--s,1));letter-spacing:.08em}
+ .rail button{flex-direction:row;justify-content:flex-start;min-height:52px;gap:14px;padding:0 16px;font-size:calc(17px*var(--s,1));text-align:start}
+ .rail .sec{text-align:start;padding:0 16px}
+}
+/* phone: floating glass tab bar */
+@media (max-width:800px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .rail{margin:0 10px 10px;border-radius:26px;flex-direction:row;padding:6px;overflow-x:auto;overflow-y:hidden}
+ .rail .mk,.rail hr,.rail .sec,.rail .ind{display:none}
+ .rail .rl{flex-direction:row}
+ .rail button{min-width:72px;min-height:56px}
+ .rail button[aria-current=page]{background:rgba(0,128,199,.10)!important}
+}
+@media (prefers-reduced-transparency:reduce){.rail{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+.rail .mk .m2{display:none}.rail .mk .m1{height:44px}
+@media (min-width:1300px) and (orientation:landscape){.rail .mk .m1{display:none}.rail .mk .m2{display:block;height:48px;filter:none}}
+
+/* ===== Projects ===== */
+.pfb{display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 22px}
+.seg2{display:flex;flex-wrap:wrap;gap:6px;padding:5px;border-radius:999px;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 0 0 1px rgba(24,39,82,.06),0 4px 14px rgba(24,39,82,.06)}
+.seg2 button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:none;color:#3b466a;font:500 calc(17px*var(--s,1)) 'BU Sans',sans-serif;transition:background .35s var(--spring),color .2s,box-shadow .35s var(--spring)}
+.seg2 button i{width:9px;height:9px;border-radius:50%;background:var(--tc,#8a93ad)}
+.seg2 button small{font-size:.78em;color:#8a93ad;font-variant-numeric:tabular-nums}
+.seg2 button[aria-pressed=true]{background:#fff;color:var(--navy);font-weight:600;box-shadow:0 1px 0 #fff inset,0 2px 10px rgba(24,39,82,.12)}
+.pjg{display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(270px*var(--s,1)),1fr));gap:18px;transition:opacity .14s,transform .14s}
+.pjg.swap{opacity:0;transform:translateY(6px)}
+.pj{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:#fff;border-radius:14px;border-end-start-radius:40px;overflow:hidden;box-shadow:var(--sh1);transition:transform .12s ease-out,box-shadow .35s var(--spring);animation:pgIn .5s var(--spring) both}
+.pj:active{transform:scale(.97)}
+@media (hover:hover){.pj:hover{box-shadow:var(--sh2)}}
+.pj:focus-visible{outline:3px solid rgba(0,128,199,.55);outline-offset:3px}
+.pi{display:block;aspect-ratio:16/9;overflow:hidden;background:var(--tc);position:relative}
+.pi img{width:100%;height:100%;object-fit:cover;display:block}
+.pi.pg2{background:linear-gradient(135deg,var(--tc),color-mix(in srgb,var(--tc) 55%,#182853));display:grid;place-items:center}
+.pi.pg2 b{font:300 calc(64px*var(--s,1))/1 'BU Display',serif;color:rgba(255,255,255,.92);letter-spacing:-.02em}
+.pm{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:16px 20px 0}
+.pt{font-size:calc(14px*var(--s,1));font-weight:600;letter-spacing:.04em;color:var(--tc)}
+.aw{font-size:calc(13px*var(--s,1));font-weight:600;padding:2px 10px;border-radius:999px;background:#FFF4D6;color:#8a5a00}
+.pn{display:block;padding:6px 20px 0;font:400 calc(27px*var(--s,1))/1.15 'BU Display','BU Sans',serif;color:var(--navy)}
+.pl{display:block;padding:8px 20px 20px;font-size:calc(17.5px*var(--s,1));line-height:1.45;color:#4a5576}
+.pjd img{width:100%;max-height:340px;object-fit:cover;border-radius:14px;border-end-start-radius:44px;margin-bottom:18px}
+.pjd .ib{color:var(--tc)}.pjd h2{font-family:'BU Display',serif;font-weight:400;font-size:calc(46px*var(--s,1));margin:6px 0 10px}
+.pjd h3{margin-top:22px;color:var(--navy)}
+/* ===== AI syllabus ===== */
+.aicov{position:relative;flex:1;border-radius:14px;border-end-start-radius:64px;padding:clamp(28px,4vw,64px);color:#fff;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.aicov .ghost{position:absolute;inset-inline-end:-2%;bottom:-18%;font:200 calc(420px*var(--s,1))/1 'BU Sans',sans-serif;color:transparent;-webkit-text-stroke:1.5px rgba(125,211,245,.22);letter-spacing:-.06em;direction:ltr;pointer-events:none}
+.aicov h2{color:#fff;font-size:clamp(40px,min(5.4vw,8.4vh),88px);max-width:18ch}.aicov h2 span{color:#7DD3F5}
+.aicov .lead{color:rgba(255,255,255,.82);margin-top:18px}
+.aicov .k::after{background:linear-gradient(90deg,rgba(255,255,255,.3),transparent)}
+.aiL{display:flex;gap:clamp(18px,3vw,48px);margin-top:auto;padding-top:28px;flex-wrap:wrap}
+.aiL div{display:flex;flex-direction:column;gap:4px;border-top:1px solid rgba(255,255,255,.25);padding-top:12px;min-width:160px}
+.aiL b{font:200 calc(52px*var(--s,1))/1 'BU Sans',sans-serif;color:#7DD3F5;letter-spacing:-.03em}
+.aiL span{font-size:calc(18px*var(--s,1));color:rgba(255,255,255,.85)}
+.tw{background:#fff;border-radius:14px;border-end-start-radius:40px;box-shadow:var(--sh1);overflow:auto;padding:6px 18px 10px}
+.tb2{display:table;margin:0;font-size:calc(18.5px*var(--s,1))}
+.tb2 th{text-align:start;padding:16px 12px 10px;font-size:calc(14px*var(--s,1));letter-spacing:.06em;color:var(--red);font-weight:600;border-bottom:1px solid rgba(24,39,82,.12)}
+.tb2 td{padding:14px 12px;border-bottom:1px solid rgba(24,39,82,.06);line-height:1.4}
+.tb2 tr:last-child td{border-bottom:0}
+.tb2 td b{color:var(--navy);font-weight:600}
+
+.pi.pg2{background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--tc) 70%,#fff) 0%,var(--tc) 45%,color-mix(in srgb,var(--tc) 50%,#182853) 100%)}
+.pi.pg2::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px}
+.pi.pg2 svg{width:34%;height:auto;fill:none;stroke:rgba(255,255,255,.92);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;position:relative;z-index:1;filter:drop-shadow(0 6px 16px rgba(0,0,0,.18))}
+.aicov .ghost{-webkit-text-stroke-color:rgba(125,211,245,.14)}
 </style>
-<script>(function(){function f(){var w=innerWidth,h=innerHeight,r=Math.min(w/1280,h/800);if(w<h)r=Math.min(w/900,h/1200);var v=Math.max(.82,Math.min(1.45,r));if(w<=800)v=Math.max(.85,Math.min(1,w/430));document.documentElement.style.setProperty('--s',v.toFixed(3))}f();addEventListener('resize',f);addEventListener('orientationchange',function(){setTimeout(f,150)})})()</script></head>
+<script>(function(){function f(){var w=innerWidth,h=innerHeight,r=Math.min(w/1280,h/800);if(w<h)r=Math.min(w/900,h/1200);var v=Math.max(.82,Math.min(1.45,r));if(w<=800)v=Math.max(.85,Math.min(1,w/430));document.documentElement.style.setProperty('--s',v.toFixed(3))}f();addEventListener('resize',function(){f();if(window.rail&&window.view!==undefined){}});addEventListener('orientationchange',function(){setTimeout(f,150)})})()</script></head>
 <body>
 <div class="app">
   <nav class="rail" id="rail" aria-label="BU USA"></nav>
@@ -437,9 +549,9 @@ html[dir=rtl] .k::after{background:linear-gradient(270deg,rgba(24,39,82,.18),rgb
 </div>
 <script>
 {
-const I={pilot:'<path d="M4 6h10M4 12h16M4 18h7"/><circle cx="17" cy="6" r="2"/><circle cx="14" cy="18" r="2"/>',impact:'<path d="M4 19h16M7 16V11M12 16V7M17 16v-3"/>',home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',stories:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h4"/>',doors:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="15" cy="12" r="1"/>',thesis:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',offer:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',deck:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/>',israel:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>',intel:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 11h5M11 8.5v5"/>',people:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.5-3.6 3-5.6 6-5.6s5.5 2 6 5.6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.6c2.6.2 4.3 2 4.8 4.9"/>',room:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',library:'<path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8 12h8M8 16h6"/>',site:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/>'};
+const I={projects:'<rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>',ai:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',pilot:'<path d="M4 6h10M4 12h16M4 18h7"/><circle cx="17" cy="6" r="2"/><circle cx="14" cy="18" r="2"/>',impact:'<path d="M4 19h16M7 16V11M12 16V7M17 16v-3"/>',home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',stories:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h4"/>',doors:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="15" cy="12" r="1"/>',thesis:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',offer:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',deck:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/>',israel:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>',intel:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 11h5M11 8.5v5"/>',people:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.5-3.6 3-5.6 6-5.6s5.5 2 6 5.6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.6c2.6.2 4.3 2 4.8 4.9"/>',room:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',library:'<path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8 12h8M8 16h6"/>',site:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/>'};
 // [id, he, en, gate] gate: 1 = internal only, 2 = Hebrew only, 'hr' = divider
-const NAV=[['home','בית','Home'],['impact','ההשפעה','Impact'],['offer','BU USA','BU USA'],['pilot','המסלולים','Tracks'],['stories','סיפורים','Stories'],['doors','חמש דלתות','Five doors'],['thesis','התזה','Thesis'],['deck','מצגת','Deck'],['israel','ישראל','Israel'],['hr'],['intel','מודיעין','Intel',1],['room','חדר פנימי','Inner room',1],['library','חומרים','Materials'],['site','האתר','Website']];
+const NAV=[['home','בית','Home'],['impact','ההשפעה','Impact'],['offer','BU USA','BU USA'],['pilot','המסלולים','Tracks'],['stories','סיפורים','Stories'],['projects','פרויקטים','Projects'],['doors','חמש דלתות','Five doors'],['thesis','התזה','Thesis'],['ai','AI בסילבוס','AI in syllabi'],['deck','מצגת','Deck'],['israel','ישראל','Israel'],['hr'],['intel','מודיעין','Intel',1],['room','חדר פנימי','Inner room',1],['library','חומרים','Materials'],['site','האתר','Website']];
 let P=null,C=null,X=null,lang='he',view='home',idx={},gal=0,doc='graduate',mtg='yalla',tr='yalla';
 const ls={get:k=>{try{return localStorage.getItem('buusa.'+k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem('buusa.'+k):localStorage.setItem('buusa.'+k,v)}catch(e){}}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -477,7 +589,7 @@ return [
  {h:`${lab('02','המודל','The model')}${hd(L('שני מסלולים.','Two paths.'),L('זהות בוגר אחת.','One graduate identity.'))}<p class="lead">${T(M.model.lead)}</p><div class="g2 fill" style="gap:30px">${M.model.paths.map(p=>`<div class="path"><div><img src="${esc(p.img)}" alt=""><span class="onum" style="display:block;margin-top:12px">${p.n}</span></div><div><h3>${T(p.t)}</h3><p class="sub">${T(p.s)}</p><p>${T(p.d)}</p></div></div>`).join('')}</div>`},
  {h:`${lab('03','עדות להשפעה','Evidence of impact')}${hd(T(M.evidence.lead))}<div class="ev4">${M.evidence.items.map(x=>`<div><b>${esc(x[0])}</b><span>${T(x[1])}</span></div>`).join('')}</div>
  <div class="g2 fill" style="margin-top:20px;gap:26px;align-items:start"><div><h3 style="color:var(--navy);font-weight:500">${L('למה BU','Why BU')}</h3><p style="font-size:calc(19px*var(--s,1));line-height:1.55;margin:0">${T(M.evidence.why)}</p></div><div class="qbox"><p>${T(M.evidence.quote)}</p><small>${T(M.evidence.who)}</small><span class="qm" aria-hidden="true">”</span></div></div>`},
- {h:`${lab('04','פרופיל פיננסי','Financial profile')}${hd(L('המדינה נושאת כמעט מחצית.','The state carries nearly half.'),L('הפילנתרופיה מממנת את הליווי.','Philanthropy funds the mentorship.'))}<div class="fin"><div><p class="sm" style="text-align:center;margin:0 0 12px">${T(F.note)}</p><div class="donut"><svg viewBox="0 0 220 220" role="img" aria-label="${T(F.note)}">${arcs}<text x="110" y="104" text-anchor="middle" font-size="20" fill="#182752" font-family="Heebo">NIS</text><text x="110" y="132" text-anchor="middle" font-size="30" font-weight="300" fill="#182752" font-family="Heebo">${F.total}M</text></svg><div class="legend">${F.rev.map(r=>`<div><b>${r[0]}%</b> <span class="sm" dir="ltr">NIS ${r[1]}M</span><br><span style="font-size:calc(17px*var(--s,1))"><i style="background:${r[3]}"></i>${T(r[2])}</span></div>`).join('')}</div></div></div><div class="vr"></div>
+ {h:`${lab('04','פרופיל פיננסי','Financial profile')}${hd(L('המדינה נושאת כמעט מחצית.','The state carries nearly half.'),L('הפילנתרופיה מממנת את הליווי.','Philanthropy funds the mentorship.'))}<div class="fin"><div><p class="sm" style="text-align:center;margin:0 0 12px">${T(F.note)}</p><div class="donut"><svg viewBox="0 0 220 220" role="img" aria-label="${T(F.note)}">${arcs}<text x="110" y="104" text-anchor="middle" font-size="20" fill="#182752" font-family="'BU Sans'">NIS</text><text x="110" y="132" text-anchor="middle" font-size="30" font-weight="300" fill="#182752" font-family="'BU Sans'">${F.total}M</text></svg><div class="legend">${F.rev.map(r=>`<div><b>${r[0]}%</b> <span class="sm" dir="ltr">NIS ${r[1]}M</span><br><span style="font-size:calc(17px*var(--s,1))"><i style="background:${r[3]}"></i>${T(r[2])}</span></div>`).join('')}</div></div></div><div class="vr"></div>
  <div><p class="sm" style="text-align:center;margin:0 0 12px">${L('תלמידים במסלול הטכנולוגי','Students in the technology track')}</p><div class="bars" dir="ltr">${F.growth.map(g=>`<div><span class="v">${g[1]===5000?'5,000+':g[1].toLocaleString('en')}</span><span class="c" style="height:${Math.max(4,g[1]/gmax*200)}px"></span></div>`).join('')}</div><div class="bars-x" dir="ltr">${F.growth.map(g=>`<span>${g[0]}</span>`).join('')}</div></div></div>${src}`},
  {h:`<div class="road"><div style="display:flex;flex-direction:column;min-height:0">${lab('05','שותפים ותומכים','Partners and supporters')}<div style="display:grid;gap:14px;margin-bottom:22px">${M.partners.map(p=>`<p style="margin:0;font-size:calc(18.5px*var(--s,1));line-height:1.5"><b style="color:var(--navy)">${T(p[0])}:</b> ${T(p[1])}</p>`).join('')}</div>
  ${lab('06','הדרך ל-2030','The road to 2030')}${hd(T(M.road.t),T(M.road.t2))}<div class="g3">${M.road.items.map(r=>`<div style="border-top:3px solid var(--navy);padding-top:12px"><h3 style="font-size:calc(23px*var(--s,1));color:var(--navy);font-weight:500">${T(r[0])}</h3><p class="sm" style="margin:0">${T(r[1])}</p></div>`).join('')}</div></div>
@@ -494,6 +606,26 @@ return [
  ...(isInt()&&I?[{h:`<span class="ib">${L('פנימי · התוכנית העסקית של אמיר','Internal · Amir\'s business plan')}</span>${hd(L('המספרים','The numbers'),L('מאחורי הפיילוט.','behind the pilot.'))}<div class="g3">${I.nums.map(n=>`<div class="card"><b style="font-size:calc(40px*var(--s,1));font-weight:300;color:var(--blue2);direction:ltr;unicode-bidi:isolate">${esc(n[0])}</b><p style="font-size:calc(20px*var(--s,1));color:var(--mute)">${T(n[1])}</p></div>`).join('')}</div>
  <div class="g2" style="margin-top:16px;gap:22px"><div class="card"><h3 style="color:var(--navy)">${L('ציר הזמן ונקודות ההחלטה','Timeline and decision points')}</h3><ul class="sched">${I.timeline.map(t=>`<li style="font-size:calc(20px*var(--s,1))"><b>${T(t[0])}</b><span>${T(t[1])}</span></li>`).join('')}</ul></div>
  <div class="card"><h3 style="color:var(--navy)">${L('מול מי משווים אותנו','What we are compared with')}</h3><ul class="sched">${I.comp.map(t=>`<li style="font-size:calc(20px*var(--s,1))"><b>${esc(t[0])}</b><span>${T(t[1])}</span></li>`).join('')}</ul><h3 style="color:var(--red);margin-top:16px">${L('לאמת לפני הפגישות','Check before the meetings')}</h3><ul style="margin:0;padding-inline-start:22px;font-size:calc(19px*var(--s,1));display:grid;gap:6px">${I.flags.map(x=>`<li>${T(x)}</li>`).join('')}</ul></div></div>`}]:[])]};
+
+const PF={tr:'all',y:'all'};const TRG={ml:'<circle cx="10" cy="14" r="3"/><circle cx="10" cy="34" r="3"/><circle cx="24" cy="10" r="3"/><circle cx="24" cy="24" r="3"/><circle cx="24" cy="38" r="3"/><circle cx="38" cy="24" r="3"/><path d="M13 14l8-3M13 14l8 9M13 34l8-9M13 34l8 3M27 10l8 12M27 24h8M27 38l8-12"/>',maitz:'<path d="M24 6l3.6 10.4L38 20l-10.4 3.6L24 34l-3.6-10.4L10 20l10.4-3.6z"/><path d="M37 31l1.6 4.4L43 37l-4.4 1.6L37 43l-1.6-4.4L31 37l4.4-1.6z"/>',pro:'<path d="M17 14L7 24l10 10M31 14l10 10-10 10M27 10l-6 28"/>',spark:'<rect x="13" y="13" width="22" height="22" rx="3"/><rect x="19" y="19" width="10" height="10" rx="1.5"/><path d="M18 13V7M24 13V7M30 13V7M18 41v-6M24 41v-6M30 41v-6M13 18H7M13 24H7M13 30H7M41 18h-6M41 24h-6M41 30h-6"/>'};const TRC={ml:'#0080C7',maitz:'#FD515A',pro:'#253D8E',spark:'#2BB3A3'};
+function projCards(){const P=C.projects2;const it=P.items.filter(x=>(PF.tr==='all'||x.tr===PF.tr)&&(PF.y==='all'||x.y===+PF.y));
+ return it.length?it.map(x=>`<button class="pj" data-proj="${x.id}" style="--tc:${TRC[x.tr]}">${x.img?`<span class="pi"><img src="${esc(x.img)}" alt="" loading="lazy"></span>`:`<span class="pi pg2"><svg viewBox="0 0 48 48" aria-hidden="true">${TRG[x.tr]}</svg></span>`}<span class="pm"><span class="pt">${T(P.tracks[x.tr])} · ${esc(x.yl)}</span>${x.aw?`<span class="aw">${T(x.aw)}</span>`:''}${isInt()&&x.army?`<span class="chip warn">JCC</span>`:''}</span><b class="pn">${esc(T(x.n))}</b><span class="pl">${T(x.line)}</span></button>`).join(''):`<p class="lead">${L('אין פרויקטים בסינון הזה.','No projects match this filter.')}</p>`}
+function projFilters(){const P=C.projects2,ys=[...new Set(P.items.map(x=>x.y))].sort((a,b)=>b-a),cnt=k=>P.items.filter(x=>x.tr===k).length;
+ return `<div class="pfb"><div class="seg2" role="group" aria-label="${L('מסלול','Track')}"><button data-pf="tr:all" aria-pressed="${PF.tr==='all'}">${L('כל המסלולים','All tracks')}</button>${Object.keys(P.tracks).map(k=>`<button data-pf="tr:${k}" aria-pressed="${PF.tr===k}" style="--tc:${TRC[k]}"><i></i>${T(P.tracks[k])}<small>${cnt(k)}</small></button>`).join('')}</div>
+ <div class="seg2" role="group" aria-label="${L('שנה','Year')}"><button data-pf="y:all" aria-pressed="${PF.y==='all'}">${L('כל השנים','All years')}</button>${ys.map(y=>`<button data-pf="y:${y}" aria-pressed="${PF.y==String(y)}">${y}</button>`).join('')}</div></div>`}
+V.projects=()=>{const P=C.projects2;if(!P)return [];return [{cls:'free',h:`<p class="k">${L('פרויקטים','Projects')}</p>${hd(L('בני נוער בונים.','Teens build.'),L('ללקוחות אמיתיים.','For real clients.'))}<p class="lead">${T(P.lead)}</p><div id="pfB">${projFilters()}</div><div class="pjg" id="pjG">${projCards()}</div><p class="src">${T(P.src)}</p>`}]};
+function projDoc(x){const P=C.projects2;return `<div class="sh-doc"><article class="doc pjd" style="--tc:${TRC[x.tr]}">${x.img?`<img src="${esc(x.img)}" alt="">`:''}<p class="ib">${T(P.tracks[x.tr])} · ${esc(x.yl)}${x.aw?' · '+T(x.aw):''}</p><h2>${esc(T(x.n))}</h2><p class="lead" style="color:var(--ink)">${T(x.line)}</p><h3>${L('הבריף','The brief')}</h3><p>${T(x.brief)}</p><h3>${L('למה זה קשה','Why it was hard')}</h3><p>${T(x.hard)}</p><p class="src">${T(P.src)}</p></article></div>`}
+V.ai=()=>{const A=C.aiSyl;if(!A)return [];const src=`<p class="src">${T(A.src)}</p>`;const tbl=(o)=>`<div class="tw"><table class="tb2"><thead><tr>${o.head.map(h=>`<th>${T(h)}</th>`).join('')}</tr></thead><tbody>${o.rows.map(r=>`<tr>${r.map((c,i)=>`<td>${i===0?'<b>':''}${typeof c==='string'?esc(c):T(c)}${i===0?'</b>':''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+ return [
+ {cls:'flush',h:`<div class="aicov stage"><span class="ghost">AI</span><p class="k" style="color:#7DD3F5">${T(A.cover.k)}</p><h2>${T(A.cover.t)}<br><span>${T(A.cover.t2)}</span></h2><p class="lead">${T(A.cover.lead)}</p><div class="aiL">${A.bottom.cols.map(c=>`<div><b>${esc(c[0])}</b><span>${T(c[1])}</span></div>`).join('')}</div></div>`},
+ {h:`<p class="k"><b>01 |</b>${L('השורה התחתונה','The bottom line')}</p>${hd(T(A.bottom.t),T(A.bottom.t2))}<div class="g3 fill">${A.bottom.cols.map(c=>`<div class="card" style="display:flex;flex-direction:column;gap:10px"><span class="big" style="font-size:calc(64px*var(--s,1))">${esc(c[0])}</span><h3 style="font-size:calc(26px*var(--s,1));color:var(--navy)">${T(c[1])}</h3><p>${T(c[2])}</p></div>`).join('')}</div><div class="card stage" style="margin-top:16px"><p style="font-size:calc(22px*var(--s,1))">${T(A.bottom.note)}</p></div>${src}`},
+ {h:`<p class="k"><b>02 |</b>${L('הגישה שלנו','Our take')}</p>${hd(T(A.take.t),T(A.take.t2))}<div class="g3 fill">${A.take.cols.map((c,i)=>`<div class="card" style="display:flex;flex-direction:column;gap:10px"><span class="onum" style="font-size:calc(64px*var(--s,1))">0${i+1}</span><h3 style="font-size:calc(25px*var(--s,1));color:var(--navy)">${T(c[0])}</h3><p>${T(c[1])}</p></div>`).join('')}</div>${src}`},
+ {h:`<p class="k"><b>03 |</b>${L('שלוש שכבות','Three layers')}</p>${hd(T(A.layers.t),T(A.layers.t2))}${tbl(A.layers)}${src}`},
+ {h:`<p class="k"><b>04 |</b>${L('איפה AI יושב היום','Where AI sits today')}</p>${hd(T(A.ladder.t),T(A.ladder.t2))}${tbl(A.ladder)}${src}`},
+ {h:`<p class="k"><b>05 |</b>Junior AI · ${L('כיתות ח׳–ט׳','Grades 8–9')}</p>${hd(T(A.junior.t),T(A.junior.t2))}<div class="g3 fill"><div class="card"><h3 style="color:var(--navy)">${L('כללי תכנון','Design rules')}</h3><p>${T(A.junior.rules)}</p></div><div class="card"><h3 style="color:var(--navy)">${L('נושאי AI','AI topics')}</h3><div class="row" style="flex-wrap:wrap;gap:8px;margin-top:8px">${A.junior.chips.map(c=>`<span class="chip">${T(c)}</span>`).join('')}</div></div><div class="card stage"><h3 style="color:#fff">${L('משימת מעבדה אמיתית','A real lab task')}</h3><p>${T(A.junior.lab)}</p></div></div>${src}`},
+ {h:`<p class="k"><b>06 |</b>${L('מגמת ML · כיתה י״ב','The ML major · Grade 12')}</p>${hd(T(A.ml.t),T(A.ml.t2))}<div class="g3 fill">${A.ml.units.map((u,i)=>`<div class="card"><span class="onum" style="font-size:calc(48px*var(--s,1))">${i+1}</span><h3 style="color:var(--navy);direction:auto">${typeof u[0]==='string'?esc(u[0]):T(u[0])}</h3><p>${T(u[1])}</p></div>`).join('')}</div><p class="sm" style="margin-top:12px">${T(A.ml.note)}</p>${src}`},
+ {h:`<p class="k"><b>07 |</b>${L('איך מלמדים AI','How we teach AI')}</p>${hd(T(A.how.t),T(A.how.t2))}<div class="g3 fill">${A.how.units.map(u=>`<div class="card"><h3 style="color:var(--navy)">${T(u[0])}</h3><p>${T(u[1])}</p></div>`).join('')}</div>${src}`},
+ ...(isInt()&&A.internal?[{h:`<span class="ib">${L('פנימי · מה אופיר צריך','Internal · what Ofir needs')}</span>${hd(L('התוכן קיים.','The content exists.'),L('צריך להכין אותו לארה״ב.','It still has to be made ready for the US.'))}<div class="g2 fill">${A.internal.notes.map(n=>`<div class="card"><p style="font-size:calc(21px*var(--s,1))">${T(n)}</p></div>`).join('')}</div>`}]:[])]};
 
 V.stories=()=>{const S=C.stories,it=S.items,B=S.brooklyn;
 return [{h:`<p class="k">${L('סיפורי בוגרים','Graduate stories')}</p>${hd(L('אנשים אמיתיים.','Real people.'),L('דרכים אמיתיות.','Real paths.'))}<p class="lead">${T(S.intro)}</p>
@@ -622,6 +754,7 @@ function drawV(){const o=SH.o,B=$('#shB'),tools=$('#shTools');$('#shXt').textCon
   tl=ONLINE()?seg([['live',L('באתר','On the site')],...(lang==='he'?[['text',L('בעברית','In Hebrew')]]:[])]):seg([['text',L('הכתבה','Article')],...(lang==='he'?[['en','English']]:[])]);
   const paras=o.mode==='en'?F.en:(F[lang]||F.en),dir=o.mode==='en'||lang==='en'?'ltr':'rtl',ttl=o.mode==='en'?F.title.en:T(F.title);
   h=o.mode==='live'?live(x.url,'text'):`<div class="sh-doc"><article class="doc" dir="${dir}" style="font-size:calc(22px*var(--s,1))"><p class="ib">${T(x.where)} · ${esc(x.date)}</p><h2 style="font-size:calc(34px*var(--s,1))">${esc(ttl)}</h2>${paras.map(t=>`<p>${esc(t)}</p>`).join('')}<p class="src">${L('מקור: ','Source: ')}bu-tech.org/stories · ${esc(x.date)}${lang==='he'&&o.mode!=='en'?L(' · תרגום לעברית','')+'':''}</p></article></div>`}
+ else if(o.kind==='proj'){const x=C.projects2.items.find(y=>y.id===o.id);$('#shT').textContent=T(x.n);h=projDoc(x)}
  else{$('#shT').textContent=o.title||o.url;h=live(o.url,null)}
  tools.innerHTML=tl;B.innerHTML=h;
  const f=B.querySelector('iframe');if(f)f.addEventListener('load',()=>{const l=$('#shL');if(l)l.remove()},{once:true});
@@ -645,8 +778,13 @@ function openKey(k){const [a,b]=k.split(':');
  if(a==='stories'||a==='room'||a==='library')return show(a);}
 
 /* ---------- render ---------- */
-const TITLES={home:['BU USA','BU USA'],pilot:['המסלולים: פיילוט ניו יורק','Tracks: the NY founding pilot'],impact:['BU · תקציר מנהלים','BU · Executive summary'],stories:['סיפורי בוגרים','Graduate stories'],doors:['חמש דלתות','Five doors'],thesis:['התזה','The thesis'],offer:['BU USA: חשיפה, העמקה, התמחות','BU USA: exposure, deepening, specialization'],deck:['המצגת','The deck'],israel:['חלון לישראל','Israel window'],people:['אנשים','People'],room:['חדר פנימי','Inner room'],intel:['מודיעין ותוכנית לכל פגישה','Intel'],library:['חומרים','Materials'],site:['bu-tech.org','bu-tech.org']};
-function rail(){$('#rail').innerHTML='<div class="mk"><img src="assets/brand/mark.png" alt="BU"></div>'+NAV.filter(n=>n[0]==='hr'||!n[3]||(n[3]===1?isInt():lang==='he')).map(n=>n[0]==='hr'?'<hr>':`<button data-go="${n[0]}" ${view===n[0]?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${I[n[0]]}</svg>${L(n[1],n[2])}</button>`).join('')}
+const TITLES={home:['BU USA','BU USA'],projects:['פרויקטים של בני הנוער','Student projects'],ai:['AI בסילבוסים של ניצנים','AI in the Nitzanim syllabi'],pilot:['המסלולים: פיילוט ניו יורק','Tracks: the NY founding pilot'],impact:['BU · תקציר מנהלים','BU · Executive summary'],stories:['סיפורי בוגרים','Graduate stories'],doors:['חמש דלתות','Five doors'],thesis:['התזה','The thesis'],offer:['BU USA: חשיפה, העמקה, התמחות','BU USA: exposure, deepening, specialization'],deck:['המצגת','The deck'],israel:['חלון לישראל','Israel window'],people:['אנשים','People'],room:['חדר פנימי','Inner room'],intel:['מודיעין ותוכנית לכל פגישה','Intel'],library:['חומרים','Materials'],site:['bu-tech.org','bu-tech.org']};
+let railY=null;function rail(){const R=$('#rail');const items=NAV.filter(n=>n[0]==='hr'||!n[3]||(n[3]===1?isInt():lang==='he'));
+R.innerHTML='<div class="mk"><img class="m1" src="assets/brand/mark-navy.png" alt="BU"><img class="m2" src="assets/brand/logo-on-light.png" alt="BU. Be the Future You."></div><span class="ind" aria-hidden="true"></span><div class="rl">'+items.map(n=>n[0]==='hr'?'<hr>':`<button data-go="${n[0]}" ${view===n[0]?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${I[n[0]]}</svg><span class="lb">${L(n[1],n[2])}</span></button>`).join('')+'</div>';
+ const ind=R.querySelector('.ind'),on=R.querySelector('[aria-current=page]');if(!on){ind.style.opacity=0;return}
+ const rr=R.getBoundingClientRect(),bb=on.getBoundingClientRect(),y=bb.top-rr.top+R.scrollTop,h=bb.height,x=bb.left-rr.left,w=bb.width;ind.style.width=w+'px';ind.style.height=h+'px';ind.style.left=x+'px';
+ if(railY!==null){ind.style.transition='none';ind.style.transform=`translateY(${railY}px)`;ind.offsetWidth;ind.style.transition=''}
+ ind.style.transform=`translateY(${y}px)`;railY=y}
 function chrome(){const h=document.documentElement;h.lang=lang;h.dir=lang==='he'?'rtl':'ltr';h.classList.toggle('int',isInt());
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
  $('#lockb').style.display=lang==='he'?'':'none';$('#lockt').textContent=isInt()?'פנימי · נעילה':'פנימי';$('#lIL').textContent=L('ישראל','Israel');
@@ -677,6 +815,8 @@ document.addEventListener('click',e=>{
  if(d.slide){goSlide(+d.slide);return}
  if(d.url){openV({kind:'url',url:d.url,title:d.title});return}
  if(d.open){openKey(d.open);return}
+ if(d.pf){const [k,v]=d.pf.split(':');PF[k]=v;$('#pfB').innerHTML=projFilters();const g=$('#pjG');g.classList.add('swap');setTimeout(()=>{g.innerHTML=projCards();g.classList.remove('swap')},140);return}
+ if(d.proj){const x=C.projects2.items.find(y=>y.id===d.proj);openV({kind:'proj',id:x.id,title:T(x.n)});return}
  if(d.storyFull){openV({kind:'story',id:d.storyFull,mode:ONLINE()?'live':'text'});return}
  if(d.story){show('stories',+d.story);return}
  if(d.go){show(d.go);return}
@@ -701,6 +841,7 @@ document.addEventListener('keydown',e=>{
   return}
  if(e.key==='ArrowRight'||e.key==='ArrowLeft')goto(cur()+(fwd(e.key)?1:-1))});
 // swipe between slides in the viewer
+window.addEventListener('resize',()=>{clearTimeout(window.__rt);window.__rt=setTimeout(()=>{railY=null;rail()},120)});
 window.addEventListener('online',()=>{render(true);if(SH.o)drawV()});window.addEventListener('offline',()=>{render(true);if(SH.o)drawV()});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1).split('-');if(!NAV.some(n=>n[0]===h[0]))return;const i=h[1]?(+h[1]-1):0;if(h[0]!==view){view=h[0];idx[view]=i;render(true)}else if(i!==idx[view])goto(i,true)});
 window.addEventListener('resize',()=>{if(pg)goto(idx[view]||0,true)});
