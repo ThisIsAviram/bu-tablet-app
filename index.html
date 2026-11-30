@@ -518,6 +518,16 @@ h3{font-weight:500}
 .pi.pg2::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px}
 .pi.pg2 svg{width:34%;height:auto;fill:none;stroke:rgba(255,255,255,.92);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;position:relative;z-index:1;filter:drop-shadow(0 6px 16px rgba(0,0,0,.18))}
 .aicov .ghost{-webkit-text-stroke-color:rgba(125,211,245,.14)}
+
+.offc{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:0;border-radius:999px;font:500 calc(14px*var(--s,1)) 'BU Sans',sans-serif;background:rgba(24,39,82,.05);color:#3b466a;white-space:nowrap}
+.offc i{width:8px;height:8px;border-radius:50%;background:#8a93ad}
+.offc.ok i{background:#22a06b;box-shadow:0 0 0 4px rgba(34,160,107,.15)}
+.offc.dl i{background:#0080C7;animation:pulse 1.4s ease-in-out infinite}
+.offc.sv{background:#FFF4D6;color:#8a5a00}.offc.sv i{background:#e5a100}
+@keyframes pulse{50%{opacity:.35}}
+.slow{position:absolute;inset:0;display:grid;place-items:center;background:rgba(245,246,249,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:3;padding:20px;text-align:center}
+.slow .card{max-width:520px}
+@media(max-width:800px){.offc{display:none}}
 </style>
 <script>(function(){function f(){var w=innerWidth,h=innerHeight,r=Math.min(w/1280,h/800);if(w<h)r=Math.min(w/900,h/1200);var v=Math.max(.82,Math.min(1.45,r));if(w<=800)v=Math.max(.85,Math.min(1,w/430));document.documentElement.style.setProperty('--s',v.toFixed(3))}f();addEventListener('resize',function(){f();if(window.rail&&window.view!==undefined){}});addEventListener('orientationchange',function(){setTimeout(f,150)})})()</script></head>
 <body>
@@ -527,7 +537,7 @@ h3{font-weight:500}
     <header class="bar">
       <h1 id="vt">BU USA</h1>
       <div class="clk" aria-label="Clocks"><span><span id="lNY">NYC</span> <b id="cNY">--:--</b></span><span><span id="lIL">ישראל</span> <b id="cIL">--:--</b></span></div>
-      <div class="seg" role="group" aria-label="Language"><button data-lang="he">עב</button><button data-lang="en">EN</button></div>
+      <button class="offc" id="offc" hidden></button><div class="seg" role="group" aria-label="Language"><button data-lang="he">עב</button><button data-lang="en">EN</button></div>
       <button class="lockb" id="lockb"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="lockt">פנימי</span></button>
     </header>
     <div id="view"></div>
@@ -696,25 +706,25 @@ return Object.keys(G).map(g=>({g,ps:C.people.filter(p=>p.g===g&&(!p.internal||is
 <div class="g3 fill" style="align-content:start">${x.ps.map(p=>`<div class="card"><div class="av" style="--c:${col[p.g]}">${esc(p.name.trim()[0])}</div><h3>${esc(p.name)}</h3><p class="sm" style="margin-bottom:10px">${T(p.org)}</p><p>${T(p.why)}</p>${isInt()&&p.next?`<p class="nx2"><span class="ib">${L('הצעד הבא','Next')}</span><br>${T(p.next)}</p>`:''}</div>`).join('')}</div>`}))};
 
 V.room=()=>{if(!isInt())return [{h:`<div class="sh-msg" style="position:relative;flex:1"><div><h2>${L('החדר הפנימי נעול','The inner room is locked')}</h2><button class="btn" id="openLock">${L('פתיחה בסיסמה','Unlock')}</button></div></div>`}];
-const M=X.meetings,m=M.find(x=>x.id===mtg)||M[0],D=X.content.docs,d=D.find(x=>x.id===doc)||D[0],R=X.transcripts,r=R.find(x=>x.id===tr)||R[0],t=C.trip;
+const M=(lang==='en'&&X.meetings_en)?X.meetings_en:X.meetings,m=M.find(x=>x.id===mtg)||M[0],D=X.content.docs,d=D.find(x=>x.id===doc)||D[0],R=X.transcripts,r=R.find(x=>x.id===tr)||R[0],t=C.trip;
 return [
  {h:`<span class="ib">${L('פנימי','Internal')}</span>${hd(L('הנסיעה','The New York'),L('לניו יורק.','trip.'))}<div class="g2 fill">${t.days.map(dd=>`<div class="card" style="overflow-y:auto"><h3 style="color:var(--blue)">${T(dd.d)}</h3><ul class="sched">${dd.items.map(i=>`<li><b>${T(i.t)}</b><span>${T(i.w)}</span></li>`).join('')}</ul></div>`).join('')}</div><p class="sm" style="margin-top:10px">${T(t.note)}</p>`},
  {h:`<span class="ib">${L('פנימי','Internal')}</span>${hd(L('כללי','Rules of'),L('החדר.','the room.'))}<ul class="ticks" style="max-width:900px">${t.rules.map(r=>`<li>${T(r)}</li>`).join('')}</ul>`},
  {h:`<div class="row" style="margin-bottom:14px">${M.map(x=>`<button class="chip" style="min-height:46px;padding:0 18px;border:0;font-size:calc(18px*var(--s,1));${x.id===m.id?'background:var(--blue);color:#fff':''}" data-mtg="${x.id}">${esc(x.t)}</button>`).join('')}</div>
 <h2 style="font-size:calc(36px*var(--s,1))">${esc(m.t)}</h2><p class="sm" style="margin:-6px 0 12px">${esc(m.d)} · ${esc(m.who)}</p><p style="font-size:calc(23px*var(--s,1));font-weight:500;margin:0 0 16px">${esc(m.bl)}</p>
 <div class="mt"><div class="col"><span class="ib">${L('מה למדנו','What we learned')}</span><ul style="margin-top:10px">${m.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div><div class="col"><span class="ib">${L('הצעדים הבאים','Next steps')}</span><ul style="margin-top:10px">${m.next.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div></div>`},
- {h:`<div class="reader"><nav>${D.map(x=>`<button data-doc="${x.id}" aria-pressed="${x.id===d.id}">${T(x.t)}</button>`).join('')}</nav><article class="doc" dir="rtl"><h2>${T(d.t)}</h2>${d.img?`<img src="${esc(d.img)}" alt="">`:''}${d.html}</article></div>`},
- {h:`<div class="reader"><nav><span class="ib">${L('תמלולים מלאים','Full transcripts')}</span>${R.map(x=>`<button data-tr="${x.id}" aria-pressed="${x.id===r.id}">${esc(x.t)}</button>`).join('')}<p class="sm">${L('נוקו משיחות צד. התמלול אוטומטי.','Side talk removed. Automatic transcription.')}</p></nav><article class="doc" dir="${r.dir}">${r.html}</article></div>`}]};
+ {h:`<div class="reader"><nav>${D.map(x=>`<button data-doc="${x.id}" aria-pressed="${x.id===d.id}">${T(x.t)}</button>`).join('')}</nav><article class="doc" dir="${lang==='en'&&d.html_en?'ltr':'rtl'}"><h2>${T(d.t)}</h2>${d.img?`<img src="${esc(d.img)}" alt="">`:''}${lang==='en'&&!d.html_en?`<p class="chip warn" style="margin-bottom:12px">Hebrew original · English version in progress</p>`:''}${lang==='en'&&d.html_en?d.html_en:d.html}</article></div>`},
+ {h:`<div class="reader"><nav><span class="ib">${L('תמלולים מלאים','Full transcripts')}</span>${R.map(x=>`<button data-tr="${x.id}" aria-pressed="${x.id===r.id}">${esc(x.t)}</button>`).join('')}<p class="sm">${L('נוקו משיחות צד. התמלול אוטומטי.','Side talk removed. Automatic transcription, kept in the original language.')}</p></nav><article class="doc" dir="${r.dir}">${r.html}</article></div>`}]};
 
-V.intel=()=>{const N=X.content.intel,M=N.meetings,tag={'עובדה':'t-fact','אות':'t-sig','הסקה':'t-inf','לא ידוע':'t-unk'};
+V.intel=()=>{const N=(lang==='en'&&X.content.intel_en)?X.content.intel_en:X.content.intel,M=N.meetings,tag={'עובדה':'t-fact','אות':'t-sig','הסקה':'t-inf','לא ידוע':'t-unk','Fact':'t-fact','Signal':'t-sig','Inference':'t-inf','Unknown':'t-unk'};
 const host=s=>{try{return new URL(s).hostname.replace('www.','')}catch(e){return s}};
-return [{h:`<span class="ib">פנימי · עברית בלבד</span>${hd('מי פוגשים,','ומה רוצים מכל פגישה.')}<p class="sm" style="margin:-4px 0 16px">${esc(N.legend)}</p>
+return [{h:`<span class="ib">${L('פנימי','Internal')}</span>${hd(L('מי פוגשים,','Who we meet,'),L('ומה רוצים מכל פגישה.','and what we want from each meeting.'))}<p class="sm" style="margin:-4px 0 16px">${esc(N.legend)}</p>
 <div class="g4 fill" style="grid-auto-rows:1fr">${M.map((m,i)=>`<button class="card ibtn" data-page="${i+1}"><span class="ib">${esc(m.when)}</span><h3 style="margin-top:6px">${esc(m.t)}</h3><p class="sm">${esc(m.goal)}</p></button>`).join('')}</div>`},
 ...M.map(m=>({h:`<div class="row" style="align-items:baseline"><h2 style="margin:0 0 6px">${esc(m.t)}</h2><span class="ib">${esc(m.when)}</span></div>
 <div class="mt"><div class="col">${m.who.map(w=>`<h3 style="margin-bottom:2px">${esc(w.n)}</h3><p class="sm" style="margin:0 0 10px">${esc(w.r)}</p><ul class="facts-l">${w.facts.map(f=>`<li><span class="chip ${tag[f[0]]||''}">${esc(f[0])}</span> ${esc(f[1])}</li>`).join('')}</ul>${w.src.length?`<div class="srcs">${w.src.map(s=>`<button data-url="${esc(s)}" data-title="${esc(host(s))}">${esc(host(s))}</button>`).join('')}</div>`:''}`).join('<hr>')}</div>
-<div class="col plan"><span class="ib">מטרה</span><p class="pl">${esc(m.goal)}</p><span class="ib">הבקשה</span><p class="pl">${esc(m.ask)}</p>
-<span class="ib">משפט פתיחה</span><p class="openl" dir="ltr">${esc(m.open)}</p>
-<span class="ib">להוביל עם</span><ul>${m.lead.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><span class="ib" style="color:var(--mute)">להימנע</span><ul>${m.avoid.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`}))]};
+<div class="col plan"><span class="ib">${L('מטרה','Goal')}</span><p class="pl">${esc(m.goal)}</p><span class="ib">${L('הבקשה','The ask')}</span><p class="pl">${esc(m.ask)}</p>
+<span class="ib">${L('משפט פתיחה','Opening line')}</span><p class="openl" dir="ltr">${esc(m.open)}</p>
+<span class="ib">${L('להוביל עם','Lead with')}</span><ul>${m.lead.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><span class="ib" style="color:var(--mute)">${L('להימנע','Avoid')}</span><ul>${m.avoid.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`}))]};
 
 V.library=()=>[{cls:'free',h:`<p class="k">${L('חומרים','Materials')}</p>${hd(L('הכול נפתח','Everything opens'),L('כאן, בתוך האפליקציה.','right here, in the app.'))}
 <div class="g2 lib" style="align-content:start">${C.library.filter(g=>!g.internal||isInt()).map(g=>`<div><h3>${T(g.g)}</h3>${g.items.filter(i=>!i.internal||isInt()).map(i=>`<button data-open="${esc(i.open)}"><span>${T(i.t)}</span><span class="chip">${T(i.k)}</span></button>`).join('')}</div>`).join('')}</div>`}];
@@ -736,8 +746,11 @@ function openV(o){SH.o=o;SH.ret=document.activeElement;$('#sheet').classList.add
 function closeV(){const b=$('#shB');b.querySelectorAll('video,iframe').forEach(x=>{if(x.tagName==='IFRAME')x.src='about:blank';else x.pause()});b.innerHTML='';$('#sheet').classList.remove('on');SH.o=null;if(SH.ret&&SH.ret.focus)SH.ret.focus()}
 function frame(url){return `<div class="sh-load" id="shL"><div><div class="spin"></div>${L('טוען…','Loading…')}</div></div><iframe src="${esc(url)}" title="${esc(SH.o.title||url)}" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation allow-downloads" allow="fullscreen; autoplay" referrerpolicy="no-referrer-when-downgrade"></iframe>`}
 function blocked(alt){return `<div class="sh-msg"><div class="card"><h3>${L('כאן, בתצוגה של claude.ai, אין הטמעה של אתרים חיצוניים','This claude.ai preview cannot embed outside sites')}</h3><p class="sm" style="margin:8px 0 18px">${L('באפליקציה המותקנת בטאבלט זה נפתח כאן, בתוך החלון. בינתיים: הגרסה השמורה.','In the installed tablet app this opens right here. Meanwhile, the saved version.')}</p>${alt?`<button class="btn" data-mode="${alt}">${L('לגרסה השמורה','Saved version')}</button>`:''}</div></div>`}
-const ONLINE=()=>!framed&&navigator.onLine;
-function live(url,alt){return framed?blocked(alt):navigator.onLine?frame(url):offline(alt)}
+let SAVED=false;const WEAK=()=>{const c=navigator.connection;return !!c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||'')||(c.downlink>0&&c.downlink<0.6))};
+const ONLINE=()=>!framed&&navigator.onLine&&!SAVED&&!WEAK();
+function slowGuard(root,alt){const f=root&&root.querySelector('iframe');if(!f)return;let ok=false;f.addEventListener('load',()=>{ok=true},{once:true});
+ setTimeout(()=>{if(ok||!document.body.contains(f))return;const box=document.createElement('div');box.className='slow';box.innerHTML=`<div class="card"><h3>${L('החיבור איטי','Slow connection')}</h3><p class="sm">${L('הגרסה החיה לא נטענת. אפשר להמשיך עם הגרסה השמורה במכשיר.','The live version isn’t loading. Continue with the copy saved on this device.')}</p><div class="row" style="justify-content:center;margin-top:12px"><button class="btn" data-saved="1">${L('לגרסה השמורה','Use the saved copy')}</button><button class="btn gh" data-wait="1">${L('להמשיך לחכות','Keep waiting')}</button></div></div>`;(f.parentElement).appendChild(box)},9000)}
+function live(url,alt){SH.alt=alt;return framed?blocked(alt):navigator.onLine?frame(url):offline(alt)}
 function offline(alt){return `<div class="sh-msg"><div class="card"><h3>${L('אין חיבור לרשת','No connection')}</h3><p class="sm" style="margin:8px 0 18px">${L('הדף הזה נטען מהאינטרנט. ','This page loads from the internet. ')}${alt?L('בינתיים אפשר לעבור לגרסה השמורה.','Meanwhile, switch to the saved version.'):L('נסו שוב כשיש רשת.','Try again when online.')}</p><div class="row" style="justify-content:center">${alt?`<button class="btn" data-mode="${alt}">${L('לגרסה השמורה','Saved version')}</button>`:''}<button class="btn gh" data-mode="retry">${L('לנסות שוב','Retry')}</button></div></div></div>`}
 function drawV(){const o=SH.o,B=$('#shB'),tools=$('#shTools');$('#shXt').textContent=L('סגירה','Close');let h='',tl='';
  const seg=(ms)=>`<div class="seg" role="group">${ms.map(m=>`<button data-mode="${m[0]}" aria-pressed="${o.mode===m[0]}">${m[1]}</button>`).join('')}</div>`;
@@ -757,7 +770,7 @@ function drawV(){const o=SH.o,B=$('#shB'),tools=$('#shTools');$('#shXt').textCon
  else if(o.kind==='proj'){const x=C.projects2.items.find(y=>y.id===o.id);$('#shT').textContent=T(x.n);h=projDoc(x)}
  else{$('#shT').textContent=o.title||o.url;h=live(o.url,null)}
  tools.innerHTML=tl;B.innerHTML=h;
- const f=B.querySelector('iframe');if(f)f.addEventListener('load',()=>{const l=$('#shL');if(l)l.remove()},{once:true});
+ const f=B.querySelector('iframe');if(f){f.addEventListener('load',()=>{const l=$('#shL');if(l)l.remove()},{once:true});if(SH.alt)slowGuard(B,SH.alt)}
  const t=B.querySelector('#slT');if(t){goSlide(o.n||1,true);let tm=null;t.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{const k=Math.round(t.scrollLeft/t.clientWidth)+1;if(k!==SH.o.n)markSlide(k)},80)},{passive:true});dragScroll(t)}}
 function markSlide(n){const S=C.deckSlides,F=isInt()?(S.flags||{}):{};SH.o.n=n;const c=$('#shCnt');if(c)c.textContent=n+' / '+S.n;
  document.querySelectorAll('.sl .strip button').forEach(b=>b.classList.toggle('on',+b.dataset.slide===n));const on=$('.sl .strip .on');if(on)on.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
@@ -787,12 +800,12 @@ R.innerHTML='<div class="mk"><img class="m1" src="assets/brand/mark-navy.png" al
  ind.style.transform=`translateY(${y}px)`;railY=y}
 function chrome(){const h=document.documentElement;h.lang=lang;h.dir=lang==='he'?'rtl':'ltr';h.classList.toggle('int',isInt());
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
- $('#lockb').style.display=lang==='he'?'':'none';$('#lockt').textContent=isInt()?'פנימי · נעילה':'פנימי';$('#lIL').textContent=L('ישראל','Israel');
+ $('#lockb').style.display=lang==='he'?'':'none';$('#lockt').textContent=isInt()?L('פנימי · נעילה','Internal · lock'):L('פנימי','Internal');$('#lIL').textContent=L('ישראל','Israel');
  $('#vt').innerHTML=L(...TITLES[view])+(isInt()?' <small>פנימי</small>':'');}
 let pg=null,pages=[];
 function render(keep){
  if((view==='room'||view==='intel')&&!isInt())view='home';if(view==='people')view='home';
- rail();chrome();pages=V[view]();const i=Math.min(keep?(idx[view]||0):0,pages.length-1);
+ setTimeout(()=>document.querySelectorAll('.embed').forEach(e=>slowGuard(e,'saved')),0);rail();chrome();pages=V[view]();const i=Math.min(keep?(idx[view]||0):0,pages.length-1);
  $('#view').innerHTML=`<div class="pager" id="pg">${pages.map((p,j)=>`<section class="pg ${p.cls||''}" data-i="${String(j+1).padStart(2,'0')}">${p.h}</section>`).join('')}</div>`+(pages.length>1?`<div class="pnav"><button class="ar pv" aria-label="${L('הקודם','Previous')}">${arrow}</button><div class="dots">${pages.map((_,j)=>`<button data-dot="${j}" aria-label="${j+1}"></button>`).join('')}</div><button class="ar nx" aria-label="${L('הבא','Next')}">${arrow}</button></div>`:'');
  pg=$('#pg');goto(i,true);pg.addEventListener('scroll',onScroll,{passive:true});dragScroll(pg,k=>goto(k));
  if(SH.o)drawV();}
@@ -815,6 +828,9 @@ document.addEventListener('click',e=>{
  if(d.slide){goSlide(+d.slide);return}
  if(d.url){openV({kind:'url',url:d.url,title:d.title});return}
  if(d.open){openKey(d.open);return}
+ if(d.saved){SAVED=true;offChip();render(true);if(SH.o){SH.o.mode=SH.alt||SH.o.mode;if(SH.o.kind==='deck')SH.o.mode='slides';if(SH.o.kind==='site')SH.o.mode='snap';if(SH.o.kind==='story')SH.o.mode='text';drawV()}return}
+ if(d.wait){t.closest('.slow').remove();return}
+ if(d.live){SAVED=false;offChip();render(true);return}
  if(d.pf){const [k,v]=d.pf.split(':');PF[k]=v;$('#pfB').innerHTML=projFilters();const g=$('#pjG');g.classList.add('swap');setTimeout(()=>{g.innerHTML=projCards();g.classList.remove('swap')},140);return}
  if(d.proj){const x=C.projects2.items.find(y=>y.id===d.proj);openV({kind:'proj',id:x.id,title:T(x.n)});return}
  if(d.storyFull){openV({kind:'story',id:d.storyFull,mode:ONLINE()?'live':'text'});return}
@@ -867,7 +883,18 @@ lang=ls.get('lang')||'he';
 fetch('content.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(async j=>{P=C=j;const k=ls.get('k');if(k){try{await unlock(k)}catch(e){ls.set('k',null)}}
  const h=location.hash.slice(1).split('-');const v=NAV.some(n=>n[0]===h[0])?h[0]:(ls.get('view')||'home');view=v;idx[v]=h[1]?(+h[1]-1):0;render(true)})
  .catch(()=>{$('#view').innerHTML=`<div class="pg"><h2>${L('התוכן לא נטען','Content did not load')}</h2><p class="lead">content.json</p></div>`});
-if(!framed&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+let OFF={n:0,total:0};
+function offChip(){const c=$('#offc');if(!c||framed)return;c.hidden=false;
+ if(SAVED){c.className='offc sv';c.dataset.live='1';c.innerHTML=`<i></i>${L('מצב שמור · לחזור לחי','Saved mode · go live')}`;return}
+ delete c.dataset.live;const p=OFF.total?Math.round(OFF.n/OFF.total*100):0;
+ if(!navigator.onLine){c.className='offc ok';c.innerHTML=`<i></i>${L('ללא רשת · הכול שמור','Offline · all saved')}`;if(p<100)c.innerHTML=`<i></i>${L('ללא רשת','Offline')} · ${p}%`;return}
+ if(p>=100){c.className='offc ok';c.innerHTML=`<i></i>${L('זמין ללא רשת','Available offline')}`}else{c.className='offc dl';c.innerHTML=`<i></i>${L('שומר במכשיר','Saving to device')} ${p}%`}}
+if(!framed&&'serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});
+ navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='offline'){OFF=e.data;offChip()}});
+ navigator.serviceWorker.ready.then(r=>{r.active&&r.active.postMessage('status');r.active&&r.active.postMessage('fill');setInterval(()=>{if(OFF.n<OFF.total&&r.active)r.active.postMessage('status')},4000)});
+ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+ window.addEventListener('online',offChip);window.addEventListener('offline',offChip);
+ if(navigator.connection)navigator.connection.addEventListener('change',()=>render(true))}
 }
 </script>
 <script>document.addEventListener("touchstart",function(){},{passive:true})</script></body>
