@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BU USA</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#182a60">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* BU USA · tablet app, v2 (30.11.2026)
+   Matches the 23.11 deck: light canvas, navy ink, two-tone headlines with a blue second line, navy stage panels.
+   Nothing leaves the app: every deck, doc, site and source opens in the in-app viewer (#sheet). */
+:root{--ink:#14224f;--navy:#182a60;--navy2:#243c8a;--blue:#2b6cb8;--blue2:#1f4f99;--ice:#7cc8f0;--red:#c42830;--sky:#469de1;--coral:#fd515a;--green:#94c355;--yellow:#f5c550;
+--bg:#f4f6fa;--card:#fff;--soft:#e8eef8;--line:#dde3ef;--mute:#5a6482;--r:16px;color-scheme:light}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:calc(21px*var(--s,1))/1.5 Heebo,system-ui,sans-serif;overflow:hidden;user-select:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.app{display:grid;grid-template-columns:100px minmax(0,1fr);height:100dvh}
+/* rail */
+.rail{background:linear-gradient(180deg,#16285c,#21377f);display:flex;flex-direction:column;gap:2px;padding:14px 8px;overflow-y:auto;scrollbar-width:none}
+.rail .mk{height:64px;display:grid;place-items:center;margin-bottom:8px}.rail .mk img{height:46px}
+.rail button{background:none;border:0;border-radius:16px;color:#dfe6ff;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:calc(15px*var(--s,1));font-weight:500;line-height:1.15;text-align:center;padding:6px 2px}
+.rail svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rail button[aria-current=page]{background:#fff;color:var(--navy)}
+.rail hr{border:0;border-top:1px solid rgba(255,255,255,.12);margin:8px 10px}
+/* top bar */
+main{display:grid;grid-template-rows:64px minmax(0,1fr);height:100dvh;min-height:0;position:relative}
+.bar{display:flex;align-items:center;gap:12px;padding:0 22px;background:var(--card);border-bottom:1px solid var(--line)}
+.bar h1{flex:1;margin:0;font-size:calc(22px*var(--s,1));font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar h1 small{font-weight:400;color:var(--mute);font-size:calc(17px*var(--s,1));margin-inline-start:10px}
+.clk{display:flex;gap:14px;font-size:calc(16px*var(--s,1));color:var(--mute);white-space:nowrap}.clk b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+.seg{display:flex;background:var(--soft);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;border-radius:999px;min-height:42px;padding:0 16px;font-size:calc(17px*var(--s,1));font-weight:500;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--blue);box-shadow:0 1px 4px rgba(10,20,64,.15)}
+.lockb{border:0;border-radius:999px;min-height:44px;padding:0 16px;display:flex;align-items:center;gap:8px;font-weight:500;font-size:calc(17px*var(--s,1));background:var(--soft)}
+.lockb svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2}
+html.int .lockb{background:var(--coral);color:#fff}
+/* pager */
+#view{position:relative;overflow:hidden}
+.pager{height:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
+.pager.drag{scroll-snap-type:none;cursor:grabbing}.pager.drag *{pointer-events:none}
+.pager::-webkit-scrollbar{display:none}
+.pg{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;padding:clamp(22px,3vw,44px) clamp(22px,3.4vw,54px) 84px;display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none}
+.pg::-webkit-scrollbar{display:none}
+.pg.free{overflow-y:auto;user-select:text}
+.pnav{position:absolute;inset-inline:0;bottom:14px;display:flex;justify-content:center;align-items:center;gap:14px;pointer-events:none}
+.pnav>*{pointer-events:auto}
+.ar{width:48px;height:48px;border-radius:50%;border:0;background:rgba(10,20,64,.82);color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgba(10,20,64,.22);backdrop-filter:blur(6px)}
+.ar:disabled{opacity:0;pointer-events:none}
+.ar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+[dir=rtl] .pv svg,[dir=ltr] .nx svg{transform:scaleX(-1)}
+.dots{display:flex;gap:7px;background:var(--card);border-radius:999px;padding:12px 16px;box-shadow:0 2px 10px rgba(10,20,64,.08)}
+.dots button{width:11px;height:11px;border-radius:50%;border:0;padding:0;background:var(--line)}
+.dots button.on{background:var(--blue);width:28px;border-radius:999px}
+/* type */
+.k{font-size:calc(16px*var(--s,1));font-weight:500;letter-spacing:.08em;color:var(--red);margin:0 0 10px;text-transform:uppercase}
+.k b{font-weight:500;color:var(--red);margin-inline-end:.35em}
+h2{font-size:clamp(30px,min(4.2vw,7vh),66px);line-height:1.06;margin:0 0 16px;font-weight:300;color:var(--navy);text-wrap:balance;letter-spacing:-.015em}
+h2 .b,h3 .b{color:var(--blue);font-weight:300}
+.stage h2{color:#fff}.stage h2 .b{color:var(--ice)}
+.onum{font-weight:200;font-size:clamp(70px,7vw,110px);line-height:.85;color:transparent;-webkit-text-stroke:2px var(--blue);direction:ltr;unicode-bidi:isolate;letter-spacing:-.04em}
+h3{font-size:calc(23px*var(--s,1));line-height:1.18;margin:0 0 8px;font-weight:700}
+.lead{font-size:calc(22px*var(--s,1));color:var(--mute);margin:0 0 22px;max-width:64ch}
+.fill{flex:1;min-height:0}
+.g2,.g3,.g4,.g5{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.card p{margin:0}
+.sm{font-size:calc(18px*var(--s,1));color:var(--mute)}
+.src{font-size:calc(16px*var(--s,1));color:var(--mute);margin-top:10px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:calc(16px*var(--s,1));font-weight:500;background:var(--soft);white-space:nowrap}
+.chip.warn{background:#ffe3e4;color:#b3262d}
+.chip.build{background:#fff1cc;color:#6b4e00}.chip.live{background:#e2f2d0;color:#2e4d0d}
+.sky{--c:var(--sky)}.coral{--c:var(--coral)}.green{--c:var(--green)}.yellow{--c:var(--yellow)}.blue{--c:var(--blue)}
+.ib{font-size:calc(16px*var(--s,1));font-weight:700;color:var(--coral);letter-spacing:.04em}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;border:0;border-radius:999px;min-height:56px;padding:0 26px;font-size:calc(20px*var(--s,1));font-weight:700}
+.btn.gh{background:var(--card);color:var(--blue);border:2px solid var(--blue)}
+.btn.wh{background:#fff;color:var(--navy)}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+ul.ticks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+ul.ticks li{position:relative;padding-inline-start:28px;font-size:calc(22px*var(--s,1));line-height:1.35}
+ul.ticks li::before{content:"";position:absolute;inset-inline-start:0;top:.45em;width:12px;height:12px;border-radius:3px;background:var(--blue)}
+/* home */
+.home{padding:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.stage{background:linear-gradient(135deg,#16285c 0%,#243c8a 100%);color:#fff}
+.home .l{padding:clamp(28px,4vw,60px);display:flex;flex-direction:column}
+.home .l img.lg{height:54px;align-self:flex-start}
+.home .kick{margin:auto 0 0;font-size:calc(17px*var(--s,1));font-weight:500;color:var(--sky);letter-spacing:.04em}
+.home h2{color:#fff;font-size:clamp(58px,6.6vw,100px);line-height:.95;margin:12px 0 18px;font-weight:300}
+.home h2 .b{color:var(--ice)}
+.home .t{font-size:calc(22px*var(--s,1));line-height:1.4;max-width:32ch;margin:0 0 auto;color:#dfe6ff}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.kp div{border-top:2px solid rgba(255,255,255,.25);padding-top:12px}
+.kp b{display:block;font-size:clamp(30px,2.9vw,44px);font-weight:300;direction:ltr;unicode-bidi:isolate}
+[dir=rtl] .kp b{text-align:right}
+.kp span{font-size:calc(16px*var(--s,1));line-height:1.3;display:block;color:#c9d3f5}
+.home .kpsrc{font-size:calc(15px*var(--s,1));color:#8e9bd0;margin:10px 0 0}
+.home .r{position:relative;overflow:hidden;background:linear-gradient(160deg,#1b2f6c,#14244f)}
+.home .r img.cv{position:absolute;inset:6% 8% 18%;width:84%;height:76%;object-fit:contain}
+.home .r .url{position:absolute;top:22px;inset-inline-end:26px;color:#9fb0dd;font-size:calc(16px*var(--s,1));letter-spacing:.04em}
+.home .acts{position:absolute;inset-inline-start:26px;bottom:26px;display:flex;gap:12px;flex-wrap:wrap}
+.home .acts .btn{box-shadow:0 10px 30px rgba(0,0,0,.3)}
+/* stories */
+.scard{border:0;text-align:start;border-radius:var(--r);background:var(--card);border-top:10px solid var(--c);padding:22px;display:flex;flex-direction:column;gap:6px;box-shadow:0 1px 0 var(--line)}
+.scard b{font-size:calc(28px*var(--s,1));line-height:1.05}
+.scard .w{font-size:calc(17px*var(--s,1));color:var(--mute)}
+.scard p{margin:auto 0 0;font-size:calc(19px*var(--s,1));line-height:1.35}
+.story{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:26px;flex:1;min-height:0}
+.who{background:var(--c);border-radius:30px;padding:30px;display:flex;flex-direction:column;color:#fff;position:relative;overflow:hidden}
+.who.yellow,.who.green{color:#14180a}
+.who .w{font-size:calc(19px*var(--s,1));font-weight:500;opacity:.9}
+.who h2{color:inherit;font-size:clamp(50px,5.4vw,80px);margin:8px 0 6px}
+.who .tr{font-size:calc(20px*var(--s,1));opacity:.95}
+.who q{display:block;margin-top:auto;quotes:none;font-size:clamp(23px,2.3vw,30px);line-height:1.25;font-weight:500}
+.who .glyph{position:absolute;inset-inline-end:-24px;bottom:-50px;font-size:calc(240px*var(--s,1));font-weight:800;line-height:1;opacity:.14;direction:ltr}
+.arc{display:grid;grid-template-rows:repeat(3,auto);gap:14px;align-content:center}
+.arc .st{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 24px;border-inline-start:8px solid var(--c)}
+.arc .st .ib{color:var(--mute)}
+.arc .st p{margin:6px 0 0;font-size:calc(23px*var(--s,1));line-height:1.35}
+.arc .st:last-child{background:var(--navy);color:#fff;border-color:var(--navy)}.arc .st:last-child .ib{color:var(--sky)}
+.voices{display:grid;gap:14px}
+.voices q{display:block;quotes:none;font-size:clamp(24px,2.4vw,32px);line-height:1.25;font-weight:500;padding:18px 24px;background:var(--card);border-radius:var(--r);border-inline-start:8px solid var(--coral)}
+/* doors */
+.door{border:0;text-align:start;border-radius:26px;padding:22px;background:var(--c);color:#fff;display:flex;flex-direction:column;gap:8px;min-height:0}
+.door.yellow,.door.green{color:#14180a}
+.door .dn{font-size:calc(30px*var(--s,1));font-weight:800;direction:ltr;text-align:start;line-height:1}
+.door .f{font-size:calc(19px*var(--s,1));line-height:1.3}
+.door .tr{margin-top:auto;font-size:calc(17px*var(--s,1));font-weight:700;opacity:.9}
+.proof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;flex:1;min-height:0}
+.proof img{width:100%;height:100%;object-fit:contain;background:var(--bg);border-radius:14px;min-height:0}
+.proof .tx{display:flex;flex-direction:column;gap:8px;overflow:auto}
+.proof q{quotes:none;display:block;font-size:calc(20px*var(--s,1));line-height:1.35;color:var(--blue);font-weight:500;margin-top:4px}
+/* thesis */
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;flex:1;max-height:430px}
+.chain div{border-radius:var(--r);padding:24px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.chain div:last-child{background:var(--navy);color:#fff;border-color:var(--navy)}.chain div:last-child .sm{color:#c9d3f5}
+.chain .n{font-size:calc(54px*var(--s,1));font-weight:800;color:var(--blue);line-height:1}.chain div:last-child .n{color:var(--sky)}
+.chain h3{margin-top:auto}
+.pillar{border-radius:var(--r);padding:24px;background:var(--card);border:1px solid var(--line);border-top:12px solid var(--c);display:flex;flex-direction:column;gap:10px}
+.pillar h3{font-size:calc(30px*var(--s,1))}
+.pillar .ev{margin-top:auto;font-size:calc(17px*var(--s,1));color:var(--mute)}
+.funnel{display:flex;flex-direction:column;align-items:center;gap:8px}
+.funnel div{border-radius:16px;padding:13px 18px;color:#fff;text-align:center}
+.funnel b{display:block;font-size:calc(21px*var(--s,1))}.funnel span{font-size:calc(17px*var(--s,1))}
+.facts b{display:block;font-size:calc(42px*var(--s,1));font-weight:300;color:var(--blue);direction:ltr;unicode-bidi:isolate}
+[dir=rtl] .facts b{text-align:right}
+/* offer */
+.leg{border-radius:26px;overflow:hidden;position:relative;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:26px;min-height:0}
+.leg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}.leg::after{z-index:0}
+.leg::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,20,64,.94) 18%,rgba(10,20,64,.1) 72%)}
+.leg>*{position:relative;z-index:1}
+.leg b{font-size:calc(38px*var(--s,1));line-height:1;display:block;margin-bottom:8px}
+.leg i{display:block;width:44px;height:8px;border-radius:9px;background:var(--c);margin-bottom:14px}
+.leg .chip{align-self:flex-start;margin-bottom:10px}
+.bridge{display:grid;gap:10px;align-content:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;text-align:center}
+.bridge b{font-size:calc(23px*var(--s,1))}
+.bridge .lk{color:var(--blue);display:grid;place-items:center}
+.bridge .lk svg{width:44px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.bridge em{font-style:normal;font-size:calc(18px*var(--s,1));color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:calc(22px*var(--s,1))}
+th,td{text-align:start;padding:16px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:calc(17px*var(--s,1));color:var(--mute);font-weight:500}
+.big{font-size:clamp(56px,6vw,88px);font-weight:300;color:var(--blue);line-height:1;direction:ltr;unicode-bidi:isolate}
+.slide{flex:1;border-radius:26px;background:var(--card);border:1px solid var(--line);padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;min-height:0}
+.step{border-radius:18px;background:var(--bg);padding:20px}
+.step .n{width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:10px}
+/* deck grid */
+.dgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:max-content;gap:12px;overflow-y:auto;padding:2px 2px 70px;align-content:start}
+.dgrid button{display:block;border:0;padding:0;border-radius:12px;overflow:hidden;position:relative;background:var(--card);box-shadow:0 1px 0 var(--line),0 4px 14px rgba(10,20,64,.08)}
+.dgrid img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+.dgrid span{position:absolute;inset-inline-start:8px;bottom:6px;background:rgba(10,20,64,.8);color:#fff;font-size:calc(15px*var(--s,1));font-weight:700;border-radius:8px;padding:2px 7px}
+.dgrid span.fl{inset-inline-start:auto;inset-inline-end:6px;top:6px;bottom:auto;background:var(--coral);color:#fff;font-size:calc(14px*var(--s,1));padding:2px 8px}
+/* israel */
+.vwrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;flex:1;min-height:0}
+.vid{height:100%;aspect-ratio:9/16;max-width:44vw;border-radius:26px;overflow:hidden;background:#000}
+.vid video{width:100%;height:100%;object-fit:cover;display:block}
+.frame{border-inline-start:6px solid var(--coral);padding:4px 20px;margin-bottom:22px}
+.frame p{font-size:calc(23px*var(--s,1));line-height:1.3;margin:6px 0 0;font-weight:500}
+.gal{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:16px;flex:1;min-height:0}
+.gal .main{position:relative;border-radius:26px;overflow:hidden}
+.gal .main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gal .cap{position:absolute;inset-inline:0;bottom:0;padding:60px 28px 24px;color:#fff;font-size:calc(23px*var(--s,1));font-weight:500;background:linear-gradient(transparent,rgba(10,20,64,.88))}
+.thumbs{display:flex;flex-direction:column;gap:10px;overflow-y:auto;scrollbar-width:none}
+.thumbs button{border:0;padding:0;border-radius:14px;overflow:hidden;aspect-ratio:3/4;flex:none;opacity:.55}
+.thumbs button.on{opacity:1;outline:4px solid var(--blue)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+/* people + intel + room */
+.av{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:calc(22px*var(--s,1));margin-bottom:12px;background:var(--c)}
+.nx2{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:calc(19px*var(--s,1))}
+.mt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;flex:1;min-height:0}
+.mt .col{overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;user-select:text}
+.mt ul{margin:0;padding-inline-start:22px;display:grid;gap:10px;font-size:calc(20px*var(--s,1))}
+.sched{list-style:none;padding:0;margin:0}
+.sched li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:calc(21px*var(--s,1))}
+.ibtn{border:1px solid var(--line);text-align:start;display:flex;flex-direction:column;gap:6px}
+.facts-l{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:10px;font-size:calc(19px*var(--s,1));line-height:1.4}
+.facts-l .chip{font-size:calc(15px*var(--s,1));padding:2px 8px;margin-inline-end:4px}
+.t-fact{background:#e2f2d0;color:#2e4d0d}.t-sig{background:#fff1cc;color:#6b4e00}.t-inf{background:var(--soft)}.t-unk{background:var(--coral);color:#fff}
+.srcs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 0}
+.srcs button{border:0;background:var(--soft);color:var(--blue);border-radius:999px;font-size:calc(16px*var(--s,1));min-height:32px;padding:0 12px}
+.col hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.plan .pl{font-size:calc(22px*var(--s,1));font-weight:500;margin:2px 0 14px}
+.plan .openl{font-size:calc(23px*var(--s,1));line-height:1.35;background:var(--navy);color:#fff;border-radius:16px;padding:16px 20px;margin:6px 0 16px;text-align:left}
+.reader{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;flex:1;min-height:0}
+.reader nav{display:flex;flex-direction:column;gap:8px;overflow-y:auto}
+.reader nav button{border:1px solid var(--line);background:var(--card);border-radius:14px;text-align:start;padding:14px 16px;min-height:58px;font-size:calc(18px*var(--s,1));font-weight:500}
+.reader nav button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.doc{overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px 36px;user-select:text;font-size:calc(20px*var(--s,1));line-height:1.65}
+.doc h2{font-size:calc(28px*var(--s,1))}.doc h3{font-size:calc(22px*var(--s,1))}
+.doc img{max-width:100%;border-radius:12px}
+.doc table{font-size:calc(17px*var(--s,1));margin:12px 0;display:block;overflow-x:auto}
+.doc th,.doc td{padding:8px;border-bottom:1px solid var(--line)}
+.doc a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+/* library */
+.lib button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:start;border:1px solid var(--line);background:var(--card);border-radius:18px;min-height:68px;padding:0 22px;margin-bottom:10px;font-size:calc(21px*var(--s,1));font-weight:500}
+.lib button .chip{background:var(--soft)}
+/* ---------- in-app viewer ---------- */
+.sheet{position:fixed;inset:0;z-index:30;background:var(--bg);display:none;grid-template-rows:68px minmax(0,1fr)}
+.sheet.on{display:grid}
+.sh-bar{display:flex;align-items:center;gap:12px;padding:0 16px;background:var(--navy);color:#fff}
+.sh-bar .x{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:999px;min-height:48px;padding:0 18px 0 14px;display:flex;align-items:center;gap:8px;font-weight:500}
+.sh-bar .x svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.sh-bar h2{flex:1;margin:0;font-size:calc(21px*var(--s,1));font-weight:500;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-bar .seg{background:rgba(255,255,255,.12)}
+.sh-bar .seg button{color:#c9d3f5}.sh-bar .seg button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.sh-bar .cnt{font-variant-numeric:tabular-nums;color:#c9d3f5;font-size:calc(18px*var(--s,1));min-width:5ch;text-align:center}
+.sh-body{position:relative;overflow:hidden}
+.sh-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.sh-load{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:var(--mute)}
+.spin{width:44px;height:44px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--blue);animation:sp 1s linear infinite;margin:0 auto 12px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.sh-msg{position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center}
+.sh-msg .card{max-width:560px}
+.sl{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr) 92px;background:#060c26}
+.sl .track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;min-height:0;touch-action:pan-x;overscroll-behavior-x:contain}
+.sl .track::-webkit-scrollbar{display:none}
+.sl .track.drag{scroll-snap-type:none;cursor:grabbing}
+.sl .one{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;padding:18px 70px;min-height:0}
+.sl .one img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5);display:block;-webkit-user-drag:none}
+.sl .ar{position:absolute;top:calc(50% - 74px);background:rgba(255,255,255,.14)}
+.sl .pv{inset-inline-start:12px}.sl .nx{inset-inline-end:12px}
+.sl .strip{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;scrollbar-width:none;align-items:center}
+.sl .strip button{flex:none;width:112px;aspect-ratio:16/9;border:0;padding:0;border-radius:8px;overflow:hidden;opacity:.45}
+.sl .strip button.on{opacity:1;outline:3px solid var(--sky)}
+.sl .strip img{width:100%;height:100%;object-fit:cover;display:block}
+.sl .pv svg{transform:none!important}.sl .nx svg{transform:scaleX(-1)!important}
+.sl .flag{position:absolute;top:14px;inset-inline-start:50%;transform:translateX(-50%)}
+.sh-doc{position:absolute;inset:0;overflow-y:auto;padding:28px;user-select:text}
+.sh-doc .doc{max-width:900px;margin:0 auto;overflow:visible}
+.snap{max-width:1100px;margin:0 auto;display:grid;gap:18px}
+.snap .hero{border-radius:26px;padding:34px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:center}
+.snap .hero h2{color:#fff;font-size:calc(52px*var(--s,1))}
+.snap .hero p{color:#dfe6ff;font-size:calc(22px*var(--s,1));margin:0}
+
+/* impact view: the one-pager's language */
+.ip-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:30px;flex:1;min-height:0}
+.ip-hero .ph{border-radius:18px;overflow:hidden;position:relative;min-height:0}
+.ip-hero .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ip-story{font-size:calc(18px*var(--s,1));color:var(--mute);margin:14px 0 0;max-width:62ch}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:20px}
+.stats div{border-bottom:1px solid var(--line);padding-bottom:10px}
+.stats svg{width:44px;height:44px;fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;display:block;margin-bottom:4px}
+.stats b{display:block;font-size:clamp(30px,2.8vw,42px);font-weight:300;color:var(--blue2);direction:ltr;unicode-bidi:isolate;line-height:1.1}
+[dir=rtl] .stats b{text-align:right}
+.stats span{font-size:calc(16px*var(--s,1));line-height:1.35;color:var(--mute);display:block;margin-top:6px}
+.rule{border:0;border-top:2px solid var(--navy);margin:0 0 18px;opacity:.9}
+.op3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.op3 div{border-top:3px solid var(--navy);padding-top:16px}
+.op3 h3{font-size:calc(24px*var(--s,1));font-weight:500;color:var(--navy)}
+.op3 p{font-size:calc(19px*var(--s,1));line-height:1.55;margin:0;color:var(--ink)}
+.path{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;align-items:start}
+.path img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block}
+.path h3{font-size:calc(28px*var(--s,1));font-weight:400;color:var(--navy);margin:0}
+.path .sub{font-size:calc(19px*var(--s,1));color:var(--mute);margin:2px 0 10px}
+.path p{font-size:calc(18.5px*var(--s,1));line-height:1.55;margin:0}
+.ev4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.ev4 div{background:var(--card);border-radius:14px;padding:18px;border:1px solid var(--line)}
+.ev4 b{display:block;font-size:calc(40px*var(--s,1));font-weight:300;color:var(--blue2);direction:ltr;unicode-bidi:isolate}
+[dir=rtl] .ev4 b{text-align:right}
+.ev4 span{font-size:calc(17px*var(--s,1));color:var(--mute)}
+.qbox{background:#eaf1fb;border-radius:16px;padding:26px 30px 26px;position:relative;text-align:center}
+.qbox p{font-size:calc(23px*var(--s,1));line-height:1.45;margin:0;color:var(--navy);font-weight:300}
+.qbox small{display:block;margin-top:10px;font-size:calc(16px*var(--s,1));font-weight:700;color:var(--navy)}
+.qbox .qm{position:absolute;inset-inline-end:22px;bottom:-26px;font-size:calc(110px*var(--s,1));line-height:1;color:var(--blue);font-weight:800;font-family:Georgia,serif}
+.fin{display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);gap:34px;align-items:center;flex:1;min-height:0}
+.fin .vr{background:var(--line);align-self:stretch}
+.donut{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:center}
+.donut svg{width:220px;height:220px}
+.legend{display:grid;gap:14px}
+.legend b{font-size:calc(28px*var(--s,1));font-weight:300;color:var(--navy);direction:ltr;unicode-bidi:isolate}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:8px}
+.bars{display:flex;align-items:flex-end;gap:28px;height:260px;padding:0 12px;border-bottom:2px solid var(--navy)}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
+.bars span.v{font-size:calc(20px*var(--s,1));color:var(--navy);direction:ltr}
+.bars span.c{width:100%;max-width:70px;background:linear-gradient(180deg,#243c8a,#16285c);border-radius:40px 40px 0 0}
+.bars-x{display:flex;gap:28px;padding:6px 12px 0}.bars-x span{flex:1;text-align:center;font-size:calc(16px*var(--s,1));color:var(--mute)}
+.road{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:30px;flex:1;min-height:0}
+.contact{border-radius:16px;background:var(--card);border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:10px}
+.contact img{height:62px;align-self:flex-start}
+.contact .cta{font-size:calc(22px*var(--s,1));line-height:1.3;color:var(--blue);font-weight:300}
+/* lock dialog */
+.dlg{position:fixed;inset:0;background:rgba(5,12,40,.6);display:none;place-items:center;z-index:40;padding:20px}
+.dlg.on{display:grid}
+.dlg form{background:var(--card);border-radius:28px;padding:34px;width:min(480px,100%);display:grid;gap:16px;user-select:text}
+.dlg input[type=password]{font-size:calc(22px*var(--s,1));min-height:60px;border-radius:14px;border:2px solid var(--line);padding:0 18px;background:var(--bg);letter-spacing:.1em}
+.dlg label{display:flex;gap:10px;align-items:center;font-size:calc(19px*var(--s,1));min-height:44px}
+.dlg label input{width:24px;height:24px}
+.dlg .err{color:var(--coral);font-weight:500;min-height:1.4em;margin:0}
+.dlg .rw{display:flex;gap:10px;justify-content:flex-end}
+@media(max-width:1000px){.g4,.g5,.cmp,.dgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.pg{overflow-y:auto}.chain{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){main{height:auto}.app{height:100dvh;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}.rail{order:2;flex-direction:row;overflow-x:auto}.rail .mk,.rail hr{display:none}.rail button{min-width:76px}.home,.story,.vwrap,.mt,.reader,.g2,.g3,.gal,.proof,.snap .hero{grid-template-columns:minmax(0,1fr)}.clk{display:none}.pnav .pv,.pnav .nx{display:none}.pnav{bottom:10px}.dots{padding:8px 12px}.leg::after{background:linear-gradient(to top,rgba(10,20,64,.96) 45%,rgba(10,20,64,.4) 100%)!important}.leg{min-height:300px}.pg{padding-bottom:64px}.vid{height:60vh;max-width:none;justify-self:center}.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+:root{--s:1}
+@media (orientation:portrait) and (min-width:801px){.g4,.g5,.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-height:700px) and (orientation:landscape){.rail button{min-height:48px}.rail button span{font-size:calc(12px*var(--s,1))}}
+</style>
+<script>(function(){function f(){var w=innerWidth,h=innerHeight,r=Math.min(w/1280,h/800);if(w<h)r=Math.min(w/900,h/1200);var v=Math.max(.82,Math.min(1.45,r));if(w<=800)v=Math.max(.85,Math.min(1,w/430));document.documentElement.style.setProperty('--s',v.toFixed(3))}f();addEventListener('resize',f);addEventListener('orientationchange',function(){setTimeout(f,150)})})()</script></head>
+<body>
+<div class="app">
+  <nav class="rail" id="rail" aria-label="BU USA"></nav>
+  <main>
+    <header class="bar">
+      <h1 id="vt">BU USA</h1>
+      <div class="clk" aria-label="Clocks"><span><span id="lNY">NYC</span> <b id="cNY">--:--</b></span><span><span id="lIL">ישראל</span> <b id="cIL">--:--</b></span></div>
+      <div class="seg" role="group" aria-label="Language"><button data-lang="he">עב</button><button data-lang="en">EN</button></div>
+      <button class="lockb" id="lockb"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="lockt">פנימי</span></button>
+    </header>
+    <div id="view"></div>
+  </main>
+</div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
+  <div class="sh-bar"><button class="x" id="shX"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span id="shXt">סגירה</span></button><h2 id="shT"></h2><div id="shTools" class="row"></div></div>
+  <div class="sh-body" id="shB"></div>
+</div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+  <form id="unl">
+    <h2 id="dlgT" style="font-size:calc(30px*var(--s,1));margin:0">מצב פנימי</h2>
+    <p class="sm" style="margin:0" id="dlgS"></p>
+    <input type="password" id="pw" autocomplete="current-password" aria-label="Password">
+    <label><input type="checkbox" id="rem" checked> <span id="remT"></span></label>
+    <p class="err" id="err" aria-live="polite"></p>
+    <div class="rw"><button type="button" class="btn gh" id="cnl"></button><button class="btn" id="ok"></button></div>
+  </form>
+</div>
+<script>
+{
+const I={pilot:'<path d="M4 6h10M4 12h16M4 18h7"/><circle cx="17" cy="6" r="2"/><circle cx="14" cy="18" r="2"/>',impact:'<path d="M4 19h16M7 16V11M12 16V7M17 16v-3"/>',home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',stories:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h4"/>',doors:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="15" cy="12" r="1"/>',thesis:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',offer:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',deck:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/>',israel:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>',intel:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 11h5M11 8.5v5"/>',people:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.5-3.6 3-5.6 6-5.6s5.5 2 6 5.6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.6c2.6.2 4.3 2 4.8 4.9"/>',room:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',library:'<path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8 12h8M8 16h6"/>',site:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/>'};
+// [id, he, en, gate] gate: 1 = internal only, 2 = Hebrew only, 'hr' = divider
+const NAV=[['home','בית','Home'],['impact','ההשפעה','Impact'],['offer','BU USA','BU USA'],['pilot','המסלולים','Tracks'],['stories','סיפורים','Stories'],['doors','חמש דלתות','Five doors'],['thesis','התזה','Thesis'],['deck','מצגת','Deck'],['israel','ישראל','Israel'],['hr'],['intel','מודיעין','Intel',1],['room','חדר פנימי','Inner room',1],['library','חומרים','Materials'],['site','האתר','Website']];
+let P=null,C=null,X=null,lang='he',view='home',idx={},gal=0,doc='graduate',mtg='yalla',tr='yalla';
+const ls={get:k=>{try{return localStorage.getItem('buusa.'+k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem('buusa.'+k):localStorage.setItem('buusa.'+k,v)}catch(e){}}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T=o=>esc(o==null?'':typeof o==='string'?o:(o[lang]??o.he??''));
+const TA=o=>o==null?[]:Array.isArray(o)?o:(o[lang]??o.he??[]);
+const L=(h,e)=>esc(lang==='he'?h:e);
+const $=s=>document.querySelector(s);
+const isInt=()=>!!X&&lang==='he';
+const framed=(()=>{try{return window.self!==window.top}catch(e){return true}})(); // true inside the claude.ai preview, false in the installed app
+const arrow='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
+const lk='<svg viewBox="0 0 44 22"><path d="M3 11h38M9 4l-6 7 6 7M35 4l6 7-6 7"/></svg>';
+const ico={play:'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',open:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>'};
+const dc={Architect:'sky',Engineer:'coral',Builder:'yellow',Producer:'blue',Leader:'green'};
+const hd=(a,b)=>`<h2>${a}${b?` <span class="b">${b}</span>`:''}</h2>`;
+const st=s=>s==='build'?`<span class="chip build">${L('בבנייה','In build')}</span>`:s==='plan'?`<span class="chip">${L('בתכנון','Planned')}</span>`:s==='ready'||s==='live'?`<span class="chip live">${L('פועל','Running')}</span>`:'';
+
+/* ---------- views ---------- */
+const V={};
+V.home=()=>{const h=C.home;return [{cls:'home',h:`<div class="l stage"><img class="lg" src="assets/brand/logo-on-dark.png" alt="BU. Be the Future You." style="height:74px">
+<p class="kick">${T(h.kicker)}</p><h2 dir="ltr" style="text-align:${lang==='he'?'right':'left'}">Be the <span class="b">future you.</span></h2><p class="t">${T(h.thesis)}</p>
+<div class="kp">${h.kpis.map(k=>`<div><b>${esc(k.n)}</b><span>${T(k.l)}</span></div>`).join('')}</div><p class="kpsrc">${L('מקורות: תקציר המנהלים של BU, אוקטובר 2026 (נתוני צה״ל) · ברוקלין, קיץ 2026','Sources: BU Executive Summary, Oct 2026 (IDF data) · Brooklyn, summer 2026')}</p></div>
+<div class="r"><span class="url">www.BU-tech.org</span><img class="cv" src="${esc(h.photo)}" alt="${L('בני נוער של BU','BU teens')}"><div class="acts"><button class="btn wh" data-go="stories">${L('הכירו את הבוגרים','Meet our graduates')}</button><button class="btn" data-open="deck">${ico.play}${L('המצגת','The deck')}</button></div></div>`}]};
+
+
+const ICO={ring:'<path d="M12 3a9 9 0 1 1-8.5 6"/>',up:'<path d="M3 17l6-6 4 4 7-8M15 7h5v5"/>',person:'<circle cx="12" cy="5" r="2.5"/><path d="M8 22v-7H6l1.5-6h9L18 15h-2v7"/>',star:'<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>'};
+V.impact=()=>{const M=C.impact;if(!M)return [];const src=`<p class="src">${T(M.src)}</p>`;
+const lab=(n,he,en)=>`<p class="k"><b>${n} |</b>${L(he,en)}</p>`;
+const F=M.finance,tot=F.rev.reduce((a,r)=>a+r[0],0);let acc=0;const R=80,Cc=2*Math.PI*R;
+const arcs=F.rev.map(r=>{const len=r[0]/100*Cc,el=`<circle cx="110" cy="110" r="${R}" fill="none" stroke="${r[3]}" stroke-width="26" stroke-dasharray="${len-3} ${Cc}" stroke-dashoffset="${-acc}" transform="rotate(-90 110 110)"/>`;acc+=len;return el}).join('');
+const gmax=Math.max(...F.growth.map(g=>g[1]));
+return [
+ {h:`<div class="ip-hero"><div style="display:flex;flex-direction:column;min-height:0"><p class="k">BeNetivei Udi · ${L('תקציר מנהלים','Executive Summary')}</p>${hd(T(M.hero.t),T(M.hero.t2))}<p class="lead" style="margin-bottom:0">${T(M.hero.d)}</p><p class="ip-story">${T(M.hero.story)}</p></div><div class="ph"><img src="assets/brand/photo-girls.jpg" alt="${L('בוגרות BU','BU teens')}"></div></div>
+ <div class="stats">${M.hero.stats.map(x=>`<div><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[x[2]]}</svg><b>${esc(x[0])}</b><span>${T(x[1])}</span></div>`).join('')}</div>`},
+ {h:`${lab('01','ההזדמנות','The opportunity')}${hd(L('הכישרון תמיד היה שם.','The talent was always there.'),L('חסרה דרך פנימה.','What was missing was a way in.'))}<hr class="rule"><div class="op3 fill">${M.opportunity.map(o=>`<div><h3>${T(o[0])}</h3><p>${T(o[1])}</p></div>`).join('')}</div>${src}`},
+ {h:`${lab('02','המודל','The model')}${hd(L('שני מסלולים.','Two paths.'),L('זהות בוגר אחת.','One graduate identity.'))}<p class="lead">${T(M.model.lead)}</p><div class="g2 fill" style="gap:30px">${M.model.paths.map(p=>`<div class="path"><div><img src="${esc(p.img)}" alt=""><span class="onum" style="display:block;margin-top:12px">${p.n}</span></div><div><h3>${T(p.t)}</h3><p class="sub">${T(p.s)}</p><p>${T(p.d)}</p></div></div>`).join('')}</div>`},
+ {h:`${lab('03','עדות להשפעה','Evidence of impact')}${hd(T(M.evidence.lead))}<div class="ev4">${M.evidence.items.map(x=>`<div><b>${esc(x[0])}</b><span>${T(x[1])}</span></div>`).join('')}</div>
+ <div class="g2 fill" style="margin-top:20px;gap:26px;align-items:start"><div><h3 style="color:var(--navy);font-weight:500">${L('למה BU','Why BU')}</h3><p style="font-size:calc(19px*var(--s,1));line-height:1.55;margin:0">${T(M.evidence.why)}</p></div><div class="qbox"><p>${T(M.evidence.quote)}</p><small>${T(M.evidence.who)}</small><span class="qm" aria-hidden="true">”</span></div></div>`},
+ {h:`${lab('04','פרופיל פיננסי','Financial profile')}${hd(L('המדינה נושאת כמעט מחצית.','The state carries nearly half.'),L('הפילנתרופיה מממנת את הליווי.','Philanthropy funds the mentorship.'))}<div class="fin"><div><p class="sm" style="text-align:center;margin:0 0 12px">${T(F.note)}</p><div class="donut"><svg viewBox="0 0 220 220" role="img" aria-label="${T(F.note)}">${arcs}<text x="110" y="104" text-anchor="middle" font-size="20" fill="#182a60" font-family="Heebo">NIS</text><text x="110" y="132" text-anchor="middle" font-size="30" font-weight="300" fill="#182a60" font-family="Heebo">${F.total}M</text></svg><div class="legend">${F.rev.map(r=>`<div><b>${r[0]}%</b> <span class="sm" dir="ltr">NIS ${r[1]}M</span><br><span style="font-size:calc(17px*var(--s,1))"><i style="background:${r[3]}"></i>${T(r[2])}</span></div>`).join('')}</div></div></div><div class="vr"></div>
+ <div><p class="sm" style="text-align:center;margin:0 0 12px">${L('תלמידים במסלול הטכנולוגי','Students in the technology track')}</p><div class="bars" dir="ltr">${F.growth.map(g=>`<div><span class="v">${g[1]===5000?'5,000+':g[1].toLocaleString('en')}</span><span class="c" style="height:${Math.max(4,g[1]/gmax*200)}px"></span></div>`).join('')}</div><div class="bars-x" dir="ltr">${F.growth.map(g=>`<span>${g[0]}</span>`).join('')}</div></div></div>${src}`},
+ {h:`<div class="road"><div style="display:flex;flex-direction:column;min-height:0">${lab('05','שותפים ותומכים','Partners and supporters')}<div style="display:grid;gap:14px;margin-bottom:22px">${M.partners.map(p=>`<p style="margin:0;font-size:calc(18.5px*var(--s,1));line-height:1.5"><b style="color:var(--navy)">${T(p[0])}:</b> ${T(p[1])}</p>`).join('')}</div>
+ ${lab('06','הדרך ל-2030','The road to 2030')}${hd(T(M.road.t),T(M.road.t2))}<div class="g3">${M.road.items.map(r=>`<div style="border-top:3px solid var(--navy);padding-top:12px"><h3 style="font-size:calc(23px*var(--s,1));color:var(--navy);font-weight:500">${T(r[0])}</h3><p class="sm" style="margin:0">${T(r[1])}</p></div>`).join('')}</div></div>
+ <div class="contact"><img src="assets/brand/logo-on-light.png" alt="BU. Be the Future You."><p class="cta">${L('BU תשמח לשיחה על המקום שבו שותפות תייצר את ההשפעה הגדולה ביותר.','BU welcomes a conversation about where a partnership could make the greatest impact.')}</p><hr style="border:0;border-top:1px solid var(--line);width:100%"><b style="color:var(--navy)">${esc(M.road.contact.n)}</b><span class="sm">${T(M.road.contact.r)}</span><span dir="ltr" style="text-align:start">${esc(M.road.contact.p)}</span><span dir="ltr" style="text-align:start">${esc(M.road.contact.e)}</span><span class="sm" style="margin-top:auto">www.BU-tech.org</span></div></div>`}]};
+
+V.pilot=()=>{const P=C.pilot;if(!P)return [];const src=`<p class="src">${T(P.src)}</p>`;const I=P.internal;
+return [
+ {h:`<p class="k">${T(P.k)}</p>${hd(T(P.t),T(P.t2))}<p class="lead">${T(P.lead)}</p><div class="g2 fill" style="gap:22px">${P.tracks.map(t=>`<div class="card ${t.c}" style="border-top:10px solid var(--c);display:flex;flex-direction:column;gap:10px"><span class="ib" style="color:var(--mute)">${T(t.k)}</span><h3 style="font-size:calc(32px*var(--s,1));font-weight:400;color:var(--navy);direction:ltr;text-align:start">${esc(t.n)}</h3><p style="font-size:calc(23px*var(--s,1))">${T(t.d)}</p><span class="chip" style="align-self:flex-start;margin-top:auto">${T(t.when)}</span></div>`).join('')}</div>${src}`},
+ {h:`<p class="k"><b>01 |</b>${L('למורים: מבנה השנה','For teachers: the year')}</p>${hd(L('שנה שלמה,','A full year,'),L('לא עוד סדנה.','not another workshop.'))}<div class="g4">${P.year.map(y=>`<div class="card" style="display:flex;flex-direction:column;gap:8px"><span class="onum" style="font-size:calc(64px*var(--s,1))">${y[0]}</span><h3 style="font-size:calc(24px*var(--s,1));color:var(--navy);font-weight:500">${T(y[1])}</h3><p style="font-size:calc(21px*var(--s,1))">${T(y[2])}</p></div>`).join('')}</div>
+ <div class="g3" style="margin-top:18px">${P.hours.map(h=>`<div class="card stage" style="border:0;color:#fff"><b style="font-size:calc(46px*var(--s,1));font-weight:300;direction:ltr;unicode-bidi:isolate">${esc(h[0])}</b><p style="font-size:calc(21px*var(--s,1));margin-top:4px">${T(h[1])}</p></div>`).join('')}</div>${src}`},
+ {h:`<p class="k"><b>02 |</b>${L('למורים: המסלולים','For teachers: the tracks')}</p>${hd(L('ליבה משותפת.','A common core.'),L('ומסלול לכל מקצוע.','And a track for every subject.'))}<div class="g3 fill">${P.ttracks.map((t,i)=>`<div class="card" style="border-top:8px solid ${['var(--blue)','var(--coral)','var(--green)'][i]}"><h3 style="font-size:calc(26px*var(--s,1));color:var(--navy);font-weight:500">${T(t[0])}</h3><p style="font-size:calc(22px*var(--s,1))">${T(t[1])}</p></div>`).join('')}</div><div class="card" style="margin-top:16px;background:#eaf1fb;border:0"><p style="font-size:calc(23px*var(--s,1));color:var(--navy)">${T(P.israel)}</p></div>${src}`},
+ {h:`<p class="k"><b>03 |</b>${L('לתלמידים','For students')}</p>${hd('Summer Tech Exchange',L('עם ישראל.','with Israel.'))}<div class="g3">${P.summer.map(x=>`<div class="card" style="display:flex;flex-direction:column;gap:8px"><span class="onum" style="font-size:calc(64px*var(--s,1))">${x[0]}</span><h3 style="font-size:calc(26px*var(--s,1));color:var(--navy);font-weight:500">${T(x[1])}</h3><p style="font-size:calc(22px*var(--s,1))">${T(x[2])}</p></div>`).join('')}</div>
+ <div class="g3" style="margin-top:18px">${P.summerOut.map(x=>`<div class="card stage" style="border:0;color:#fff"><h3 style="color:#fff;font-size:calc(26px*var(--s,1));font-weight:400">${T(x[0])}</h3><p style="font-size:calc(21px*var(--s,1))">${T(x[1])}</p></div>`).join('')}<div class="card" style="display:flex;align-items:center"><p style="font-size:calc(22px*var(--s,1));color:var(--blue)">${T(P.summerNote)}</p></div></div>${src}`},
+ ...(isInt()&&I?[{h:`<span class="ib">${L('פנימי · התוכנית העסקית של אמיר','Internal · Amir\'s business plan')}</span>${hd(L('המספרים','The numbers'),L('מאחורי הפיילוט.','behind the pilot.'))}<div class="g3">${I.nums.map(n=>`<div class="card"><b style="font-size:calc(40px*var(--s,1));font-weight:300;color:var(--blue2);direction:ltr;unicode-bidi:isolate">${esc(n[0])}</b><p style="font-size:calc(20px*var(--s,1));color:var(--mute)">${T(n[1])}</p></div>`).join('')}</div>
+ <div class="g2" style="margin-top:16px;gap:22px"><div class="card"><h3 style="color:var(--navy)">${L('ציר הזמן ונקודות ההחלטה','Timeline and decision points')}</h3><ul class="sched">${I.timeline.map(t=>`<li style="font-size:calc(20px*var(--s,1))"><b>${T(t[0])}</b><span>${T(t[1])}</span></li>`).join('')}</ul></div>
+ <div class="card"><h3 style="color:var(--navy)">${L('מול מי משווים אותנו','What we are compared with')}</h3><ul class="sched">${I.comp.map(t=>`<li style="font-size:calc(20px*var(--s,1))"><b>${esc(t[0])}</b><span>${T(t[1])}</span></li>`).join('')}</ul><h3 style="color:var(--red);margin-top:16px">${L('לאמת לפני הפגישות','Check before the meetings')}</h3><ul style="margin:0;padding-inline-start:22px;font-size:calc(19px*var(--s,1));display:grid;gap:6px">${I.flags.map(x=>`<li>${T(x)}</li>`).join('')}</ul></div></div>`}]:[])]};
+
+V.stories=()=>{const S=C.stories,it=S.items,B=S.brooklyn;
+return [{h:`<p class="k">${L('סיפורי בוגרים','Graduate stories')}</p>${hd(L('אנשים אמיתיים.','Real people.'),L('דרכים אמיתיות.','Real paths.'))}<p class="lead">${T(S.intro)}</p>
+<div class="g3 fill" style="grid-template-rows:1fr 1fr">${it.map((s,i)=>`<button class="scard ${s.c}" data-page="${i+1}"><span class="w">${T(s.where)} · ${T(s.track)}</span><b>${T(s.name)}</b><p>${T(s.to)}</p></button>`).join('')}
+<button class="scard coral" data-page="${it.length+1}" style="--c:var(--blue)"><span class="w">${L('ברוקלין · קיץ 2026','Brooklyn · summer 2026')}</span><b>${L('בני נוער אמריקאים','American teens')}</b><p>${T(B.voices[0])}</p></button>
+<button class="scard" data-go="israel" style="--c:var(--green)"><span class="w">${L('גרעיני אודי · וידאו','Garinei Udi · video')}</span><b>${L('עילאי, בקולו','Ilay, in his own words')}</b><p>${L('ועוד בוגרים: ״מי נהייתי״','And alumni: "who I became"')}</p></button></div>`},
+...it.map(s=>({h:`<div class="story"><div class="who ${s.c}"><span class="glyph">${esc(T(s.name)[0])}</span><span class="w">${T(s.where)}</span><h2>${T(s.name)}</h2><span class="tr">${T(s.track)}</span>${s.q?`<q>${T(s.q)}<small style="display:block;font-size:calc(16px*var(--s,1));font-weight:400;opacity:.8;margin-top:8px">${T(s.qsrc)}</small></q>`:''}</div>
+<div style="display:flex;flex-direction:column;min-height:0"><div class="arc fill ${s.c}"><div class="st"><span class="ib">${L('נקודת המוצא','Where it started')}</span><p>${T(s.from)}</p></div><div class="st"><span class="ib">${L('מה השתנה','What changed')}</span><p>${T(s.turn)}</p></div><div class="st"><span class="ib">${L('איפה היום','Where it led')}</span><p>${T(s.to)}</p></div></div>
+<div class="row" style="margin-top:14px"><button class="btn" data-story-full="${esc(s.id)}">${ico.open}${L('הסיפור המלא','The full story')}</button><span class="sm">bu-tech.org · ${esc(s.date)}</span>${isInt()&&s.army?`<span class="chip warn">${L('מזכיר צבא · לשקול מול JCC','Mentions the army · think twice with JCC')}</span>`:''}</div></div></div>`})),
+{h:`<div class="g2 fill" style="gap:26px"><div style="display:flex;flex-direction:column;min-height:0"><p class="k">${L('ברוקלין','Brooklyn')}</p>${hd(L('הם לא חשבו שהם מסוגלים.','They didn\'t think they could.'),L('ואז עשו את זה.','Then they did.'))}<p class="sm">${T(B.facts)}</p>
+<div class="voices fill" style="align-content:center">${B.voices.map(v=>`<q>${T(v)}</q>`).join('')}</div></div>
+<div style="display:flex;flex-direction:column;gap:16px;min-height:0"><div class="fill" style="border-radius:26px;overflow:hidden;position:relative;min-height:0"><img src="assets/brooklyn.jpg" alt="${L('יום ראשון בברוקלין','Day one in Brooklyn')}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
+<div class="card stage" style="border:0;color:#fff"><span class="big" style="color:#fff;font-size:calc(64px*var(--s,1))">15/17</span><p style="font-size:calc(21px*var(--s,1));margin-top:6px">${T(B.proof)}</p><p class="src" style="color:#8e9bd0">${T(B.note)}</p></div></div></div>`}]};
+
+V.doors=()=>{const D=C.doors,pr=k=>C.projects.find(p=>p.door===k);
+return [{h:`<p class="k">${L('חמש דלתות','Five doors')}</p>${hd(L('ליבה שבונה.','A core that builds it.'),L('סביבה שמובילה.','An environment that leads it.'))}<p class="lead">${T(C.doorsNote)}</p>
+<div class="g5 fill">${D.map((d,i)=>`<button class="door ${d.c}" data-page="${i+1}"><span class="dn">${esc(d.door)}</span><span class="f">${T(d.for)}</span><span class="tr">${T(d.track)}</span>${d.status==='build'?st('build'):''}</button>`).join('')}</div>`},
+...D.map(d=>{const p=pr(d.door);let proof;
+ if(p)proof=`<div class="proof"><img src="${esc(p.img)}" alt="${T(p.t)}"><div class="tx"><span class="ib">${T(p.when)}</span><h3 style="font-size:calc(27px*var(--s,1))">${T(p.t)}</h3><p style="font-size:calc(20px*var(--s,1))">${T(p.d)}</p><q>${T(p.q)}</q><button class="btn gh" style="margin-top:auto;align-self:flex-start;min-height:48px;font-size:calc(18px*var(--s,1))" data-open="deck:${p.slide}">${ico.play}${L('השקף במצגת','The slide')}</button></div></div>`;
+ else if(d.door==='Leader')proof=`<div class="proof"><img src="assets/north-poster.jpg" alt=""><div class="tx"><span class="ib">${L('גרעיני אודי','Garinei Udi')}</span><h3 style="font-size:calc(27px*var(--s,1))">${L('״לחזק את הזהות שלך דרך מפגש עם מי ששונה ממך.״','"Strengthen your identity by meeting people who are different from you."')}</h3><p style="font-size:calc(20px*var(--s,1))">${L('בוגרי גרעיני אודי מספרים מי הם נהיו. הסרטון בחלון ישראל.','Garinei Udi alumni on who they became. The video is in the Israel window.')}</p><button class="btn gh" style="margin-top:auto;align-self:flex-start;min-height:48px;font-size:calc(18px*var(--s,1))" data-go="israel">${ico.play}${L('לסרטון','Watch')}</button></div></div>`;
+ else proof=`<div class="proof" style="grid-template-columns:1fr"><div class="tx" style="justify-content:center">${st('build')}<h3 style="font-size:calc(30px*var(--s,1))">${L('נער שמכוון סוכני AI: מגדיר את המטרה, מחלק את העבודה ולוקח אחריות על התוצאה.','Teens who direct AI agents: set the goal, split the work, own the result.')}</h3><p class="sm">${L('חלק מחזון המו״פ: מרכז חדשנות ללמידה של הדור הבא. עוד אין פרויקט להראות, ולכן מציגים כחזון ולא כהבטחה.','Part of our R&D vision. There is no project to show yet, so we present it as a vision, not a promise.')}</p></div></div>`;
+ return {h:`<div class="story"><div class="who ${d.c}"><span class="glyph">${esc(d.door[0])}</span><span class="w">${T(d.track)}</span><h2 dir="ltr" style="text-align:start">${esc(d.door)}</h2><span class="tr">${T(d.for)}</span><div style="margin-top:auto"><span class="ib" style="color:inherit;opacity:.8">${L('מה בונים','What it builds')}</span><ul class="ticks" style="margin-top:10px">${TA(d.skills).map(s=>`<li style="font-size:calc(20px*var(--s,1))">${esc(s)}</li>`).join('')}</ul></div></div>
+<div style="display:flex;flex-direction:column;min-height:0"><p class="k">${L('ההוכחה','The proof')}</p>${proof}</div></div>`}})]};
+
+V.thesis=()=>{const t=C.thesis;return [
+ {h:`<p class="k">${L('התזה','The thesis')}</p>${hd(L('מבית ספר יהודי בארה״ב','From a US day school'),L('לקולג׳, דרך BU','to college, through BU'))}<div class="chain">${t.chain.map((s,i)=>`<div><span class="n">${i+1}</span><span class="ib" style="margin-top:14px">${T(s.k)}</span><h3>${T(s.t)}</h3><p class="sm">${T(s.d)}</p></div>`).join('')}</div>`},
+ {h:`<p class="k">${L('דמות הבוגר.ת','The graduate')}</p>${hd(L('ארבעה עמודים.','Four pillars.'),L('אדם אחד.','One person.'))}<div class="g4 fill">${t.pillars.map(p=>`<div class="pillar ${p.c}"><h3>${T(p.n)}</h3><p style="font-size:calc(21px*var(--s,1))">${T(p.d)}</p><span class="ev">${L('בבקשה לקולג׳: ','In the application: ')}${T(p.ev)}<br>OECD: ${T(p.oecd)}</span></div>`).join('')}</div><p class="src">${T(t.pillarsNote)}</p>`},
+ {h:`<div class="g2 fill" style="align-items:center;gap:30px"><div><p class="k">${L('החזון','The vision')}</p>${hd(T(t.ofir.title))}<ul class="ticks">${t.ofir.items.map(i=>`<li>${T(i)}</li>`).join('')}</ul></div>
+ <div><p class="k">${L('המשפך','The funnel')}</p><h3 style="font-size:calc(28px*var(--s,1))">${T(t.oecd.title)}</h3><div class="funnel">${t.oecd.layers.map((l,i)=>`<div style="width:${100-i*11}%;background:${['var(--sky)','var(--blue)','var(--navy2)','var(--coral)'][i]}"><b>${T(l.n)}</b><span>${T(l.d)}</span></div>`).join('')}</div></div></div>`},
+ {h:`<p class="k">${L('הדרך לאייבי','The road to the Ivies')}</p>${hd(T(t.ivy.line))}<div class="g4 facts">${t.ivy.facts.map(f=>`<div class="card"><b>${esc(f.n)}</b><span class="sm">${T(f.l)}</span></div>`).join('')}</div>
+ <div class="g3" style="margin-top:16px">${t.journey.map(y=>`<div class="card"><b style="color:var(--blue)">${T(y.y)}</b><p class="sm" style="margin-top:6px">${T(y.i)}</p></div>`).join('')}</div><p class="src">${T(t.journeyNote)} · ${esc(t.ivy.src)}</p>`}]};
+
+V.offer=()=>{const o=C.offer,Pp=C.pitch,price=(C.deck||[]).find(d=>d.type==='price'&&(!d.internal||isInt()));
+const src=t=>`<p class="src">${T(t)}</p>`;
+return [
+ {h:`<p class="k">BU USA</p>${hd(L('שלוש רגליים.','Three legs.'),L('מסלול אחד.','One path.'))}<div class="g3 fill">${o.legs.map((l,i)=>`<div class="leg ${l.c}"><img src="${esc(l.img)}" alt="">${l.status?st(l.status):''}<i></i><span class="ib" style="color:#fff;opacity:.8">0${i+1}</span><b>${T(l.n)}</b><p style="margin:0;font-size:calc(20px*var(--s,1))">${T(l.d)}</p></div>`).join('')}</div>`},
+ ...(price?[{h:`<span class="ib">${L('פנימי','Internal')} · ${T(price.k)}</span>${hd(L('השקעה ראשונית','Seed money'),L('ושוטף.','and running costs.'))}<table><tbody>${price.rows.map(r=>`<tr><td>${T(r[0])}</td><td style="text-align:end;white-space:nowrap"><b><bdi dir="ltr">${T(r[1])}</bdi></b></td></tr>`).join('')}</tbody></table><p class="sm" style="margin-top:auto">${T(price.note)}</p>`}]:[]),
+ (()=>{const x=Pp.exposure;return {h:`<p class="k">${T(x.k)}</p>${hd(T(x.t),T(x.t2))}<div class="g3" style="margin-bottom:16px">${x.weeks.map(w=>`<div class="card" style="border-top:8px solid var(--sky)"><span class="ib" style="color:var(--blue)">${T(w[0])}</span><p style="font-size:calc(21px*var(--s,1));margin-top:8px">${T(w[1])}</p></div>`).join('')}</div>
+ <div class="g2 fill" style="align-items:stretch"><div class="card" style="display:flex;gap:30px;align-items:center">${x.stats.map(t=>`<div><span class="big">${esc(t[0])}</span><p class="sm">${T(t[1])}</p></div>`).join('')}</div><div class="card stage" style="border:0;color:#fff;display:flex;align-items:center"><h3 style="font-size:calc(30px*var(--s,1));margin:0">${T(x.close)}</h3></div></div>${src(x.src)}`}})(),
+ (()=>{const x=Pp.deepening;return {h:`<p class="k">${T(x.k)}</p>${hd(T(x.t),T(x.t2))}<div class="g2" style="margin-bottom:16px">${x.tracks.map((t,i)=>`<div class="card" style="border-top:8px solid ${i?'var(--coral)':'var(--blue)'}"><h3 style="font-size:calc(26px*var(--s,1))">${T(t[0])}</h3><p style="font-size:calc(21px*var(--s,1))">${T(t[1])}</p></div>`).join('')}</div>
+ <div class="g4">${x.four.map(f=>`<div class="step" style="background:var(--card);border:1px solid var(--line)"><h3 style="color:var(--blue);direction:ltr;text-align:start">${esc(f[0])}</h3><p>${T(f[1])}</p></div>`).join('')}</div><p style="font-size:calc(22px*var(--s,1));font-weight:500;margin:14px 0 0">${T(x.close)}</p>${src(x.src)}`}})(),
+ (()=>{const x=Pp.center;return {h:`<p class="k">${T(x.k)}</p>${hd(T(x.t),T(x.t2))}<div class="g4" style="margin-bottom:16px">${x.steps.map((t,i)=>`<div class="step" style="background:var(--card);border:1px solid var(--line)"><span class="n">${i+1}</span><h3>${T(t[0])}</h3><p class="sm">${T(t[1])}</p></div>`).join('')}</div>
+ <div class="g2 fill" style="align-items:stretch"><div class="card stage" style="border:0;color:#fff"><span class="ib" style="color:var(--sky)">${L('העבודה הופכת לעדות בבקשה לקולג׳','The work becomes evidence in the application')}</span><ul class="ticks" style="margin-top:12px">${x.evidence.map(e=>`<li style="color:#fff">${T(e)}</li>`).join('')}</ul><p class="src" style="color:#8e9bd0">${L('לא ״תיק עבודות״, ולא הבטחת קבלה.','Not a "portfolio", and never a promise of admission.')}</p></div><div class="card" style="display:flex;flex-direction:column;justify-content:center;gap:10px">${st('build')}<p style="font-size:calc(22px*var(--s,1))">${T(x.close)}</p></div></div>${src(x.src)}`}})(),
+ {h:`<p class="k">${L('מה אנחנו מחברים','What we connect')}</p>${hd(L('שישה גשרים.','Six bridges.'))}<div class="g3 fill" style="grid-auto-rows:1fr">${o.connect.map(c=>`<div class="bridge"><b>${T(c.a)}</b><span class="lk">${lk}</span><b>${T(c.b)}</b><em>${T(c.v)}</em></div>`).join('')}</div>`},
+ {h:`<p class="k">${L('קבוצות שמגיעות לישראל','Groups visiting Israel')}</p>${hd(L('משעתיים','From two hours'),L('ועד שלושה ימים.','to three days.'))}<div class="g3 fill">${o.visits.map((v,i)=>`<div class="card" style="display:flex;flex-direction:column;gap:12px"><span class="big" style="font-size:calc(60px*var(--s,1))">${i+1}</span><h3 style="font-size:calc(29px*var(--s,1));color:var(--blue)">${T(v.t)}</h3><p style="font-size:calc(22px*var(--s,1))">${T(v.d)}</p></div>`).join('')}</div>`},
+ ...(isInt()&&o.say?[{h:`<span class="ib">${L('פנימי','Internal')}</span>${hd(L('מה אומרים','What to say'),L('למי.','to whom.'))}<table><thead><tr><th>${L('קהל','Audience')}</th><th>${L('מובילים עם','Lead with')}</th><th>${L('לא אומרים','Don\'t say')}</th></tr></thead><tbody>${o.say.map(s=>`<tr><td><b>${T(s.a)}</b></td><td>${T(s.lead)}</td><td style="color:var(--coral)">${T(s.no)}</td></tr>`).join('')}</tbody></table>`}]:[])]};
+
+V.deck=()=>{const S=C.deckSlides,F=isInt()?(S.flags||{}):{};const D=(C.deck||[]).filter(d=>!d.internal||isInt());
+const body=d=>d.type==='price'?`<table style="margin-top:10px"><tbody>${d.rows.map(r=>`<tr><td>${T(r[0])}</td><td style="text-align:end;white-space:nowrap"><b>${T(r[1])}</b></td></tr>`).join('')}</tbody></table><p class="sm" style="margin-top:auto">${T(d.note)}</p>`
+:d.type==='stats'?`<div class="g2 fill" style="align-items:center"><div style="display:grid;gap:24px">${d.stats.map(s=>`<div><span class="big">${esc(s[0])}</span><p class="sm">${T(s[1])}</p></div>`).join('')}</div><ul class="ticks">${d.pts.map(p=>`<li>${T(p)}</li>`).join('')}</ul></div>`
+:d.type==='four'?`<div class="g4 fill" style="margin-top:12px">${d.four.map(f=>`<div class="step"><h3 style="color:var(--blue);direction:ltr;text-align:start">${esc(f[0])}</h3><p>${T(f[1])}</p></div>`).join('')}</div><p class="sm" style="margin-top:14px">${T(d.note)}</p>`
+:d.type==='steps'?`<div class="g4 fill" style="margin-top:12px">${d.steps.map((s,i)=>`<div class="step"><span class="n">${i+1}</span><h3>${T(s[0])}</h3><p class="sm">${T(s[1])}</p></div>`).join('')}</div><p class="sm" style="margin-top:14px">${T(d.note)}</p>`
+:`<div class="g3 fill" style="margin-top:12px">${C.offer.legs.map(l=>`<div class="card ${l.c}" style="border-top:10px solid var(--c)"><h3 style="font-size:calc(28px*var(--s,1))">${T(l.n)}</h3><p>${T(l.d)}</p></div>`).join('')}</div>`;
+return [{h:`<div class="row" style="margin-bottom:14px"><div style="flex:1"><p class="k">${L('המצגת','The deck')}</p>${hd(T(S.title))}</div><button class="btn" data-open="deck">${ico.play}${L('הצגה במסך מלא','Present full screen')}</button></div>
+<div class="dgrid fill">${Array.from({length:S.n},(_,i)=>i+1).map(n=>`<button data-open="deck:${n}" aria-label="${L('שקף','Slide')} ${n}"><img src="${S.path.replace('{n}',n)}" alt="" loading="lazy"><span>${n}</span>${F[n]?`<span class="chip warn fl">JCC</span>`:''}</button>`).join('')}</div>`}]};
+
+V.israel=()=>{const Q=C.israel;return [
+ ...Q.videos.map(v=>({h:`<div class="vwrap"><div class="vid"><video src="${esc(v.src)}" poster="${esc(v.poster)}" controls playsinline preload="metadata"></video></div>
+<div style="display:flex;flex-direction:column;justify-content:center;min-height:0"><p class="k">${T(v.place)}</p><h2>${T(v.title)}</h2>
+<div class="frame"><span class="ib">${L('למה זה חשוב לקהל אמריקאי','Why it matters')}</span><p>${T(v.frame)}</p></div>
+<div class="frame" style="border-color:var(--sky)"><span class="ib" style="color:var(--sky)">${L('שאלות אחרי הצפייה','After watching, ask')}</span>${v.ask.map(a=>`<p style="font-size:calc(23px*var(--s,1))">${T(a)}</p>`).join('')}</div>
+<p class="sm">${L('הכתוביות באנגלית צרובות בסרטון.','English subtitles are in the video.')}</p></div></div>`})),
+ {h:`<div class="gal"><div class="main"><img src="${esc(Q.photos[gal].src)}" alt="${T(Q.photos[gal].c)}"><span class="cap">${T(Q.photos[gal].c)}</span></div><div class="thumbs">${Q.photos.map((p,i)=>`<button data-gal="${i}" class="${i===gal?'on':''}" aria-label="${T(p.c)}"><img src="${esc(p.src)}" alt=""></button>`).join('')}</div></div>`},
+ {h:`<p class="k">${L('המסגרות','The frameworks')}</p>${hd(L('מה אנחנו נותנים,','What we hand over,'),L('ולמי.','and to whom.'))}<div class="g2 fill" style="grid-auto-rows:1fr">${Q.kits.map(k=>`<div class="card" style="display:flex;flex-direction:column;gap:10px"><span style="align-self:flex-start">${st(k.s)}</span><h3 style="font-size:calc(26px*var(--s,1))">${T(k.who)}</h3><p style="font-size:calc(21px*var(--s,1))">${T(k.what)}</p></div>`).join('')}</div>`}]};
+
+V.people=()=>{const G=C.groups,col={funder:'var(--navy2)',partner:'var(--coral)',school:'var(--sky)',network:'var(--green)'};
+return Object.keys(G).map(g=>({g,ps:C.people.filter(p=>p.g===g&&(!p.internal||isInt()))})).filter(x=>x.ps.length).map(x=>({h:`<p class="k">${L('האנשים שאנחנו רוצים לחבר','The people we want to connect')}</p>${hd(T(G[x.g]))}
+<div class="g3 fill" style="align-content:start">${x.ps.map(p=>`<div class="card"><div class="av" style="--c:${col[p.g]}">${esc(p.name.trim()[0])}</div><h3>${esc(p.name)}</h3><p class="sm" style="margin-bottom:10px">${T(p.org)}</p><p>${T(p.why)}</p>${isInt()&&p.next?`<p class="nx2"><span class="ib">${L('הצעד הבא','Next')}</span><br>${T(p.next)}</p>`:''}</div>`).join('')}</div>`}))};
+
+V.room=()=>{if(!isInt())return [{h:`<div class="sh-msg" style="position:relative;flex:1"><div><h2>${L('החדר הפנימי נעול','The inner room is locked')}</h2><button class="btn" id="openLock">${L('פתיחה בסיסמה','Unlock')}</button></div></div>`}];
+const M=X.meetings,m=M.find(x=>x.id===mtg)||M[0],D=X.content.docs,d=D.find(x=>x.id===doc)||D[0],R=X.transcripts,r=R.find(x=>x.id===tr)||R[0],t=C.trip;
+return [
+ {h:`<span class="ib">${L('פנימי · זמין גם בלי רשת','Internal · works offline')}</span>${hd(L('הנסיעה','The New York'),L('לניו יורק.','trip.'))}<div class="g2 fill">${t.days.map(dd=>`<div class="card" style="overflow-y:auto"><h3 style="color:var(--blue)">${T(dd.d)}</h3><ul class="sched">${dd.items.map(i=>`<li><b>${T(i.t)}</b><span>${T(i.w)}</span></li>`).join('')}</ul></div>`).join('')}</div><p class="sm" style="margin-top:10px">${T(t.note)}</p>`},
+ {h:`<span class="ib">${L('פנימי','Internal')}</span>${hd(L('כללי','Rules of'),L('החדר.','the room.'))}<ul class="ticks" style="max-width:900px">${t.rules.map(r=>`<li>${T(r)}</li>`).join('')}</ul>`},
+ {h:`<div class="row" style="margin-bottom:14px">${M.map(x=>`<button class="chip" style="min-height:46px;padding:0 18px;border:0;font-size:calc(18px*var(--s,1));${x.id===m.id?'background:var(--blue);color:#fff':''}" data-mtg="${x.id}">${esc(x.t)}</button>`).join('')}</div>
+<h2 style="font-size:calc(36px*var(--s,1))">${esc(m.t)}</h2><p class="sm" style="margin:-6px 0 12px">${esc(m.d)} · ${esc(m.who)}</p><p style="font-size:calc(23px*var(--s,1));font-weight:500;margin:0 0 16px">${esc(m.bl)}</p>
+<div class="mt"><div class="col"><span class="ib">${L('מה למדנו','What we learned')}</span><ul style="margin-top:10px">${m.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div><div class="col"><span class="ib">${L('הצעדים הבאים','Next steps')}</span><ul style="margin-top:10px">${m.next.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div></div>`},
+ {h:`<div class="reader"><nav>${D.map(x=>`<button data-doc="${x.id}" aria-pressed="${x.id===d.id}">${T(x.t)}</button>`).join('')}</nav><article class="doc" dir="rtl"><h2>${T(d.t)}</h2>${d.img?`<img src="${esc(d.img)}" alt="">`:''}${d.html}</article></div>`},
+ {h:`<div class="reader"><nav><span class="ib">${L('תמלולים מלאים','Full transcripts')}</span>${R.map(x=>`<button data-tr="${x.id}" aria-pressed="${x.id===r.id}">${esc(x.t)}</button>`).join('')}<p class="sm">${L('נוקו משיחות צד. התמלול אוטומטי.','Side talk removed. Automatic transcription.')}</p></nav><article class="doc" dir="${r.dir}">${r.html}</article></div>`}]};
+
+V.intel=()=>{const N=X.content.intel,M=N.meetings,tag={'עובדה':'t-fact','אות':'t-sig','הסקה':'t-inf','לא ידוע':'t-unk'};
+const host=s=>{try{return new URL(s).hostname.replace('www.','')}catch(e){return s}};
+return [{h:`<span class="ib">פנימי · עברית בלבד</span>${hd('מי פוגשים,','ומה רוצים מכל פגישה.')}<p class="sm" style="margin:-4px 0 16px">${esc(N.legend)}</p>
+<div class="g4 fill" style="grid-auto-rows:1fr">${M.map((m,i)=>`<button class="card ibtn" data-page="${i+1}"><span class="ib">${esc(m.when)}</span><h3 style="margin-top:6px">${esc(m.t)}</h3><p class="sm">${esc(m.goal)}</p></button>`).join('')}</div>`},
+...M.map(m=>({h:`<div class="row" style="align-items:baseline"><h2 style="margin:0 0 6px">${esc(m.t)}</h2><span class="ib">${esc(m.when)}</span></div>
+<div class="mt"><div class="col">${m.who.map(w=>`<h3 style="margin-bottom:2px">${esc(w.n)}</h3><p class="sm" style="margin:0 0 10px">${esc(w.r)}</p><ul class="facts-l">${w.facts.map(f=>`<li><span class="chip ${tag[f[0]]||''}">${esc(f[0])}</span> ${esc(f[1])}</li>`).join('')}</ul>${w.src.length?`<div class="srcs">${w.src.map(s=>`<button data-url="${esc(s)}" data-title="${esc(host(s))}">${esc(host(s))}</button>`).join('')}</div>`:''}`).join('<hr>')}</div>
+<div class="col plan"><span class="ib">מטרה</span><p class="pl">${esc(m.goal)}</p><span class="ib">הבקשה</span><p class="pl">${esc(m.ask)}</p>
+<span class="ib">משפט פתיחה</span><p class="openl" dir="ltr">${esc(m.open)}</p>
+<span class="ib">להוביל עם</span><ul>${m.lead.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><span class="ib" style="color:var(--mute)">להימנע</span><ul>${m.avoid.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`}))]};
+
+V.library=()=>[{cls:'free',h:`<p class="k">${L('חומרים','Materials')}</p>${hd(L('הכול נפתח','Everything opens'),L('כאן, בתוך האפליקציה.','right here, in the app.'))}
+<div class="g2 lib" style="align-content:start">${C.library.filter(g=>!g.internal||isInt()).map(g=>`<div><h3>${T(g.g)}</h3>${g.items.filter(i=>!i.internal||isInt()).map(i=>`<button data-open="${esc(i.open)}"><span>${T(i.t)}</span><span class="chip">${T(i.k)}</span></button>`).join('')}</div>`).join('')}</div>`}];
+
+V.site=()=>{const P=C.site.pages||[];const page=x=>{let b='';
+ if(x.timeline)b+=`<div class="g4" style="margin:8px 0 18px">${x.timeline.map(t=>`<div class="card"><b class="big" style="font-size:calc(40px*var(--s,1))">${esc(t[0])}</b><p class="sm" style="margin-top:8px">${T(t[1])}</p></div>`).join('')}</div><div class="g4">${x.how.map((h,i)=>`<div class="step" style="background:var(--card);border:1px solid var(--line)"><span class="n">${i+1}</span><h3>${T(h[0])}</h3><p class="sm">${T(h[1])}</p></div>`).join('')}</div>`;
+ if(x.steps)b+=`<div class="g4 fill" style="margin-top:8px">${x.steps.map((h,i)=>`<div class="card" style="display:flex;flex-direction:column;gap:8px;border-top:8px solid var(--blue)"><span class="ib">${T(h[0])}</span><p style="font-size:calc(21px*var(--s,1))">${T(h[1])}</p></div>`).join('')}</div><div class="card stage" style="border:0;color:#fff;margin-top:14px"><p style="font-size:calc(21px*var(--s,1))">${T(x.note)}</p></div>`;
+ if(x.nums)b+=`<div class="g3 fill" style="margin-top:8px;align-items:stretch">${x.nums.map(n=>`<div class="card" style="display:flex;flex-direction:column;justify-content:center"><span class="big">${esc(n[0])}</span><p style="font-size:calc(21px*var(--s,1));margin-top:10px">${T(n[1])}</p></div>`).join('')}</div>`;
+ return {cls:x.id==='about'?'free':'',h:`<p class="k">${T(x.k)} · bu-tech.org</p>${hd(T(x.t))}<p class="lead">${T(x.lead)}</p>${b}<p class="src">${L('מקור: bu-tech.org, נכון ל-','Source: bu-tech.org, as of ')}${esc(C.site.asof)}</p>`}};
+ return [{cls:'free',h:siteSnap(true)},...P.map(page)]};
+function siteSnap(inView){const s=C.site,S=C.stories.items;return `<div class="snap">${C.stories.photos?`<div class="g3">${C.stories.photos.map(p=>`<figure style="margin:0;position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/2"><img src="${esc(p.src)}" alt="${T(p.c)}" style="width:100%;height:100%;object-fit:cover;display:block"><figcaption class="chip" style="position:absolute;bottom:10px;inset-inline-start:10px;background:rgba(10,20,64,.8);color:#fff">${T(p.c)}</figcaption></figure>`).join('')}</div>`:''}<div class="hero stage"><div><img src="assets/brand/logo-on-dark.png" alt="BU" style="height:64px;margin-bottom:18px"><h2 dir="ltr" style="text-align:start">Be the <span class="b">future you.</span></h2><p>${T(s.about)}</p></div>
+<div style="display:grid;gap:12px">${inView?`<button class="btn wh" data-open="site:live">${ico.open}${L('האתר החי, בתוך האפליקציה','The live site, inside the app')}</button>`:''}<p class="src" style="color:#8e9bd0;margin:0">${L('תקציר שמור של bu-tech.org · נכון ל-','Saved summary of bu-tech.org · as of ')}${esc(s.asof)}</p></div></div>
+<div class="g4 facts">${s.nums.map(n=>`<div class="card"><b>${esc(n[0])}</b><span class="sm">${T(n[1])}</span></div>`).join('')}</div>
+<h3>${L('סיפורים מהאתר','Stories on the site')}</h3><div class="g2">${S.map((x,i)=>`<button class="scard ${x.c}" data-story-full="${esc(x.id)}" style="min-height:130px"><span class="w">${T(x.where)} · ${esc(x.date)}</span><b style="font-size:calc(24px*var(--s,1))">${T(x.name)}</b><p>${T(x.to)}</p></button>`).join('')}</div></div>`}
+
+/* ---------- in-app viewer ---------- */
+const SH={o:null};
+function openV(o){SH.o=o;SH.ret=document.activeElement;$('#sheet').classList.add('on');drawV();setTimeout(()=>$('#shX').focus(),30)}
+function closeV(){const b=$('#shB');b.querySelectorAll('video,iframe').forEach(x=>{if(x.tagName==='IFRAME')x.src='about:blank';else x.pause()});b.innerHTML='';$('#sheet').classList.remove('on');SH.o=null;if(SH.ret&&SH.ret.focus)SH.ret.focus()}
+function frame(url){return `<div class="sh-load" id="shL"><div><div class="spin"></div>${L('טוען…','Loading…')}</div></div><iframe src="${esc(url)}" title="${esc(SH.o.title||url)}" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation allow-downloads" allow="fullscreen; autoplay" referrerpolicy="no-referrer-when-downgrade"></iframe>`}
+function blocked(alt){return `<div class="sh-msg"><div class="card"><h3>${L('כאן, בתצוגה של claude.ai, אין הטמעה של אתרים חיצוניים','This claude.ai preview cannot embed outside sites')}</h3><p class="sm" style="margin:8px 0 18px">${L('באפליקציה המותקנת בטאבלט זה נפתח כאן, בתוך החלון. בינתיים: הגרסה השמורה.','In the installed tablet app this opens right here. Meanwhile, the saved version.')}</p>${alt?`<button class="btn" data-mode="${alt}">${L('לגרסה השמורה','Saved version')}</button>`:''}</div></div>`}
+function live(url,alt){return framed?blocked(alt):navigator.onLine?frame(url):offline(alt)}
+function offline(alt){return `<div class="sh-msg"><div class="card"><h3>${L('אין חיבור לרשת','No connection')}</h3><p class="sm" style="margin:8px 0 18px">${L('הדף הזה נטען מהאינטרנט. ','This page loads from the internet. ')}${alt?L('בינתיים אפשר לעבור לגרסה השמורה.','Meanwhile, switch to the saved version.'):L('נסו שוב כשיש רשת.','Try again when online.')}</p><div class="row" style="justify-content:center">${alt?`<button class="btn" data-mode="${alt}">${L('לגרסה השמורה','Saved version')}</button>`:''}<button class="btn gh" data-mode="retry">${L('לנסות שוב','Retry')}</button></div></div></div>`}
+function drawV(){const o=SH.o,B=$('#shB'),tools=$('#shTools');$('#shXt').textContent=L('סגירה','Close');let h='',tl='';
+ const seg=(ms)=>`<div class="seg" role="group">${ms.map(m=>`<button data-mode="${m[0]}" aria-pressed="${o.mode===m[0]}">${m[1]}</button>`).join('')}</div>`;
+ if(o.kind==='deck'){const S=C.deckSlides,F=isInt()?(S.flags||{}):{};$('#shT').textContent=T(S.title);
+  tl=seg([['slides',L('שקפים · אופליין','Slides · offline')],['live',L('Canva חי','Live Canva')]]);
+  if(o.mode==='live'){h=live(C.meta.deckLive,'slides')}
+  else{const n=o.n||1;tl+=`<span class="cnt" id="shCnt" aria-live="polite">${n} / ${S.n}</span>`;const all=Array.from({length:S.n},(_,i)=>i+1);
+   h=`<div class="sl" dir="ltr"><div class="track" id="slT">${all.map(k=>`<div class="one" data-n="${k}"><img src="${S.path.replace('{n}',k)}" alt="${L('שקף','Slide')} ${k}" ${Math.abs(k-n)>2?'loading="lazy"':''} draggable="false"></div>`).join('')}</div><span class="chip warn flag" id="slF" hidden></span><button class="ar pv" data-step="-1" aria-label="${L('הקודם','Previous')}">${arrow}</button><button class="ar nx" data-step="1" aria-label="${L('הבא','Next')}">${arrow}</button>
+   <div class="strip">${all.map(k=>`<button data-slide="${k}" aria-label="${k}"><img src="${S.path.replace('{n}',k)}" alt="" loading="lazy" draggable="false"></button>`).join('')}</div></div>`}}
+ else if(o.kind==='doc'){const D=(X?X.content.docs:C.docs),d=D.find(x=>x.id===o.id);$('#shT').textContent=d?T(d.t):'';h=d?`<div class="sh-doc"><article class="doc" dir="rtl">${d.img?`<img src="${esc(d.img)}" alt="">`:''}${d.html}</article></div>`:''}
+ else if(o.kind==='site'){$('#shT').textContent='bu-tech.org';tl=seg([['snap',L('תקציר · אופליין','Summary · offline')],['live',L('האתר החי','Live site')]]);
+  h=o.mode==='live'?live(o.url||C.site.url,'snap'):`<div class="sh-doc">${siteSnap(false)}</div>`}
+ else if(o.kind==='story'){const x=C.stories.items.find(y=>y.id===o.id),F=x.full;$('#shT').textContent=T(x.name)+' · bu-tech.org';
+  tl=seg([['text',L('הכתבה · אופליין','Article · offline')],...(lang==='he'?[['en',L('המקור באנגלית','English original')]]:[]),['live',L('הדף החי','Live page')]]);
+  const paras=o.mode==='en'?F.en:(F[lang]||F.en),dir=o.mode==='en'||lang==='en'?'ltr':'rtl',ttl=o.mode==='en'?F.title.en:T(F.title);
+  h=o.mode==='live'?live(x.url,'text'):`<div class="sh-doc"><article class="doc" dir="${dir}" style="font-size:calc(22px*var(--s,1))"><p class="ib">${T(x.where)} · ${esc(x.date)}</p><h2 style="font-size:calc(34px*var(--s,1))">${esc(ttl)}</h2>${paras.map(t=>`<p>${esc(t)}</p>`).join('')}<p class="src">${L('מקור: ','Source: ')}bu-tech.org/stories · ${esc(x.date)}${lang==='he'&&o.mode!=='en'?L(' · תרגום לעברית','')+'':''}</p></article></div>`}
+ else{$('#shT').textContent=o.title||o.url;h=live(o.url,null)}
+ tools.innerHTML=tl;B.innerHTML=h;
+ const f=B.querySelector('iframe');if(f)f.addEventListener('load',()=>{const l=$('#shL');if(l)l.remove()},{once:true});
+ const t=B.querySelector('#slT');if(t){goSlide(o.n||1,true);let tm=null;t.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{const k=Math.round(t.scrollLeft/t.clientWidth)+1;if(k!==SH.o.n)markSlide(k)},80)},{passive:true});dragScroll(t)}}
+function markSlide(n){const S=C.deckSlides,F=isInt()?(S.flags||{}):{};SH.o.n=n;const c=$('#shCnt');if(c)c.textContent=n+' / '+S.n;
+ document.querySelectorAll('.sl .strip button').forEach(b=>b.classList.toggle('on',+b.dataset.slide===n));const on=$('.sl .strip .on');if(on)on.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+ const p=$('.sl .pv'),x=$('.sl .nx');if(p)p.disabled=n===1;if(x)x.disabled=n===S.n;const fl=$('#slF');if(fl){fl.hidden=!F[n];fl.textContent=F[n]?T(F[n]):''}}
+function goSlide(n,instant){const t=$('#slT');if(!t)return;n=Math.max(1,Math.min(C.deckSlides.n,n));t.scrollTo({left:(n-1)*t.clientWidth,behavior:instant?'instant':'smooth'});markSlide(n)}
+// mouse drag = finger swipe (touch is already native scrolling)
+let DR=null,noClick=false;
+function dragScroll(el,onEnd){el.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;DR={el,onEnd,x0:e.clientX,s0:el.scrollLeft,moved:false}})}
+window.addEventListener('pointermove',e=>{if(!DR)return;const dx=e.clientX-DR.x0;if(!DR.moved&&Math.abs(dx)>6){DR.moved=true;DR.el.classList.add('drag')}if(DR.moved)DR.el.scrollLeft=DR.s0-dx});
+window.addEventListener('pointerup',e=>{if(!DR)return;const d=DR;DR=null;if(!d.moved)return;noClick=true;setTimeout(()=>noClick=false,0);d.el.classList.remove('drag');
+ const w=d.el.clientWidth,rtl=getComputedStyle(d.el).direction==='rtl',dx=e.clientX-d.x0,cur=Math.round(Math.abs(d.s0)/w),step=Math.abs(dx)>w*.12?((dx<0)!==rtl?1:-1):0;
+ if(d.onEnd)d.onEnd(cur+step);else goSlide(cur+step+1)});
+document.addEventListener('click',e=>{if(noClick){e.stopPropagation();e.preventDefault()}},true);
+function openKey(k){const [a,b]=k.split(':');
+ if(a==='deck')return openV({kind:'deck',mode:(b||framed)?'slides':'live',n:+b||1});
+ if(a==='doc')return openV({kind:'doc',id:b});
+ if(a==='site')return openV({kind:'site',mode:b==='live'?'live':'snap'});
+ if(a==='stories'||a==='room'||a==='library')return show(a);}
+
+/* ---------- render ---------- */
+const TITLES={home:['BU USA','BU USA'],pilot:['המסלולים: פיילוט ניו יורק','Tracks: the NY founding pilot'],impact:['BU · תקציר מנהלים','BU · Executive summary'],stories:['סיפורי בוגרים','Graduate stories'],doors:['חמש דלתות','Five doors'],thesis:['התזה','The thesis'],offer:['BU USA: חשיפה, העמקה, התמחות','BU USA: exposure, deepening, specialization'],deck:['המצגת','The deck'],israel:['חלון לישראל','Israel window'],people:['אנשים','People'],room:['חדר פנימי','Inner room'],intel:['מודיעין ותוכנית לכל פגישה','Intel'],library:['חומרים','Materials'],site:['bu-tech.org','bu-tech.org']};
+function rail(){$('#rail').innerHTML='<div class="mk"><img src="assets/brand/mark.png" alt="BU"></div>'+NAV.filter(n=>n[0]==='hr'||!n[3]||(n[3]===1?isInt():lang==='he')).map(n=>n[0]==='hr'?'<hr>':`<button data-go="${n[0]}" ${view===n[0]?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${I[n[0]]}</svg>${L(n[1],n[2])}</button>`).join('')}
+function chrome(){const h=document.documentElement;h.lang=lang;h.dir=lang==='he'?'rtl':'ltr';h.classList.toggle('int',isInt());
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+ $('#lockb').style.display=lang==='he'?'':'none';$('#lockt').textContent=isInt()?'פנימי · נעילה':'פנימי';$('#lIL').textContent=L('ישראל','Israel');
+ $('#vt').innerHTML=L(...TITLES[view])+(isInt()?' <small>פנימי</small>':'');}
+let pg=null,pages=[];
+function render(keep){
+ if((view==='room'||view==='intel')&&!isInt())view='home';if(view==='people')view='home';
+ rail();chrome();pages=V[view]();const i=Math.min(keep?(idx[view]||0):0,pages.length-1);
+ $('#view').innerHTML=`<div class="pager" id="pg">${pages.map(p=>`<section class="pg ${p.cls||''}">${p.h}</section>`).join('')}</div>`+(pages.length>1?`<div class="pnav"><button class="ar pv" aria-label="${L('הקודם','Previous')}">${arrow}</button><div class="dots">${pages.map((_,j)=>`<button data-dot="${j}" aria-label="${j+1}"></button>`).join('')}</div><button class="ar nx" aria-label="${L('הבא','Next')}">${arrow}</button></div>`:'');
+ pg=$('#pg');goto(i,true);pg.addEventListener('scroll',onScroll,{passive:true});dragScroll(pg,k=>goto(k));
+ if(SH.o)drawV();}
+function cur(){return Math.round(Math.abs(pg.scrollLeft)/pg.clientWidth)}
+function goto(i,instant){i=Math.max(0,Math.min(pages.length-1,i));const el=pg.children[i];if(el)el.scrollIntoView({behavior:instant?'instant':'smooth',inline:'start',block:'nearest'});setIdx(i)}
+function setIdx(i){idx[view]=i;document.querySelectorAll('[data-dot]').forEach((d,j)=>d.classList.toggle('on',j===i));const p=$('.pnav .pv'),n=$('.pnav .nx');if(p)p.disabled=i===0;if(n)n.disabled=i===pages.length-1;
+ document.querySelectorAll('.pg video').forEach(v=>{if(!v.closest('.pg').isSameNode(pg.children[i]))v.pause()});
+ const h=view+(i?'-'+(i+1):'');if(location.hash.slice(1)!==h){try{history.replaceState(null,'','#'+h)}catch(e){}}}
+let stt=null;function onScroll(){clearTimeout(stt);stt=setTimeout(()=>{const i=cur();if(i!==idx[view])setIdx(i)},90)}
+function show(v,i){if(SH.o)closeV();view=v;idx[v]=i||0;ls.set('view',v);render(true)}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href]');
+ if(a&&/^https?:/i.test(a.getAttribute('href'))){e.preventDefault();openV({kind:'url',url:a.href,title:a.textContent.trim()||a.hostname});return} // nothing leaves the app
+ const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(t.id==='shX'){closeV();return}
+ if(d.mode){if(d.mode!=='retry')SH.o.mode=d.mode;drawV();return}
+ if(d.step){goSlide((SH.o.n||1)+(+d.step));return}
+ if(d.slide){goSlide(+d.slide);return}
+ if(d.url){openV({kind:'url',url:d.url,title:d.title});return}
+ if(d.open){openKey(d.open);return}
+ if(d.storyFull){openV({kind:'story',id:d.storyFull,mode:'text'});return}
+ if(d.story){show('stories',+d.story);return}
+ if(d.go){show(d.go);return}
+ if(d.lang){lang=d.lang;ls.set('lang',lang);render(true);return}
+ if(d.page){goto(+d.page);return}
+ if(d.dot){goto(+d.dot);return}
+ if(t.closest('.pnav')&&t.classList.contains('pv')){goto(cur()-1);return}
+ if(t.closest('.pnav')&&t.classList.contains('nx')){goto(cur()+1);return}
+ if(d.gal){gal=+d.gal;render(true);return}
+ if(d.mtg){mtg=d.mtg;render(true);return}
+ if(d.doc){doc=d.doc;render(true);return}
+ if(d.tr){tr=d.tr;render(true);return}
+ if(t.id==='openLock'||t.id==='lockb'){if(isInt()){lock()}else openDlg();return}
+ if(t.id==='cnl'){closeDlg();return}
+});
+document.addEventListener('keydown',e=>{
+ if($('#dlg').classList.contains('on')){if(e.key==='Escape')closeDlg();return}
+ const fwd=k=>(k==='ArrowLeft')===(lang==='he');
+ if(SH.o){if(e.key==='Escape'){closeV();return}
+  if(SH.o.kind==='deck'&&SH.o.mode==='slides'&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){goSlide((SH.o.n||1)+(e.key==='ArrowRight'?1:-1))}
+  if(e.key==='Tab'){const f=[...$('#sheet').querySelectorAll('button,iframe,[href]')].filter(x=>!x.disabled);if(f.length){const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}}
+  return}
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft')goto(cur()+(fwd(e.key)?1:-1))});
+// swipe between slides in the viewer
+window.addEventListener('online',()=>{if(SH.o)drawV()});window.addEventListener('offline',()=>{if(SH.o)drawV()});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1).split('-');if(!NAV.some(n=>n[0]===h[0]))return;const i=h[1]?(+h[1]-1):0;if(h[0]!==view){view=h[0];idx[view]=i;render(true)}else if(i!==idx[view])goto(i,true)});
+window.addEventListener('resize',()=>{if(pg)goto(idx[view]||0,true)});
+function clocks(){const f=z=>new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:z}).format(new Date());$('#cNY').textContent=f('America/New_York');$('#cIL').textContent=f('Asia/Jerusalem')}
+clocks();setInterval(clocks,20000);
+
+/* ---------- vault ---------- */
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function unlock(pw){const v=await (await fetch('assets/vault.json',{cache:'no-cache'})).json();
+ const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(v.salt),iterations:v.it,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+ const gz=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(v.iv)},key,b64(v.ct));
+ const txt=await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+ X=JSON.parse(txt);C=X.content;}
+function openDlg(){$('#dlgT').textContent='מצב פנימי';$('#dlgS').textContent='הזינו סיסמה כדי לפתוח את כל החומרים: פגישות, מסמכים, תמלולים ותמחור.';$('#remT').textContent='לזכור במכשיר הזה';$('#ok').textContent='פתיחה';$('#cnl').textContent='ביטול';$('#err').textContent='';$('#pw').value='';$('#dlg').classList.add('on');setTimeout(()=>$('#pw').focus(),50)}
+function closeDlg(){$('#dlg').classList.remove('on')}
+$('#unl').addEventListener('submit',async e=>{e.preventDefault();$('#ok').disabled=true;$('#err').textContent='פותח…';
+ try{await unlock($('#pw').value);if($('#rem').checked)ls.set('k',$('#pw').value);closeDlg();render(true)}catch(err){$('#err').textContent='סיסמה שגויה'}finally{$('#ok').disabled=false}});
+function lock(){X=null;C=P;ls.set('k',null);render(true)}
+
+/* ---------- boot ---------- */
+lang=ls.get('lang')||'he';
+fetch('content.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(async j=>{P=C=j;const k=ls.get('k');if(k){try{await unlock(k)}catch(e){ls.set('k',null)}}
+ const h=location.hash.slice(1).split('-');const v=NAV.some(n=>n[0]===h[0])?h[0]:(ls.get('view')||'home');view=v;idx[v]=h[1]?(+h[1]-1):0;render(true)})
+ .catch(()=>{$('#view').innerHTML=`<div class="pg"><h2>${L('התוכן לא נטען','Content did not load')}</h2><p class="lead">content.json</p></div>`});
+if(!framed&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
