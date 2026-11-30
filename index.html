@@ -10,6 +10,14 @@
 <link rel="icon" href="assets/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preload" href="assets/fonts/plex-hebrew-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/frank-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Heebo';font-weight:300;font-display:swap;src:url(assets/fonts/heebo-hebrew-300.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Heebo';font-weight:300;font-display:swap;src:url(assets/fonts/heebo-latin-300.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Heebo';font-weight:400;font-display:swap;src:url(assets/fonts/heebo-hebrew-400.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Heebo';font-weight:400;font-display:swap;src:url(assets/fonts/heebo-latin-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Heebo';font-weight:500;font-display:swap;src:url(assets/fonts/heebo-hebrew-500.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Heebo';font-weight:500;font-display:swap;src:url(assets/fonts/heebo-latin-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Heebo';font-weight:700;font-display:swap;src:url(assets/fonts/heebo-hebrew-700.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Heebo';font-weight:700;font-display:swap;src:url(assets/fonts/heebo-latin-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'BU Sans';font-style:normal;font-weight:200;font-display:swap;src:url(assets/fonts/plex-hebrew-200.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
 @font-face{font-family:'BU Sans';font-style:normal;font-weight:200;font-display:swap;src:url(assets/fonts/plex-latin-200.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'BU Sans';font-style:normal;font-weight:300;font-display:swap;src:url(assets/fonts/plex-hebrew-300.woff2) format('woff2');unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
@@ -528,6 +536,29 @@ h3{font-weight:500}
 .slow{position:absolute;inset:0;display:grid;place-items:center;background:rgba(245,246,249,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:3;padding:20px;text-align:center}
 .slow .card{max-width:520px}
 @media(max-width:800px){.offc{display:none}}
+
+/* ===== Dossier presenter ===== */
+.dsv{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto;background:radial-gradient(1200px 700px at 50% 0%,#24346e,#101a3d)}
+.dtrack{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+.dtrack::-webkit-scrollbar{display:none}
+.dslide{flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;overflow:hidden}
+.dpg{width:1123px;height:794px;flex:none;transform:scale(var(--k,.8));transform-origin:center;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06);border-radius:6px;overflow:hidden;direction:ltr;text-align:left;font-family:Heebo,sans-serif;-webkit-user-select:text;user-select:text}
+.dslide{--w:calc(1123px*var(--k,.8));--h:calc(794px*var(--k,.8))}
+.dslide .dpg{margin:calc((var(--h) - 794px)/2) calc((var(--w) - 1123px)/2)}
+.dbar{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 16px 14px;flex-wrap:wrap}
+.dbar .ar{width:auto;padding:0 18px;border-radius:999px;min-height:44px;font:500 calc(15px*var(--s,1)) 'BU Sans',sans-serif;background:rgba(255,255,255,.1);color:#fff;border:0}
+.dbar .ar:disabled{opacity:.3}
+.dparts{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.dparts button{border:0;background:none;color:rgba(255,255,255,.75);min-height:40px;padding:0 16px;border-radius:999px;font:500 calc(15px*var(--s,1)) 'BU Sans',sans-serif;transition:background .35s var(--spring),color .2s}
+.dparts button[aria-pressed=true]{background:#fff;color:var(--navy);font-weight:600}
+.dnav{position:absolute;top:calc(50% - 40px);width:54px;height:54px;border-radius:50%;border:0;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);display:grid;place-items:center;color:#fff;z-index:2}
+.dnav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dprev{left:14px}.dnext{right:14px}
+@media (hover:none){.dnav{opacity:.0;pointer-events:none}}
+.dsel{min-height:42px;border-radius:999px;border:0;padding:0 14px;font:500 calc(15px*var(--s,1)) 'BU Sans',sans-serif;background:rgba(255,255,255,.12);color:#fff;max-width:280px}
+.dsel option{color:#182752}
+#shB .dpg :where(h1,h2,h3,h4,h5,p,ul,ol,li,a,b,i,em,strong,span,div,img,table,thead,tbody,tr,td,th,figure,figcaption,blockquote,q,small,hr,section,article,header,footer){all:revert}
+.dpg img{max-width:none}
 </style>
 <script>(function(){function f(){var w=innerWidth,h=innerHeight,r=Math.min(w/1280,h/800);if(w<h)r=Math.min(w/900,h/1200);var v=Math.max(.82,Math.min(1.45,r));if(w<=800)v=Math.max(.85,Math.min(1,w/430));document.documentElement.style.setProperty('--s',v.toFixed(3))}f();addEventListener('resize',function(){f();if(window.rail&&window.view!==undefined){}});addEventListener('orientationchange',function(){setTimeout(f,150)})})()</script></head>
 <body>
@@ -623,7 +654,7 @@ function projCards(){const P=C.projects2;const it=P.items.filter(x=>(PF.tr==='al
 function projFilters(){const P=C.projects2,ys=[...new Set(P.items.map(x=>x.y))].sort((a,b)=>b-a),cnt=k=>P.items.filter(x=>x.tr===k).length;
  return `<div class="pfb"><div class="seg2" role="group" aria-label="${L('מסלול','Track')}"><button data-pf="tr:all" aria-pressed="${PF.tr==='all'}">${L('כל המסלולים','All tracks')}</button>${Object.keys(P.tracks).map(k=>`<button data-pf="tr:${k}" aria-pressed="${PF.tr===k}" style="--tc:${TRC[k]}"><i></i>${T(P.tracks[k])}<small>${cnt(k)}</small></button>`).join('')}</div>
  <div class="seg2" role="group" aria-label="${L('שנה','Year')}"><button data-pf="y:all" aria-pressed="${PF.y==='all'}">${L('כל השנים','All years')}</button>${ys.map(y=>`<button data-pf="y:${y}" aria-pressed="${PF.y==String(y)}">${y}</button>`).join('')}</div></div>`}
-V.projects=()=>{const P=C.projects2;if(!P)return [];return [{cls:'free',h:`<p class="k">${L('פרויקטים','Projects')}</p>${hd(L('בני נוער בונים.','Teens build.'),L('ללקוחות אמיתיים.','For real clients.'))}<p class="lead">${T(P.lead)}</p><div id="pfB">${projFilters()}</div><div class="pjg" id="pjG">${projCards()}</div><p class="src">${T(P.src)}</p>`}]};
+V.projects=()=>{const P=C.projects2;if(!P)return [];return [{cls:'free',h:`<p class="k">${L('פרויקטים','Projects')}</p>${hd(L('בני נוער בונים.','Teens build.'),L('ללקוחות אמיתיים.','For real clients.'))}<p class="lead">${T(P.lead)}</p><div class="row" style="gap:10px;margin:-6px 0 16px;flex-wrap:wrap"><button class="btn" data-dsstart="first">${ico.play}${L('הצגת הפרויקטים','Present the projects')}</button><button class="btn gh" data-dsstart="ml">${L('סקירת האקתון ML 2025','ML hackathon 2025 overview')}</button></div><div id="pfB">${projFilters()}</div><div class="pjg" id="pjG">${projCards()}</div><p class="src">${T(P.src)}</p>`}]};
 function projDoc(x){const P=C.projects2;return `<div class="sh-doc"><article class="doc pjd" style="--tc:${TRC[x.tr]}">${x.img?`<img src="${esc(x.img)}" alt="">`:''}<p class="ib">${T(P.tracks[x.tr])} · ${esc(x.yl)}${x.aw?' · '+T(x.aw):''}</p><h2>${esc(T(x.n))}</h2><p class="lead" style="color:var(--ink)">${T(x.line)}</p><h3>${L('הבריף','The brief')}</h3><p>${T(x.brief)}</p><h3>${L('למה זה קשה','Why it was hard')}</h3><p>${T(x.hard)}</p><p class="src">${T(P.src)}</p></article></div>`}
 V.ai=()=>{const A=C.aiSyl;if(!A)return [];const src=`<p class="src">${T(A.src)}</p>`;const tbl=(o)=>`<div class="tw"><table class="tb2"><thead><tr>${o.head.map(h=>`<th>${T(h)}</th>`).join('')}</tr></thead><tbody>${o.rows.map(r=>`<tr>${r.map((c,i)=>`<td>${i===0?'<b>':''}${typeof c==='string'?esc(c):T(c)}${i===0?'</b>':''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
  return [
@@ -636,6 +667,37 @@ V.ai=()=>{const A=C.aiSyl;if(!A)return [];const src=`<p class="src">${T(A.src)}<
  {h:`<p class="k"><b>06 |</b>${L('מגמת ML · כיתה י״ב','The ML major · Grade 12')}</p>${hd(T(A.ml.t),T(A.ml.t2))}<div class="g3 fill">${A.ml.units.map((u,i)=>`<div class="card"><span class="onum" style="font-size:calc(48px*var(--s,1))">${i+1}</span><h3 style="color:var(--navy);direction:auto">${typeof u[0]==='string'?esc(u[0]):T(u[0])}</h3><p>${T(u[1])}</p></div>`).join('')}</div><p class="sm" style="margin-top:12px">${T(A.ml.note)}</p>${src}`},
  {h:`<p class="k"><b>07 |</b>${L('איך מלמדים AI','How we teach AI')}</p>${hd(T(A.how.t),T(A.how.t2))}<div class="g3 fill">${A.how.units.map(u=>`<div class="card"><h3 style="color:var(--navy)">${T(u[0])}</h3><p>${T(u[1])}</p></div>`).join('')}</div>${src}`},
  ...(isInt()&&A.internal?[{h:`<span class="ib">${L('פנימי · מה אופיר צריך','Internal · what Ofir needs')}</span>${hd(L('התוכן קיים.','The content exists.'),L('צריך להכין אותו לארה״ב.','It still has to be made ready for the US.'))}<div class="g2 fill">${A.internal.notes.map(n=>`<div class="card"><p style="font-size:calc(21px*var(--s,1))">${T(n)}</p></div>`).join('')}</div>`}]:[])]};
+
+/* ---------- project dossiers: presenter ---------- */
+let DOS=null;const DCODE={yv:'yv',hl:'hl',ev:'ev',fa:'fa',vc:'vc',pt:'pt',dc:'dc',pa:'pa',hb:'hb',kt:'kt',na:'na',sc:'sc',ss:'ss',sk:'sk',ag:'ag',sp:'sp'};
+const DPART={Cover:['שער','Cover'],Brief:['הבריף','Brief'],Projects:['הפרויקטים','Projects'],Context:['ההקשר','Context'],Judges:['השופטים','Judges'],Build:['הבנייה','Build'],Product:['המוצר','Product']};
+async function loadDos(){if(DOS)return DOS;DOS=await (await fetch('assets/dossiers.json')).json();return DOS}
+function dosList(){const P=C.projects2,it=P.items.filter(x=>(PF.tr==='all'||x.tr===PF.tr)&&(PF.y==='all'||x.y===+PF.y)&&DOS[x.id]);const L2=[];
+ if((PF.tr==='all'||PF.tr==='ml')&&(PF.y==='all'||PF.y==='2025')&&DOS.ml)L2.push({id:'ml',n:L('האקתון ML 2025 · סקירה','ML hackathon 2025 · overview')});
+ it.forEach(x=>{if(x.id==='vc'&&L2.length&&L2[0].id==='ml'){} L2.push({id:x.id,n:T(x.n)})});return L2}
+async function openDos(startId){await loadDos();const list=dosList();const pages=[];list.forEach(p=>DOS[p.id].forEach((pg,i)=>pages.push({pid:p.id,n:p.n,part:pg.p,i,cnt:DOS[p.id].length,h:pg.h})));
+ let start=pages.findIndex(p=>p.pid===startId);if(start<0)start=0;openV({kind:'dossier',pages,list,cur:start,title:pages[start].n})}
+function dosFit(){const t=$('#dsT');if(!t)return;const W=t.clientWidth,H=t.clientHeight;const k=Math.min((W-32)/1123,(H-24)/794);t.style.setProperty('--k',k.toFixed(4))}
+function dosFill(i){const o=SH.o;if(!o||o.kind!=='dossier')return;for(let j=Math.max(0,i-2);j<=Math.min(o.pages.length-1,i+2);j++){const el=document.querySelector(`#dsT .dpg[data-i="${j}"]`);if(el&&!el.dataset.f){el.innerHTML=o.pages[j].h;el.dataset.f=1}}}
+function dosMark(i){const o=SH.o;if(!o||o.kind!=='dossier')return;o.cur=i;const p=o.pages[i];$('#shT').textContent=p.n;dosFill(i);
+ const c=$('#dsC');if(c)c.innerHTML=`<bdi dir="ltr">${p.i+1} / ${p.cnt}</bdi>`;
+ document.querySelectorAll('#dsParts button').forEach(b=>{const on=+b.dataset.dsgo===i-p.i+(+b.dataset.k);b.setAttribute('aria-pressed',+b.dataset.k===p.i)});
+ const bar=$('#dsParts');if(bar&&bar.dataset.pid!==p.pid){bar.dataset.pid=p.pid;bar.innerHTML=DOS[p.pid].map((pg,k)=>`<button data-dsgo="${i-p.i+k}" data-k="${k}" aria-pressed="${k===p.i}">${L(...DPART[pg.p])}</button>`).join('')}
+ const pr=$('#dsPrevP'),nx=$('#dsNextP'),li=o.list.findIndex(x=>x.id===p.pid);if(pr)pr.disabled=li<=0;if(nx)nx.disabled=li>=o.list.length-1;
+ const sel=$('#dsSel');if(sel)sel.value=p.pid}
+let dosLock=0;function dosGo(i,instant){const t=$('#dsT');if(!t)return;const o=SH.o;i=Math.max(0,Math.min(o.pages.length-1,i));dosLock=Date.now()+(instant?50:700);t.scrollTo({left:i*t.clientWidth,behavior:instant?'instant':'smooth'});dosMark(i)}
+function dosProj(d){const o=SH.o,p=o.pages[o.cur],li=o.list.findIndex(x=>x.id===p.pid)+d;if(li<0||li>=o.list.length)return;dosGo(o.pages.findIndex(x=>x.pid===o.list[li].id))}
+function dosDraw(B,tools){const o=SH.o;$('#shT').textContent=o.pages[o.cur].n;
+ tools.innerHTML=`<select id="dsSel" class="dsel" aria-label="${L('פרויקט','Project')}">${o.list.map(x=>`<option value="${x.id}">${esc(x.n)}</option>`).join('')}</select><span class="cnt" id="dsC"></span>`;
+ B.innerHTML=`<div class="dsv"><div class="dtrack" id="dsT" dir="ltr">${o.pages.map((p,j)=>`<div class="dslide"><div class="dpg" data-i="${j}" lang="en"></div></div>`).join('')}</div>
+ <div class="dbar"><button class="ar" id="dsPrevP" aria-label="${L('הפרויקט הקודם','Previous project')}">${L('‹ פרויקט קודם','‹ Previous project')}</button><div class="dparts" id="dsParts"></div><button class="ar" id="dsNextP" aria-label="${L('הפרויקט הבא','Next project')}">${L('פרויקט הבא ›','Next project ›')}</button></div>
+ <button class="dnav dprev" data-dstep="-1" aria-label="${L('הקודם','Previous')}"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="dnav dnext" data-dstep="1" aria-label="${L('הבא','Next')}"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>`;
+ const t=$('#dsT');dosFit();requestAnimationFrame(()=>{dosFit();dosGo(o.cur,true)});let tm=null;
+ t.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(Date.now()<dosLock)return;const k=Math.round(t.scrollLeft/t.clientWidth);if(k!==SH.o.cur)dosMark(k)},70)},{passive:true});dragScroll(t,k=>dosGo(k));
+ $('#dsSel').addEventListener('change',e=>dosGo(o.pages.findIndex(x=>x.pid===e.target.value)));
+ $('#dsPrevP').onclick=()=>dosProj(-1);$('#dsNextP').onclick=()=>dosProj(1)}
+window.addEventListener('resize',()=>{if(SH.o&&SH.o.kind==='dossier'){dosFit();dosGo(SH.o.cur,true)}});
+document.addEventListener('keydown',e=>{if(!SH.o||SH.o.kind!=='dossier')return;if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();dosGo(SH.o.cur+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();dosGo(SH.o.cur-1)}});
 
 V.stories=()=>{const S=C.stories,it=S.items,B=S.brooklyn;
 return [{h:`<p class="k">${L('סיפורי בוגרים','Graduate stories')}</p>${hd(L('אנשים אמיתיים.','Real people.'),L('דרכים אמיתיות.','Real paths.'))}<p class="lead">${T(S.intro)}</p>
@@ -767,6 +829,7 @@ function drawV(){const o=SH.o,B=$('#shB'),tools=$('#shTools');$('#shXt').textCon
   tl=ONLINE()?seg([['live',L('באתר','On the site')],...(lang==='he'?[['text',L('בעברית','In Hebrew')]]:[])]):seg([['text',L('הכתבה','Article')],...(lang==='he'?[['en','English']]:[])]);
   const paras=o.mode==='en'?F.en:(F[lang]||F.en),dir=o.mode==='en'||lang==='en'?'ltr':'rtl',ttl=o.mode==='en'?F.title.en:T(F.title);
   h=o.mode==='live'?live(x.url,'text'):`<div class="sh-doc"><article class="doc" dir="${dir}" style="font-size:calc(22px*var(--s,1))"><p class="ib">${T(x.where)} · ${esc(x.date)}</p><h2 style="font-size:calc(34px*var(--s,1))">${esc(ttl)}</h2>${paras.map(t=>`<p>${esc(t)}</p>`).join('')}<p class="src">${L('מקור: ','Source: ')}bu-tech.org/stories · ${esc(x.date)}${lang==='he'&&o.mode!=='en'?L(' · תרגום לעברית','')+'':''}</p></article></div>`}
+ else if(o.kind==='dossier'){dosDraw(B,tools);return}
  else if(o.kind==='proj'){const x=C.projects2.items.find(y=>y.id===o.id);$('#shT').textContent=T(x.n);h=projDoc(x)}
  else{$('#shT').textContent=o.title||o.url;h=live(o.url,null)}
  tools.innerHTML=tl;B.innerHTML=h;
@@ -832,7 +895,10 @@ document.addEventListener('click',e=>{
  if(d.wait){t.closest('.slow').remove();return}
  if(d.live){SAVED=false;offChip();render(true);return}
  if(d.pf){const [k,v]=d.pf.split(':');PF[k]=v;$('#pfB').innerHTML=projFilters();const g=$('#pjG');g.classList.add('swap');setTimeout(()=>{g.innerHTML=projCards();g.classList.remove('swap')},140);return}
- if(d.proj){const x=C.projects2.items.find(y=>y.id===d.proj);openV({kind:'proj',id:x.id,title:T(x.n)});return}
+ if(d.proj){openDos(d.proj).catch(()=>{const x=C.projects2.items.find(y=>y.id===d.proj);openV({kind:'proj',id:x.id,title:T(x.n)})});return}
+ if(d.dsstart){openDos(d.dsstart);return}
+ if(d.dstep){dosGo(SH.o.cur+(+d.dstep));return}
+ if(d.dsgo!==undefined){dosGo(+d.dsgo);return}
  if(d.storyFull){openV({kind:'story',id:d.storyFull,mode:ONLINE()?'live':'text'});return}
  if(d.story){show('stories',+d.story);return}
  if(d.go){show(d.go);return}
