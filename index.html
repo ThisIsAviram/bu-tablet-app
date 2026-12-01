@@ -1280,6 +1280,10 @@ html.mxon #mxfab,body:has(.sheet.on) #mxfab,body:has(.dlg[open]) #mxfab{opacity:
 #dsT.dz{overflow:hidden!important;touch-action:none}
 #dzr{position:fixed;left:50%;top:64px;transform:translateX(-50%) translateY(-14px);z-index:9500;border:0;border-radius:999px;padding:11px 20px;background:#182853;color:#fff;font:700 13.5px 'BU Sans',sans-serif;box-shadow:0 16px 40px -12px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .2s,transform .3s cubic-bezier(.2,.8,.2,1)}
 #dzr.on{opacity:1;pointer-events:auto;transform:translateX(-50%)}
+#mx.pass .mxhit{pointer-events:none}
+.mxplay{position:absolute;left:0;right:0;bottom:22px;margin-inline:auto;width:fit-content;z-index:5;display:flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:8px 20px 8px 8px;background:rgba(255,255,255,.96);color:#182853;font:700 15px 'BU Sans',sans-serif;cursor:pointer;box-shadow:0 20px 50px -16px rgba(0,0,0,.7)}
+.mxplay[hidden]{display:none}.mxplay span{width:38px;height:38px;border-radius:50%;background:#E0303A;color:#fff;display:grid;place-items:center;font-size:14px;padding-left:3px;animation:mxpulse 2.4s ease-out infinite}
+.mxplay.go{background:#182853;color:#fff}
 </style>
 <script>(function(){function f(){var w=innerWidth,h=innerHeight,r=Math.min(w/1280,h/800);if(w<h)r=Math.min(w/900,h/1200);var v=Math.max(.82,Math.min(1.45,r));if(w<=800)v=Math.max(.85,Math.min(1,w/430));document.documentElement.style.setProperty('--s',v.toFixed(3))}f();addEventListener('resize',function(){f();if(window.rail&&window.view!==undefined){}});addEventListener('orientationchange',function(){setTimeout(f,150)})})()</script></head>
 <body>
@@ -1812,12 +1816,12 @@ M.innerHTML=`<div class="mxstage" id="mxstage">${MX.live?`<iframe id="mxcanva" t
 <button class="mxic mxx" id="mxx" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <div class="mxcnt" id="mxn"></div>
 <button class="mxa mxp" id="mxprev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="mxa mxnx" id="mxnext" type="button" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-<section class="mxdock" id="mxdock" aria-live="polite"></section>
+<section class="mxdock" id="mxdock" aria-live="polite"></section><button class="mxplay" id="mxplay" type="button" hidden><span>▶</span><b>Play the film</b></button>
 <div class="mxsheet" id="mxpop"><div class="mxsc"><div class="mxsh"><div><em id="mxpk"></em><b id="mxpt"></b></div><span class="mxsr"><button type="button" id="mxlive" class="mxlv" hidden>Open the live system<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></button><button type="button" id="mxpx"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Back to slide <span id="mxpn"></span></button></span></div><iframe id="mxif" title="BU proof" src="index.html?embed=1&v=projects#projects"></iframe></div></div>`;
 document.body.appendChild(M);
 const fi=M.querySelector('#mxif');fi.addEventListener('load',()=>{fi.dataset.ok=1});
 const cf=M.querySelector('#mxcanva');if(cf){let first=true;cf.addEventListener('load',()=>{if(first){first=false;setTimeout(()=>{try{cf.src=BOB.canva+'#'+MX.p}catch(e){}},700)}M.classList.add('ready')});setTimeout(()=>M.classList.add('ready'),2500)}else M.classList.add('ready');
-M.querySelector('#mxx').onclick=mxClose;M.querySelector('#mxprev').onclick=()=>mxStep(-1);M.querySelector('#mxnext').onclick=()=>mxStep(1);M.querySelector('#mxpx').onclick=mxUnpop;
+M.querySelector('#mxx').onclick=mxClose;M.querySelector('#mxplay').onclick=()=>{M.classList.add('pass');const b=M.querySelector('#mxplay');b.classList.add('go');b.querySelector('b').textContent='Now tap the video';clearTimeout(MX.pt);MX.pt=setTimeout(()=>b.hidden=true,2600)};M.querySelector('#mxprev').onclick=()=>mxStep(-1);M.querySelector('#mxnext').onclick=()=>mxStep(1);M.querySelector('#mxpx').onclick=mxUnpop;
 const H=M.querySelector('#mxhit');let x0=null,dx=0;
 H.addEventListener('pointerdown',e=>{x0=e.clientX;dx=0;H.setPointerCapture(e.pointerId)});
 H.addEventListener('pointermove',e=>{if(x0!==null)dx=e.clientX-x0});
@@ -1831,7 +1835,7 @@ function mxStep(d){const L=mxPages(),k=L.indexOf(MX.p);mxGo(L[Math.max(0,Math.mi
 function mxGo(p){const M=document.getElementById('mx');if(!M)return;const L=mxPages();if(!L.includes(p))p=L[0];MX.p=p;
 const cf=M.querySelector('#mxcanva'),im=M.querySelector('#mximg');
 if(cf){try{cf.src=BOB.canva+'#'+p}catch(e){}}if(im){im.src='assets/bob/p'+String(p).padStart(2,'0')+'.jpg'}
-M.classList.toggle('mxvid',!!cf&&BOB.video.includes(p));
+M.classList.toggle('mxvid',!!cf&&BOB.video.includes(p));M.classList.remove('pass');{const b=M.querySelector('#mxplay');clearTimeout(MX.pt);b.classList.remove('go');b.querySelector('b').textContent='Play the film';b.hidden=!(cf&&BOB.video.includes(p))}
 M.querySelector('#mxn').textContent=String(p).padStart(2,'0')+' / '+String(MX.live?BOB.n:L[L.length-1]).padStart(2,'0')+(MX.live?'':' · offline');
 M.querySelector('#mxprev').disabled=p===L[0];M.querySelector('#mxnext').disabled=p===L[L.length-1];mxDock()}
 function mxDock(){const M=document.getElementById('mx'),d=M.querySelector('#mxdock'),q=PROOF[BOB.proofs[MX.p]];
