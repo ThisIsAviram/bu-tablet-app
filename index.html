@@ -874,6 +874,7 @@ html[lang=en] .recipe{--dir:-1}
 .cuc .cgo{align-self:flex-start;margin-top:6px;padding:10px 16px;border-radius:999px;background:var(--soft);color:var(--blue);font-weight:700;font-size:calc(15px*var(--s,1))}
 @media (prefers-reduced-motion:reduce){.fig .bd{transform:none!important;animation:none!important}.fig .bub{display:none}}
 
+.updt{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:9999;background:#3659F2;color:#fff;padding:12px 22px;border-radius:999px;font:600 15px/1 Heebo,Inter,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 </style>
 <script>(function(){function f(){var w=innerWidth,h=innerHeight,r=Math.min(w/1280,h/800);if(w<h)r=Math.min(w/900,h/1200);var v=Math.max(.82,Math.min(1.45,r));if(w<=800)v=Math.max(.85,Math.min(1,w/430));document.documentElement.style.setProperty('--s',v.toFixed(3))}f();addEventListener('resize',function(){f();if(window.rail&&window.view!==undefined){}});addEventListener('orientationchange',function(){setTimeout(f,150)})})()</script></head>
 <body>
@@ -1374,7 +1375,8 @@ function offChip(){const c=$('#offc');if(!c||framed)return;c.hidden=false;
  delete c.dataset.live;const p=OFF.total?Math.round(OFF.n/OFF.total*100):0;
  if(!navigator.onLine){c.className='offc ok';c.innerHTML=`<i></i>${L('ללא רשת · הכול שמור','Offline · all saved')}`;if(p<100)c.innerHTML=`<i></i>${L('ללא רשת','Offline')} · ${p}%`;return}
  if(p>=100){c.className='offc ok';c.innerHTML=`<i></i>${L('זמין ללא רשת','Available offline')}`}else{c.className='offc dl';c.innerHTML=`<i></i>${L('שומר במכשיר','Saving to device')} ${p}%`}}
-if(!framed&&'serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(!framed&&'serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(r=>{const up=()=>r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)up()});setInterval(up,15*60*1000)}).catch(()=>{});
+ {const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||done)return;done=true;const go=()=>location.reload();if(document.hidden)go();else{const t=document.createElement('div');t.className='updt';t.textContent=document.documentElement.lang==='he'?'גרסה חדשה נטענת…':'Loading new version…';document.body.appendChild(t);setTimeout(go,900)}})}
  navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='offline'){OFF=e.data;offChip()}});
  navigator.serviceWorker.ready.then(r=>{r.active&&r.active.postMessage('status');r.active&&r.active.postMessage('fill');setInterval(()=>{if(OFF.n<OFF.total&&r.active)r.active.postMessage('status')},4000)});
  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
