@@ -1248,7 +1248,7 @@ html.mxon #mxfab,body:has(.sheet.on) #mxfab,body:has(.dlg[open]) #mxfab{opacity:
 .mxsh button span{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:999px;background:#E0303A;color:#fff;font-size:11.5px}
 #mxif{flex:1;width:100%;border:0;background:#EEF1F6}
 @media(prefers-reduced-motion:reduce){#mx,#mx *{transition-duration:.01ms!important;animation:none!important}}
-</style>
+.mxsr{display:flex;gap:8px;align-items:center}.mxsh .mxlv{background:#E0303A;color:#fff;padding:10px 14px 10px 16px}.mxsh .mxlv[hidden]{display:none}.mxsh .mxsr>button:not(.mxlv){}</style>
 <script>(function(){function f(){var w=innerWidth,h=innerHeight,r=Math.min(w/1280,h/800);if(w<h)r=Math.min(w/900,h/1200);var v=Math.max(.82,Math.min(1.45,r));if(w<=800)v=Math.max(.85,Math.min(1,w/430));document.documentElement.style.setProperty('--s',v.toFixed(3))}f();addEventListener('resize',function(){f();if(window.rail&&window.view!==undefined){}});addEventListener('orientationchange',function(){setTimeout(f,150)})})()</script></head>
 <body>
 <div class="app">
@@ -1757,7 +1757,7 @@ function stopFilms(){document.querySelectorAll('.bufilm.on').forEach(f=>{const f
 const EMB=new URLSearchParams(location.search).has('embed');if(EMB)document.documentElement.classList.add('emb');
 const BOB={canva:'https://www.canva.com/design/DAHcfqF8ifE/g_K5tD8pMAWfaewuncrU_A/view?embed',n:12,video:[1],snap:{1:1,2:1,3:1,4:1,5:1,6:1,7:1,8:1,9:1,10:1,12:1},
 proofs:{3:'yv',4:'yv',5:'th',7:'bu'}};
-const PROOF={yv:{v:'projects',img:'assets/proj-yv.jpg',k:'Why BU?',t:'Yad Vashem: a real student project',d:'The live AI search teens built on the Yad Vashem archive, and 15 more projects.'},
+const PROOF={yv:{v:'projects',dos:'yv',live:'https://memory-search-quest.base44.app/',img:'assets/proj-yv.jpg',k:'Why BU?',t:'Yad Vashem: a real student project',d:'The live AI search teens built on the Yad Vashem archive, and 15 more projects.'},
 th:{v:'thesis',img:'assets/mentor.jpg',k:'Our goals',t:'The graduate profile and the college path',d:'Project work as real evidence. Never an admission promise.'},
 bu:{v:'israel',img:'assets/beitudi/render1.jpg',k:'Why a physical center?',t:'Beit Udi, Be\'er Sheva: a center already running',d:'Photos and video from the building, the labs and the teens.'}};
 const NAMES={projects:'Projects',thesis:'The thesis',israel:'Israel'};
@@ -1772,7 +1772,7 @@ M.innerHTML=`<div class="mxstage" id="mxstage">${MX.live?`<iframe id="mxcanva" t
 <div class="mxcnt" id="mxn"></div>
 <button class="mxa mxp" id="mxprev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="mxa mxnx" id="mxnext" type="button" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
 <section class="mxdock" id="mxdock" aria-live="polite"></section>
-<div class="mxsheet" id="mxpop"><div class="mxsc"><div class="mxsh"><div><em id="mxpk"></em><b id="mxpt"></b></div><button type="button" id="mxpx"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Back to slide <span id="mxpn"></span></button></div><iframe id="mxif" title="BU proof" src="index.html?embed=1&v=projects#projects"></iframe></div></div>`;
+<div class="mxsheet" id="mxpop"><div class="mxsc"><div class="mxsh"><div><em id="mxpk"></em><b id="mxpt"></b></div><span class="mxsr"><button type="button" id="mxlive" class="mxlv" hidden>Open the live system<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></button><button type="button" id="mxpx"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Back to slide <span id="mxpn"></span></button></span></div><iframe id="mxif" title="BU proof" src="index.html?embed=1&v=projects#projects"></iframe></div></div>`;
 document.body.appendChild(M);
 const fi=M.querySelector('#mxif');fi.addEventListener('load',()=>{fi.dataset.ok=1});
 const cf=M.querySelector('#mxcanva');if(cf){let first=true;cf.addEventListener('load',()=>{if(first){first=false;setTimeout(()=>{try{cf.src=BOB.canva+'#'+MX.p}catch(e){}},700)}M.classList.add('ready')});setTimeout(()=>M.classList.add('ready'),2500)}else M.classList.add('ready');
@@ -1796,16 +1796,19 @@ M.querySelector('#mxprev').disabled=p===L[0];M.querySelector('#mxnext').disabled
 function mxDock(){const M=document.getElementById('mx'),d=M.querySelector('#mxdock'),q=PROOF[BOB.proofs[MX.p]];
 if(!q){M.classList.remove('dk');return}
 d.innerHTML=`<button type="button" class="mxpc" id="mxpc"><img src="${q.img}" alt=""><span class="tx"><em>The proof behind this slide</em><b>${q.t}</b><i>${q.d}</i></span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>`;
-d.querySelector('#mxpc').onclick=()=>mxPop(q.v,'Slide '+MX.p+' · '+q.k,q.t);M.classList.remove('dk');void d.offsetWidth;M.classList.add('dk')}
-function mxPop(v,kick,ttl){const M=document.getElementById('mx'),P=M.querySelector('#mxpop'),f=M.querySelector('#mxif');M.querySelector('#mxpk').textContent=kick||'';M.querySelector('#mxpt').textContent=ttl||NAMES[v]||v;M.querySelector('#mxpn').textContent=MX.p;
-const hard=()=>{delete f.dataset.ok;f.src='index.html?embed=1&v='+v+'&t='+Date.now()+'#'+v};
-if(f.dataset.ok){try{f.contentWindow.location.hash=v;f.contentWindow.scrollTo(0,0)}catch(e){hard()}}else hard();
+d.querySelector('#mxpc').onclick=()=>mxPop(q.v,'Slide '+MX.p+' · '+q.k,q.t,q);M.classList.remove('dk');void d.offsetWidth;M.classList.add('dk')}
+function mxPop(v,kick,ttl,q){q=q||{};const M=document.getElementById('mx'),P=M.querySelector('#mxpop'),f=M.querySelector('#mxif');M.querySelector('#mxpk').textContent=kick||'';M.querySelector('#mxpt').textContent=ttl||NAMES[v]||v;M.querySelector('#mxpn').textContent=MX.p;
+const hard=()=>{delete f.dataset.ok;f.src='index.html?embed=1&v='+v+(q.dos?'&dos='+q.dos:'')+'&t='+Date.now()+'#'+v};
+if(f.dataset.ok){try{const w=f.contentWindow;try{w.mxEmb.close()}catch(e){}w.location.hash=v;w.scrollTo(0,0);if(q.dos)setTimeout(()=>{try{w.mxEmb.open(q.dos)}catch(e){hard()}},350)}catch(e){hard()}}else hard();
+const lb=M.querySelector('#mxlive');lb.hidden=!(q.live&&navigator.onLine);lb.onclick=()=>{try{window.open(q.live,'_blank','noopener')}catch(e){}};
 P.classList.add('on');M.classList.add('popped');MX.pop=v;mxWake()}
 function mxUnpop(){const M=document.getElementById('mx');if(!M)return;M.querySelector('#mxpop').classList.remove('on');M.classList.remove('popped');MX.pop=null;mxWake()}
 function mxClose(){mxUnpop();MX.o=false;const M=document.getElementById('mx');document.documentElement.classList.remove('mxon');if(M){M.classList.remove('in');setTimeout(()=>M.remove(),250)}try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
 addEventListener('keydown',e=>{if(!MX.o)return;if(e.key==='Escape'){MX.pop?mxUnpop():mxClose();e.preventDefault();return}if(MX.pop)return;
 if(['ArrowRight','PageDown',' '].includes(e.key)){mxStep(1);e.preventDefault();e.stopPropagation()}else if(['ArrowLeft','PageUp'].includes(e.key)){mxStep(-1);e.preventDefault();e.stopPropagation()}},true);
 if(EMB)addEventListener('hashchange',()=>{const h=location.hash.slice(1).split('-');if(V[h[0]]&&h[0]!==view){view=h[0];idx[view]=h[1]?(+h[1]-1):0;render(true)}});
+if(EMB){window.mxEmb={open:id=>openDos(id),close:()=>{if(SH.o)closeV()}};}
+if(EMB){const dq=new URLSearchParams(location.search).get('dos');if(dq)addEventListener('load',()=>setTimeout(()=>{try{openDos(dq)}catch(e){}},600))}
 if(EMB)addEventListener('keydown',e=>{if(e.key==='Escape')try{parent.postMessage('mx-esc',location.origin)}catch(_){}});
 addEventListener('message',e=>{if(e.origin===location.origin&&e.data==='mx-esc'&&MX.o){MX.pop?mxUnpop():mxClose()}});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mxFab);else mxFab();
