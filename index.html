@@ -1013,6 +1013,18 @@ html[dir=rtl] .buh-bg::after{background:linear-gradient(270deg,rgba(11,26,92,.94
 .buct{margin-top:10px!important;color:#101120!important;font-size:calc(14px*var(--s,1))!important}
 @media (max-width:900px),(orientation:portrait){.buwhy,.bugav,.bures,.bubld,.bupart{grid-template-columns:minmax(0,1fr);height:auto;min-height:0}.buim{height:clamp(200px,28vh,320px)}.buh-in{max-width:100%}}
 @media (prefers-reduced-motion:reduce){.buh-bg img{animation:none}}
+/* v4e · fixed, non-scrolling rail */
+@media (orientation:landscape){
+html,body{height:100%;overflow:hidden}
+.app{height:100dvh;overflow:hidden}
+.rail{position:sticky!important;top:0;align-self:start;height:calc(100dvh - 24px)!important;max-height:calc(100dvh - 24px)!important;overflow:hidden!important;display:flex!important;flex-direction:column!important}
+.rail .mk{flex:none}
+.rail .rl{flex:1 1 auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;justify-content:space-evenly!important;gap:0!important}
+.rail .rl button{flex:0 1 auto!important;min-height:0!important;max-height:64px}
+.rail .rl hr{flex:none}
+.rail>:last-child{flex:none}
+}
+@media (orientation:portrait){.rail{overflow:hidden!important}.rail .rl{flex:1 1 auto!important;display:flex!important;flex-direction:row!important;min-width:0!important}.rail .rl button{flex:1 1 0!important;min-width:0!important;padding-left:0!important;padding-right:0!important}.rail .rl .lb{font-size:10px!important;white-space:nowrap;overflow:hidden;text-overflow:clip;max-width:100%}.rail .rl button svg{width:20px!important;height:20px!important}}
 </style>
 <script>(function(){function f(){var w=innerWidth,h=innerHeight,r=Math.min(w/1280,h/800);if(w<h)r=Math.min(w/900,h/1200);var v=Math.max(.82,Math.min(1.45,r));if(w<=800)v=Math.max(.85,Math.min(1,w/430));document.documentElement.style.setProperty('--s',v.toFixed(3))}f();addEventListener('resize',function(){f();if(window.rail&&window.view!==undefined){}});addEventListener('orientationchange',function(){setTimeout(f,150)})})()</script></head>
 <body>
@@ -1575,7 +1587,7 @@ function offChip(){const c=$('#offc');if(!c||framed)return;c.hidden=false;
  delete c.dataset.live;const p=OFF.total?Math.round(OFF.n/OFF.total*100):0;
  if(!navigator.onLine){c.className='offc ok';c.innerHTML=`<i></i>${L('ללא רשת · הכול שמור','Offline · all saved')}`;if(p<100)c.innerHTML=`<i></i>${L('ללא רשת','Offline')} · ${p}%`;return}
  if(p>=100){c.className='offc ok';c.innerHTML=`<i></i>${L('זמין ללא רשת','Available offline')}`}else{c.className='offc dl';c.innerHTML=`<i></i>${L('שומר במכשיר','Saving to device')} ${p}%`}}
-if(!framed&&'serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(r=>{const up=()=>r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)up()});setInterval(up,15*60*1000)}).catch(()=>{});
+if(!framed&&'serviceWorker' in navigator){(navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{}),navigator.serviceWorker.register('sw.js')).then(r=>{const up=()=>r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)up()});window.addEventListener('online',()=>{up();try{r.active&&r.active.postMessage('fill')}catch(e){}});setInterval(()=>{if(navigator.onLine)up()},15*60*1000)}).catch(()=>{});
  {const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||done)return;done=true;const go=()=>location.reload();if(document.hidden)go();else{const t=document.createElement('div');t.className='updt';t.textContent=document.documentElement.lang==='he'?'גרסה חדשה נטענת…':'Loading new version…';document.body.appendChild(t);setTimeout(go,900)}})}
  navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='offline'){OFF=e.data;offChip()}});
  navigator.serviceWorker.ready.then(r=>{r.active&&r.active.postMessage('status');r.active&&r.active.postMessage('fill');setInterval(()=>{if(OFF.n<OFF.total&&r.active)r.active.postMessage('status')},4000)});
