@@ -1143,18 +1143,18 @@ const st=s=>s==='build'?`<span class="chip build">${L('בבנייה','In build')
 const V={};
 V.home=()=>{const h=C.home;return [{cls:'home',h:`<div class="l stage"><img class="lg" src="assets/brand/bu-lockup-white.png" alt="BU. Be the Future You." style="height:112px;width:auto">
 <p class="kick">${T(h.kicker)}</p><h2 dir="ltr" style="text-align:${lang==='he'?'right':'left'}">Be the <span class="b">future you.</span></h2><p class="t">${T(h.thesis)}</p>
-<div class="kp">${h.kpis.map(k=>`<div><b>${esc(k.n)}</b><span>${T(k.l)}</span></div>`).join('')}</div><p class="kpsrc">${L('מקורות: תקציר המנהלים של BU, אוקטובר 2026 (נתוני צה״ל) · ברוקלין, קיץ 2026','Sources: BU Executive Summary, Oct 2026 (IDF data) · Brooklyn, summer 2026')}</p></div>
+<div class="kp">${h.kpis.map(k=>`<div><b>${esc(k.n)}</b><span>${T(k.l)}</span></div>`).join('')}</div></div>
 <div class="r"><span class="url">www.BU-tech.org</span><img class="cv" src="${esc(h.photo)}" alt="${L('בני נוער של BU','BU teens')}"><div class="acts"><button class="btn wh" data-go="stories">${L('הכירו את הבוגרים','Meet our graduates')}</button><button class="btn" data-open="deck">${ico.play}${L('המצגת','The deck')}</button></div></div>`}]};
 
 
 const ICO={ring:'<path d="M12 3a9 9 0 1 1-8.5 6"/>',up:'<path d="M3 17l6-6 4 4 7-8M15 7h5v5"/>',person:'<circle cx="12" cy="5" r="2.5"/><path d="M8 22v-7H6l1.5-6h9L18 15h-2v7"/>',star:'<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>'};
-V.impact=()=>{const M=C.impact;if(!M)return [];const src=`<p class="src">${T(M.src)}</p>`;
+V.impact=()=>{const M=C.impact;if(!M)return [];const src='';
 const lab=(n,he,en)=>`<p class="k"><b>${n} |</b>${L(he,en)}</p>`;
 const F=M.finance,tot=F.rev.reduce((a,r)=>a+r[0],0);let acc=0;const R=80,Cc=2*Math.PI*R;
 const arcs=F.rev.map(r=>{const len=r[0]/100*Cc,el=`<circle cx="110" cy="110" r="${R}" fill="none" stroke="${r[3]}" stroke-width="26" stroke-dasharray="${len-3} ${Cc}" stroke-dashoffset="${-acc}" transform="rotate(-90 110 110)"/>`;acc+=len;return el}).join('');
 const gmax=Math.max(...F.growth.map(g=>g[1]));
 return [
- {h:`<div class="ip-hero"><div style="display:flex;flex-direction:column;min-height:0"><p class="k">BeNetivei Udi · ${L('תקציר מנהלים','Executive Summary')}</p>${hd(T(M.hero.t),T(M.hero.t2))}<p class="lead" style="margin-bottom:0">${T(M.hero.d)}</p><p class="ip-story">${T(M.hero.story)}</p></div><div class="ph"><img src="assets/brand/photo-girls.jpg" alt="${L('בוגרות BU','BU teens')}"></div></div>
+ {h:`<div class="ip-hero"><div style="display:flex;flex-direction:column;min-height:0"><p class="k">${L('השפעה','Impact')}</p>${hd(T(M.hero.t),T(M.hero.t2))}<p class="lead" style="margin-bottom:0">${T(M.hero.d)}</p><p class="ip-story">${T(M.hero.story)}</p></div><div class="ph"><img src="assets/brand/photo-girls.jpg" alt="${L('בוגרות BU','BU teens')}"></div></div>
  <div class="stats">${M.hero.stats.map(x=>`<div><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[x[2]]}</svg><b>${esc(x[0])}</b><span>${T(x[1])}</span></div>`).join('')}</div>`},
  {h:`${lab('01','ההזדמנות','The opportunity')}${hd(L('הכישרון תמיד היה שם.','The talent was always there.'),L('חסרה דרך פנימה.','What was missing was a way in.'))}<hr class="rule"><div class="op3 fill">${M.opportunity.map(o=>`<div><h3>${T(o[0])}</h3><p>${T(o[1])}</p></div>`).join('')}</div>${src}`},
  {h:`${lab('02','המודל','The model')}${hd(L('שני מסלולים.','Two paths.'),L('זהות בוגר אחת.','One graduate identity.'))}<p class="lead">${T(M.model.lead)}</p><div class="g2 fill" style="gap:30px">${M.model.paths.map(p=>`<div class="path"><div><img src="${esc(p.img)}" alt=""><span class="onum" style="display:block;margin-top:12px">${p.n}</span></div><div><h3>${T(p.t)}</h3><p class="sub">${T(p.s)}</p><p>${T(p.d)}</p></div></div>`).join('')}</div>`},
@@ -1359,7 +1359,7 @@ function openKey(k){const [a,b]=k.split(':');
  if(a==='stories'||a==='room'||a==='library')return show(a);}
 
 /* ---------- render ---------- */
-const TITLES={home:['BU USA','BU USA'],projects:['פרויקטים של בני הנוער','Student projects'],ai:['AI בסילבוסים של ניצנים','AI in the Nitzanim syllabi'],pilot:['המסלולים: פיילוט ניו יורק','Tracks: the NY founding pilot'],impact:['BU · תקציר מנהלים','BU · Executive summary'],stories:['סיפורי בוגרים','Graduate stories'],doors:['חמש דלתות','Five doors'],thesis:['התזה','The thesis'],offer:['BU USA: חשיפה, העמקה, התמחות','BU USA: exposure, deepening, specialization'],deck:['המצגת','The deck'],israel:['חלון לישראל','Israel window'],library:['חומרים','Materials'],site:['bu-tech.org','bu-tech.org']};
+const TITLES={home:['BU USA','BU USA'],projects:['פרויקטים של בני הנוער','Student projects'],ai:['AI בסילבוסים של ניצנים','AI in the Nitzanim syllabi'],pilot:['המסלולים: פיילוט ניו יורק','Tracks: the NY founding pilot'],impact:['השפעה','Impact'],stories:['סיפורי בוגרים','Graduate stories'],doors:['חמש דלתות','Five doors'],thesis:['התזה','The thesis'],offer:['BU USA: חשיפה, העמקה, התמחות','BU USA: exposure, deepening, specialization'],deck:['המצגת','The deck'],israel:['חלון לישראל','Israel window'],library:['חומרים','Materials'],site:['bu-tech.org','bu-tech.org']};
 /* ---------- v3 · F2: Answers home, hubs, answer sheet, present mode ---------- */
 const PARENT={deck:'decks',ai:'decks',israel:'decks',site:'decks',intro:'decks',thesis:'docs',doors:'docs',offer:'docs',stories:'docs',library:'docs'};
 NAV.length=0;NAV.push(['home','מענה','Answers'],['impact','השפעה','Impact'],['pilot','מסלולים','Tracks'],['projects','פרויקטים','Projects'],['decks','מצגות','Decks'],['docs','מסמכים','Documents']);
