@@ -1222,7 +1222,7 @@ html.mxon #mxfab,body:has(.sheet.on) #mxfab,body:has(.dlg[open]) #mxfab{opacity:
 #mxcanva{position:absolute;left:0;top:-30px;width:100%;height:calc(100% + 60px);border:0;background:#000}
 #mximg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-select:none}
 .mxhit{position:absolute;inset:0;z-index:2;display:flex}.mxhit i{flex:1}.mxhit .c{flex:3}
-#mx.vid .mxhit{pointer-events:none}#mx.vid .mxhit .l,#mx.vid .mxhit .r{pointer-events:auto}
+#mx.mxvid .mxhit{pointer-events:none}#mx.mxvid .mxhit .l,#mx.mxvid .mxhit .r{pointer-events:auto}
 .mxic{position:absolute;top:16px;left:16px;z-index:4;width:42px;height:42px;border-radius:50%;border:0;background:rgba(20,24,40,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;cursor:pointer;display:grid;place-items:center;transition:opacity .35s}
 .mxic svg,.mxa svg,.mxsh svg,.mxpc .go svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .mxcnt{position:absolute;top:24px;right:20px;z-index:4;font:600 12px 'BU Sans',sans-serif;letter-spacing:.14em;color:rgba(255,255,255,.75);font-variant-numeric:tabular-nums;padding:6px 11px;border-radius:999px;background:rgba(20,24,40,.45);backdrop-filter:blur(12px);transition:opacity .35s}
@@ -1790,7 +1790,7 @@ function mxStep(d){const L=mxPages(),k=L.indexOf(MX.p);mxGo(L[Math.max(0,Math.mi
 function mxGo(p){const M=document.getElementById('mx');if(!M)return;const L=mxPages();if(!L.includes(p))p=L[0];MX.p=p;
 const cf=M.querySelector('#mxcanva'),im=M.querySelector('#mximg');
 if(cf){try{cf.src=BOB.canva+'#'+p}catch(e){}}if(im){im.src='assets/bob/p'+String(p).padStart(2,'0')+'.jpg'}
-M.classList.toggle('vid',!!cf&&BOB.video.includes(p));
+M.classList.toggle('mxvid',!!cf&&BOB.video.includes(p));
 M.querySelector('#mxn').textContent=String(p).padStart(2,'0')+' / '+String(MX.live?BOB.n:L[L.length-1]).padStart(2,'0')+(MX.live?'':' · offline');
 M.querySelector('#mxprev').disabled=p===L[0];M.querySelector('#mxnext').disabled=p===L[L.length-1];mxDock()}
 function mxDock(){const M=document.getElementById('mx'),d=M.querySelector('#mxdock'),q=PROOF[BOB.proofs[MX.p]];
