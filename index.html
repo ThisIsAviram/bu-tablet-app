@@ -1089,6 +1089,29 @@ html[dir=ltr] .sk6l em{font:600 16px/1.2 var(--num,Poppins);letter-spacing:0;tex
 .awtag{position:absolute;top:12px;inset-inline-start:12px;background:#FD515A;color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em;padding:5px 11px;border-radius:999px}
 .awurl{margin-top:6px;font-size:12.5px;color:#fff;opacity:.85;text-decoration:underline;text-underline-offset:3px;align-self:flex-start}
 @media (max-width:900px),(orientation:portrait){.aw4g{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+/* pedagogy · Being Doing Becoming (v4n) */
+.pg.bdb{background:radial-gradient(900px 500px at 85% -10%,#DCE6FF 0,#F4F7FD 55%,#FFFFFF 100%)}
+.bdb-h{font:300 clamp(22px,2.4vw,30px)/1.2 var(--disp);margin:6px 0 0;color:#101120}.bdb-h b{font-weight:300;color:#3659F2}
+.bdb-src{margin:4px 0 0;color:#8A93B2;font-size:13px}
+.bdb-rail{position:relative;height:22px;margin:14px 0 2px}
+.bdb-rail i{position:absolute;top:10px;inset-inline:0;height:2px;background:linear-gradient(to left,#86B7F2,#3659F2,#0B2A8F)}
+html[dir=rtl] .bdb-rail em{right:auto;left:0;padding:0 8px 0 0}html[dir=ltr] .bdb-rail i{background:linear-gradient(to right,#86B7F2,#3659F2,#0B2A8F)}
+.bdb-rail b{position:absolute;top:3px;width:16px;height:16px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px currentColor;background:currentColor}
+.bdb-rail .n0{inset-inline-start:0;color:#86B7F2}.bdb-rail .n1{inset-inline-start:calc(33.33% + 6px);color:#3659F2}.bdb-rail .n2{inset-inline-start:calc(66.66% + 12px);color:#0B2A8F}
+.bdb-rail em{position:absolute;top:0;right:0;font:700 10px var(--num,Poppins);letter-spacing:.2em;color:#8A93B2;font-style:normal;background:#fff;padding-inline-start:8px}
+.bdb-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.8vw,22px)}
+.bdb-w{font:300 clamp(48px,5.6vw,70px)/1.18 var(--num,Poppins);letter-spacing:-.03em;text-align:start;padding-bottom:2px}
+html[dir=rtl] .bdb-w{text-align:right}
+.bdb-c.c0 .bdb-w{-webkit-text-stroke:1.4px #5B9BEA;color:transparent}
+.bdb-c.c1 .bdb-w{background:linear-gradient(180deg,#86B7F2 0 45%,#3659F2 45%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bdb-c.c2 .bdb-w{color:#0B2A8F}
+.bdb-s{margin:2px 0 10px;color:#3659F2;font-size:14.5px;font-weight:700}
+.bdb-c ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.bdb-c li{padding:8px 12px;background:#fff;border:1px solid #E4E9F6;border-radius:12px;font-size:14px;font-weight:500;box-shadow:0 6px 16px -14px rgba(11,42,143,.5);display:flex;align-items:center;gap:10px}
+.bdb-c li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:#86B7F2}
+.bdb-c.c1 li{background:#EEF3FF;border-color:#DCE6FF}.bdb-c.c1 li::before{background:#3659F2}
+.bdb-c.c2 li{background:#0B2A8F;color:#fff;border-color:#0B2A8F}.bdb-c.c2 li::before{background:#86B7F2}
+@media (max-width:900px),(orientation:portrait){.bdb-g{grid-template-columns:1fr}.bdb-rail{display:none}}
 </style>
 <script>(function(){function f(){var w=innerWidth,h=innerHeight,r=Math.min(w/1280,h/800);if(w<h)r=Math.min(w/900,h/1200);var v=Math.max(.82,Math.min(1.45,r));if(w<=800)v=Math.max(.85,Math.min(1,w/430));document.documentElement.style.setProperty('--s',v.toFixed(3))}f();addEventListener('resize',function(){f();if(window.rail&&window.view!==undefined){}});addEventListener('orientationchange',function(){setTimeout(f,150)})})()</script></head>
 <body>
@@ -1517,7 +1540,9 @@ V.pedagogy=()=>{const P=C.pedagogy;if(!P)return [];
  const ST={run:L('פועל','Running'),roll:L('בפריסה','Rolling out'),pilot:L('פיילוט','Pilot'),plan:L('בתכנון','In design')};
  const col=(c,ci)=>`<div class="pcol k${ci}"><div class="pch"><span dir="ltr">${esc(c.k)}</span><b>${T(c.t)}</b><small>${T(c.s)}</small></div>${c.items.map((x,i)=>`<div class="pit stg" style="--i:${i}"><b>${T(x.t)}</b><p>${T(x.d)}</p>${x.g?`<small dir="ltr">${typeof x.g==='string'?esc(x.g):T(x.g)}</small>`:''}</div>`).join('')}</div>`;
  return [
- {cls:'pdg',h:`<div class="pfr"><div><p class="k">${L('התפיסה שלנו','Our approach')}</p>${hd(L('להיות. לעשות.','Being. Doing.'),L('להפוך.','Becoming.'))}</div><p class="lead">${T(P.frame.d)}</p></div><div class="pcols">${P.cols.map(col).join('')}</div>`},
+ {cls:'pdg bdb',h:`<p class="k">${L('התפיסה שלנו','Our approach')}</p><h2 class="bdb-h">${L('המסגרת שלנו:','Our frame:')} <b>${L('מי הלומד, מה הוא עושה, ולמי הוא הופך.','who the learner is, what they do, and who they become.')}</b></h2><p class="bdb-src">${L('מתוך המדע התעסוקתי (Wilcock)','From occupational science (Wilcock)')}</p>
+<div class="bdb-rail" aria-hidden="true"><i></i><b class="n0"></b><b class="n1"></b><b class="n2"></b><em dir="ltr">GROWTH</em></div>
+<div class="bdb-g">${P.cols.map((c,ci)=>`<div class="bdb-c c${ci}"><div class="bdb-w" dir="ltr">${esc(c.k)}.</div><p class="bdb-s">${T(c.s)}</p><ul>${c.items.map((x,i)=>`<li class="stg" style="--i:${i}">${T(x.t)}</li>`).join('')}</ul></div>`).join('')}</div>`},
  {cls:'pdg',h:`<p class="k">${L('מחקרי העוגן','Anchor research')}</p>${hd(L('על מה','What we'),L('אנחנו נשענים.','stand on.'))}<div class="rsg">${P.research.map((r,i)=>`<div class="rs stg k-${r.k}" style="--i:${i}"><span class="tg" dir="ltr">${esc(r.k)}</span><b>${T(r.n)}</b><p dir="ltr">${esc(r.r)}</p></div>`).join('')}</div>`},
  {cls:'pdg',h:`<div class="hz"><span class="on">2030–2035</span><i></i><span>2035–2040</span></div><p class="k">${L('מה אנחנו קוראים','What we are reading')}</p>${hd(L('הדוחות','The reports'),L('שמכוונים את 2030–2035.','steering 2030–2035.'))}<div class="rpz">${P.reports.map((r,i)=>`<div class="rpx stg" style="--i:${i}"><span class="y" dir="ltr">${esc(r.y)}</span><b ${typeof r.n==='string'?'dir="ltr"':''}>${typeof r.n==='string'?esc(r.n):T(r.n)}</b><p>${T(r.d)}</p></div>`).join('')}</div>`},
  {cls:'pdg',h:`<div class="hz"><span>2030–2035</span><i></i><span class="on">2035–2040</span></div><p class="k">${L('מעבדת המו״פ','The R&D lab')}</p>${hd(L('מה שאנחנו בונים עכשיו,','What we are building now,'),L('בשביל 2035–2040.','for 2035–2040.'))}<div class="lbz">${P.lab.map((x,i)=>`<div class="lbx stg s-${x.s}" style="--i:${i}"><span class="st">${ST[x.s]}</span><b>${typeof x.t==='string'?esc(x.t):T(x.t)}</b><p>${T(x.d)}</p></div>`).join('')}</div>`}]};
