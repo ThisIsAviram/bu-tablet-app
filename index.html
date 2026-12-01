@@ -1248,7 +1248,15 @@ html.mxon #mxfab,body:has(.sheet.on) #mxfab,body:has(.dlg[open]) #mxfab{opacity:
 .mxsh button span{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:999px;background:#E0303A;color:#fff;font-size:11.5px}
 #mxif{flex:1;width:100%;border:0;background:#EEF1F6}
 @media(prefers-reduced-motion:reduce){#mx,#mx *{transition-duration:.01ms!important;animation:none!important}}
-.mxsr{display:flex;gap:8px;align-items:center}.mxsh .mxlv{background:#E0303A;color:#fff;padding:10px 14px 10px 16px}.mxsh .mxlv[hidden]{display:none}.mxsh .mxsr>button:not(.mxlv){}</style>
+.mxsr{display:flex;gap:8px;align-items:center}.mxsh .mxlv{background:#E0303A;color:#fff;padding:10px 14px 10px 16px}.mxsh .mxlv[hidden]{display:none}.mxsh .mxsr>button:not(.mxlv){}.bulg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,calc((min(62vh,540px) - 10px)/2));gap:10px;margin-top:14px}
+.bulg figure{position:relative;margin:0;border-radius:18px;overflow:hidden;background:#dfe5f0;box-shadow:0 14px 30px -18px rgba(11,26,92,.45)}
+.bulg figure.g0{grid-row:span 2}.bulg figure.g1{grid-column:span 2}
+.bulg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.bulg figure:hover img{transform:scale(1.04)}
+.bulg figcaption{position:absolute;inset-inline:0;bottom:0;padding:22px 12px 9px;font-size:12px;font-weight:600;line-height:1.25;color:#fff;background:linear-gradient(0deg,rgba(14,22,56,.78),transparent)}
+.bulg figure.g0 figcaption{font-size:15px;padding:30px 16px 13px}
+@media(max-width:800px){.bulg{grid-template-columns:repeat(2,1fr);grid-template-rows:none;height:auto}.bulg figure{aspect-ratio:3/4}.bulg figure.g0{aspect-ratio:auto}}
+</style>
 <script>(function(){function f(){var w=innerWidth,h=innerHeight,r=Math.min(w/1280,h/800);if(w<h)r=Math.min(w/900,h/1200);var v=Math.max(.82,Math.min(1.45,r));if(w<=800)v=Math.max(.85,Math.min(1,w/430));document.documentElement.style.setProperty('--s',v.toFixed(3))}f();addEventListener('resize',function(){f();if(window.rail&&window.view!==undefined){}});addEventListener('orientationchange',function(){setTimeout(f,150)})})()</script></head>
 <body>
 <div class="app">
@@ -1704,7 +1712,16 @@ V.beitudi=()=>{const B=C.beitudi;if(!B)return [];const A='assets/beitudi/';
  const ct=(C.impact&&C.impact.road&&C.impact.road.contact)||null;
  return [
  {cls:'buhero flush',h:`<div class="buh-bg"><img src="${A}render1.jpg" alt=""></div><div class="buh-in"><p class="k">${T(B.hero.k)}</p><h2>${T(B.hero.t1)}<br><span>${T(B.hero.t2)}</span></h2><div class="buchips">${B.hero.chips.map(c=>`<span>✓ ${T(c)}</span>`).join('')}</div>${B.film?`<button class="bubtn" data-bugo="1"><span>▶</span>${T(B.film.btn)}</button>`:''}</div>`},
+
  ...(B.film?[{cls:'bu',h:`<p class="k">${T(B.film.k)}</p>${two(B.film)}<div class="bufilm stg" data-yt="${esc(B.film.yt)}"><img src="${A}render3.jpg" alt=""><button class="buplay" aria-label="${T(B.film.btn)}"><span>▶</span></button><div class="bucap">${T(B.film.cap)}</div><div class="buoff">${T(B.film.off)}</div></div>`}]:[]),
+ ...(()=>{const LB=[
+  [{t:L('המעבדה בפעולה','The lab, in action'),t1:L('לא כיתה.','Not a classroom.'),t2:L('מעבדה.','A lab.')},[
+   ['lab/l01.jpg',L('הכלב הרובוטי, שבני הנוער מתכנתים','The robot dog the teens program')],['lab/l02.jpg',L('מנטור ליד השולחן, הלחמה אמיתית','A mentor at the bench, real soldering')],['lab/l03.jpg',L('חדר הפיתוח וההדפסה בתלת־ממד','The build room and 3D printing')],['lab/l04.jpg',L('קיר המערכות של בית אודי','The Beit Udi systems wall')],
+   ['lab/l05.jpg',L('מעגל ראשון, ביד','A first circuit, by hand')],['lab/l06.jpg',L('micro:bit, קוד ורובוט על השולחן','micro:bit, code and a robot on the desk')],['lab/l07.jpg',L('סשן על המסך הגדול','A session on the big screen')],['solder.jpg',L('תחנת הלחמה','Soldering station')]]],
+  [{t:L('יום רגיל ב־SPARK','A regular day at SPARK'),t1:L('ידיים על החומרה.','Hands on the hardware.'),t2:L('כל יום.','Every day.')},[
+   ['lab/l08.jpg',L('קבוצה סביב השולחן עם המדריך','A group at the bench with the instructor')],['lab/l09.jpg',L('רובוטים על הרצפה, ניסוי וטעייה','Robots on the floor, trial and error')],['lab/l10.jpg',L('אוסילוסקופ ומדידות','Oscilloscope and measurements')],['lab/l11.jpg',L('תכנון מול המסך','Planning at the screen')],
+   ['lab/l12.jpg',L('הלחמה מקרוב','Soldering, up close')],['lab/l13.jpg',L('תדריך לפני משימה','Briefing before a challenge')],['lab/l15.jpg',L('בנות מתכנתות','Girls writing code')],['lab/l16.jpg',L('עבודה שקטה ומדויקת','Quiet, precise work')]]]];
+  return LB.map(([h,ph])=>({cls:'bu bulab',h:`<p class="k">${h.t}</p>${hd(h.t1,h.t2)}<div class="bulg">${ph.map(([f,c],i)=>`<figure class="stg g${i}" style="--i:${i}"><img src="${A}${f}" alt="${esc(c)}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('')}</div>`}))})(),
  {cls:'bu',h:`<p class="k">${T(B.why.k)}</p>${two(B.why)}<div class="buwhy"><div class="bust bl stg"><b>${B.why.stats[0].n}</b><span>${T(B.why.stats[0].t)}</span></div><div class="bust stg"><b>${B.why.stats[1].n}</b><span>${T(B.why.stats[1].t)}</span></div><div class="bu4">${B.why.items.map((x,i)=>card(x[0],x[1],i)).join('')}</div></div><p class="bufoot">${T(B.why.foot)}</p>`},
  {cls:'bu',h:`<p class="k">${T(B.gav.k)}</p>${two(B.gav)}<div class="bugav"><div class="buim stg"><img src="${A}solder.jpg" alt=""></div><div class="buim stg"><img src="${A}boys.jpg" alt=""></div><div class="bucol">${B.gav.items.map((x,i)=>card(x[0],x[1],i)).join('')}<div class="buc dk stg"><b>${T(B.gav.call)}</b></div></div></div>`},
  {cls:'bu',h:`<p class="k">${T(B.res.k)}</p>${two(B.res)}<div class="bures"><div class="bust bl big stg"><div class="bubig"><b class="cu" data-n="62">62</b><i>%</i></div><span>${T(B.res.big.t)}</span></div><div class="bucol">${B.res.stats.map(s=>`<div class="bust stg"><b>${typeof s.n==='string'?esc(s.n):T(s.n)}</b><span>${T(s.t)}</span></div>`).join('')}</div><figure class="buim buq stg"><img src="${A}girls.jpg" alt=""><figcaption><p>${T(B.res.q)}</p><small>${T(B.res.qa)}</small></figcaption></figure></div>`},
@@ -1756,11 +1773,11 @@ function stopFilms(){document.querySelectorAll('.bufilm.on').forEach(f=>{const f
 /* v5b — BU Manhattan Experience: live Canva deck + proof dock (EN only) */
 const EMB=new URLSearchParams(location.search).has('embed');if(EMB)document.documentElement.classList.add('emb');
 const BOB={canva:'https://www.canva.com/design/DAHcfqF8ifE/g_K5tD8pMAWfaewuncrU_A/view?embed',n:12,video:[1],snap:{1:1,2:1,3:1,4:1,5:1,6:1,7:1,8:1,9:1,10:1,12:1},
-proofs:{3:'yv',4:'yv',5:'th',7:'bu'}};
-const PROOF={yv:{v:'projects',dos:'yv',live:'https://memory-search-quest.base44.app/',img:'assets/proj-yv.jpg',k:'Why BU?',t:'Yad Vashem: a real student project',d:'The live AI search teens built on the Yad Vashem archive, and 15 more projects.'},
+proofs:{2:'im',3:'yv',4:'yv',5:'th',7:'bu'}};
+const PROOF={im:{v:'impact',img:'assets/brand/award-aka.jpg',k:'What BU brings',t:'Impact: the numbers behind the 62%',d:'IDF data, the awards and what our graduates go on to do.'},yv:{v:'projects',dos:'yv',live:'https://memory-search-quest.base44.app/',img:'assets/proj-yv.jpg',k:'Why BU?',t:'Yad Vashem: a real student project',d:'The live AI search teens built on the Yad Vashem archive, and 15 more projects.'},
 th:{v:'thesis',img:'assets/mentor.jpg',k:'Our goals',t:'The graduate profile and the college path',d:'Project work as real evidence. Never an admission promise.'},
-bu:{v:'israel',img:'assets/beitudi/render1.jpg',k:'Why a physical center?',t:'Beit Udi, Be\'er Sheva: a center already running',d:'Photos and video from the building, the labs and the teens.'}};
-const NAMES={projects:'Projects',thesis:'The thesis',israel:'Israel'};
+bu:{v:'beitudi-3',img:'assets/beitudi/lab/l01.jpg',k:'Why a physical center?',t:'Beit Udi, Be\'er Sheva: a center already running',d:'The lab in action: teens, mentors, robots and real hardware.'}};
+const NAMES={impact:'Impact',projects:'Projects',thesis:'The thesis',israel:'Israel','beitudi-3':'Beit Udi'};
 const MX={p:1,o:false,pop:null,live:true,t:0};
 function mxFab(){if(EMB||document.getElementById('mxfab'))return;const b=document.createElement('button');b.id='mxfab';b.type='button';b.setAttribute('aria-label','BU Manhattan Experience');
 b.innerHTML='<span class="mxr" aria-hidden="true"></span><img src="assets/brand/mark-navy.png" alt=""><span class="t"><b>MANHATTAN</b><i>EXPERIENCE</i></span>';b.onclick=()=>mxOpen(MX.p);document.body.appendChild(b)}
@@ -1799,14 +1816,15 @@ d.innerHTML=`<button type="button" class="mxpc" id="mxpc"><img src="${q.img}" al
 d.querySelector('#mxpc').onclick=()=>mxPop(q.v,'Slide '+MX.p+' · '+q.k,q.t,q);M.classList.remove('dk');void d.offsetWidth;M.classList.add('dk')}
 function mxPop(v,kick,ttl,q){q=q||{};const M=document.getElementById('mx'),P=M.querySelector('#mxpop'),f=M.querySelector('#mxif');M.querySelector('#mxpk').textContent=kick||'';M.querySelector('#mxpt').textContent=ttl||NAMES[v]||v;M.querySelector('#mxpn').textContent=MX.p;
 const hard=()=>{delete f.dataset.ok;f.src='index.html?embed=1&v='+v+(q.dos?'&dos='+q.dos:'')+'&t='+Date.now()+'#'+v};
-if(f.dataset.ok){try{const w=f.contentWindow;try{w.mxEmb.close()}catch(e){}w.location.hash=v;w.scrollTo(0,0);if(q.dos)setTimeout(()=>{try{w.mxEmb.open(q.dos)}catch(e){hard()}},350)}catch(e){hard()}}else hard();
+if(f.dataset.ok&&f.dataset.used){try{const w=f.contentWindow;try{w.mxEmb.close()}catch(e){}w.location.hash=v;w.scrollTo(0,0);if(q.dos)setTimeout(()=>{try{w.mxEmb.open(q.dos)}catch(e){hard()}},350)}catch(e){hard()}}else hard();f.dataset.used=1;
 const lb=M.querySelector('#mxlive');lb.hidden=!(q.live&&navigator.onLine);lb.onclick=()=>{try{window.open(q.live,'_blank','noopener')}catch(e){}};
 P.classList.add('on');M.classList.add('popped');MX.pop=v;mxWake()}
 function mxUnpop(){const M=document.getElementById('mx');if(!M)return;M.querySelector('#mxpop').classList.remove('on');M.classList.remove('popped');MX.pop=null;mxWake()}
 function mxClose(){mxUnpop();MX.o=false;const M=document.getElementById('mx');document.documentElement.classList.remove('mxon');if(M){M.classList.remove('in');setTimeout(()=>M.remove(),250)}try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
 addEventListener('keydown',e=>{if(!MX.o)return;if(e.key==='Escape'){MX.pop?mxUnpop():mxClose();e.preventDefault();return}if(MX.pop)return;
 if(['ArrowRight','PageDown',' '].includes(e.key)){mxStep(1);e.preventDefault();e.stopPropagation()}else if(['ArrowLeft','PageUp'].includes(e.key)){mxStep(-1);e.preventDefault();e.stopPropagation()}},true);
-if(EMB)addEventListener('hashchange',()=>{const h=location.hash.slice(1).split('-');if(V[h[0]]&&h[0]!==view){view=h[0];idx[view]=h[1]?(+h[1]-1):0;render(true)}});
+if(EMB)addEventListener('hashchange',()=>{const h=location.hash.slice(1).split('-');if(!V[h[0]])return;const i=h[1]?(+h[1]-1):0;if(h[0]!==view){view=h[0];idx[view]=i;render(true)}if(i)setTimeout(()=>{try{goto(i,true)}catch(e){}},250)});
+if(EMB&&/-\d+$/.test(location.hash))addEventListener('load',()=>setTimeout(()=>{try{goto(+location.hash.split('-')[1]-1,true)}catch(e){}},500));
 if(EMB){window.mxEmb={open:id=>openDos(id),close:()=>{if(SH.o)closeV()}};}
 if(EMB){const dq=new URLSearchParams(location.search).get('dos');if(dq)addEventListener('load',()=>setTimeout(()=>{try{openDos(dq)}catch(e){}},600))}
 if(EMB)addEventListener('keydown',e=>{if(e.key==='Escape')try{parent.postMessage('mx-esc',location.origin)}catch(_){}});
