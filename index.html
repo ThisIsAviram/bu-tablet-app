@@ -1819,8 +1819,8 @@ M.querySelector('#mxn').textContent=String(i+1).padStart(2,'0')+' / '+String(N).
 M.querySelector('#mxprev').disabled=i===0;M.querySelector('#mxnext').disabled=i===N-1;mxDock()}
 function mxDock(){const M=document.getElementById('mx'),d=M.querySelector('#mxdock'),q=BOB.proofs[MX.i];
 if(!q||MX.live){M.classList.remove('dk');d.innerHTML='';return}
-d.innerHTML=`<span class="mxdl">Go deeper</span><button type="button" class="mxpc" id="mxpc"><img src="${q.img}" alt=""><span class="tx"><em>The proof behind this slide</em><b>${q.t}</b><i>${q.d}</i></span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><span class="mxdsep"></span>${q.rel.map(v=>`<button type="button" class="mxrc" data-v="${v}">${mxIcon(v)}<span>${NAMES[v]||v}</span></button>`).join('')}`;
-d.querySelector('#mxpc').onclick=()=>mxProof(MX.i);d.querySelectorAll('.mxrc').forEach(b=>b.onclick=()=>mxPop(b.dataset.v,'Slide '+(MX.i+1)+' · '+q.k,NAMES[b.dataset.v]));
+d.innerHTML=`<button type="button" class="mxpc" id="mxpc"><img src="${q.img}" alt=""><span class="tx"><em>The proof behind this slide</em><b>${q.t}</b><i>${q.d}</i></span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>`;
+d.querySelector('#mxpc').onclick=()=>mxProof(MX.i);
 M.classList.remove('dk');void d.offsetWidth;M.classList.add('dk')}
 function mxProof(k){const q=BOB.proofs[k];if(!q)return;mxPop(q.v,'Slide '+(+k+1)+' · '+q.k,q.t)}
 function mxPop(v,kick,ttl){const M=document.getElementById('mx'),P=M.querySelector('#mxpop'),f=M.querySelector('#mxif');M.querySelector('#mxpk').textContent=kick||'';M.querySelector('#mxpt').textContent=ttl||NAMES[v]||v;M.querySelector('#mxpn').textContent=MX.live?'':MX.i+1;
