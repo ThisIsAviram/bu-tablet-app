@@ -1112,6 +1112,57 @@ html[dir=rtl] .bdb-w{text-align:right}
 .bdb-c.c1 li{background:#EEF3FF;border-color:#DCE6FF}.bdb-c.c1 li::before{background:#3659F2}
 .bdb-c.c2 li{background:#0B2A8F;color:#fff;border-color:#0B2A8F}.bdb-c.c2 li::before{background:#86B7F2}
 @media (max-width:900px),(orientation:portrait){.bdb-g{grid-template-columns:1fr}.bdb-rail{display:none}}
+.bdb-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.bdb-h{font:300 clamp(24px,2.6vw,34px)/1.15 var(--disp);margin:6px 0 0}.bdb-h b{font-weight:300;color:#3659F2}
+.bdb-sub{margin:6px 0 0;color:#5A6385;font-size:clamp(13px,1.15vw,15px);max-width:640px;line-height:1.45}
+.bdb-src{flex:none;margin:0;color:#8A93B2;font-size:11.5px;max-width:220px}
+.bdb-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.bdb-tag{flex:none;font:700 9.5px var(--num,Poppins);letter-spacing:.14em;color:#FD515A;border:1px solid rgba(253,81,90,.35);background:#FFF1F2;border-radius:999px;padding:4px 9px;margin-bottom:14px}
+.bdb-c li{flex-direction:column;align-items:flex-start;gap:2px;padding:8px 12px 8px 12px;position:relative}
+.bdb-c li::before{position:absolute;top:15px;inset-inline-start:12px}
+.bdb-c li b{font-weight:700;font-size:14px;padding-inline-start:16px}
+.bdb-c li small{font-size:12px;line-height:1.35;color:#5A6385;padding-inline-start:16px}
+.bdb-c.c2 li small{color:#B8C6F2}.bdb-c.c1 li small{color:#4A5274}
+.bdb-c li.hl{background:linear-gradient(135deg,#FFF1F2,#FFFFFF);border-color:rgba(253,81,90,.45);box-shadow:0 10px 24px -16px rgba(253,81,90,.7)}
+.bdb-c li.hl::before{background:#FD515A;width:8px;height:8px;top:14px}
+.bdb-c li.hl b{color:#C8202F;font-size:15.5px}
+.bdb-c ul{gap:7px}
+.bdb-c.c2 li.pu{background:linear-gradient(135deg,#6B3FE0,#8B5CF6);border-color:#7C4DFF;box-shadow:0 10px 24px -14px rgba(124,77,255,.8)}
+.bdb-c.c2 li.pu::before{background:#E9DDFF}.bdb-c.c2 li.pu small{color:#E9DDFF}
+.bdb-hd{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:0;min-height:0}
+html[dir=rtl] .bdb-hd{align-items:flex-end}
+.bdb-tag{margin:0 0 2px;order:-1}
+.bdb-w{font-size:clamp(40px,4.6vw,60px)!important;line-height:1.12!important}
+.bdb-rail{margin:10px 0 0!important}
+.bdb-s{margin:0 0 8px!important;font-size:13.5px!important}
+.bdb-c ul{gap:6px!important}
+.bdb-c li{padding:6px 12px!important}.bdb-c li::before{top:13px!important}
+.bdb-c li b{font-size:13.5px!important}.bdb-c li.hl b{font-size:15px!important}
+.bdb-c li small{font-size:11.5px!important;line-height:1.3!important}
+.bdb-sub{font-size:13px!important}
+.bdb-c{position:relative}.bdb-hd{position:static}
+.bdb-tag{position:absolute;top:10px;inset-inline-end:0;margin:0!important}
+html[dir=rtl] .bdb-tag{right:auto;left:0}html[dir=ltr] .bdb-tag{left:auto;right:0}
+.bdb-w{font-size:clamp(40px,4.4vw,56px)!important}
+.bdb-tag{position:static!important;display:inline-block;vertical-align:middle;margin:0 6px!important;padding:2px 7px!important;font-size:8.5px!important}
+/* v4q · rail polish for web / large screens */
+@media (orientation:landscape){
+.rail{height:100dvh!important;max-height:100dvh!important}
+.rail .rl{justify-content:center!important;gap:clamp(2px,.6dvh,8px)!important}
+.rail .rl button{flex:0 0 auto!important;height:clamp(40px,calc((100dvh - 230px) / 11),60px)!important;max-height:none!important}
+}
+@media (min-width:1300px) and (orientation:landscape){
+.rail .rl button{height:clamp(40px,calc((100dvh - 230px) / 11),52px)!important;padding:0 14px!important;font-size:calc(16px*var(--s,1))!important;gap:12px!important}
+.rail .rl button svg{width:22px;height:22px}
+}
+.aw4.cut{position:relative;background:#0B1A5C;overflow:hidden}
+.aw4.cut .awbg{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 100%,#3659F2 0,#0542CC 35%,#0B1A5C 75%)}
+.aw4.cut .awbg::after{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 50% 110%,rgba(255,255,255,.06) 0 2px,transparent 2px 38px)}
+.aw4.cut .awcut{position:relative;flex:1;min-height:0;width:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 18px 30px rgba(5,12,40,.55))}
+.aw4.cut .awbadge{position:absolute;top:14px;inset-inline-end:14px;width:clamp(90px,9vw,130px);z-index:2;filter:drop-shadow(0 4px 12px rgba(0,0,0,.35))}
+.aw4.cut .awyr{position:absolute;top:10px;inset-inline-end:16px;z-index:2;font:200 clamp(48px,5.5vw,76px)/1 var(--num,Poppins);color:rgba(255,255,255,.9);letter-spacing:-.03em}
+.aw4.cut figcaption{position:relative;z-index:2;background:linear-gradient(180deg,rgba(11,26,92,0),rgba(11,26,92,.92) 30%);margin-top:-40px;padding-top:44px!important}
+.aw4.cut .awtag{z-index:3}
 </style>
 <script>(function(){function f(){var w=innerWidth,h=innerHeight,r=Math.min(w/1280,h/800);if(w<h)r=Math.min(w/900,h/1200);var v=Math.max(.82,Math.min(1.45,r));if(w<=800)v=Math.max(.85,Math.min(1,w/430));document.documentElement.style.setProperty('--s',v.toFixed(3))}f();addEventListener('resize',function(){f();if(window.rail&&window.view!==undefined){}});addEventListener('orientationchange',function(){setTimeout(f,150)})})()</script></head>
 <body>
@@ -1513,7 +1564,7 @@ I.awards='<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h
 TITLES.awards=['מרכז ההוקרה','Awards Center'];
 const GAL=()=>(C.gallery||[]).map(g=>g.src);
 V.awards=()=>{const A=ANS();if(!A)return [];const g=GAL();
- const card=a=>a.img?`<figure class="aw4 ph idf stg"><img src="${esc(a.img)}" alt="${T(a.t)}" style="object-position:${esc(a.pos||'50% 50%')}">${a.tag?`<span class="awtag">${T(a.tag)}</span>`:''}<figcaption><b>${T(a.t)}</b><span>${T(a.s)}</span></figcaption></figure>`
+ const card=a=>a.cut?`<figure class="aw4 cut idf stg"><div class="awbg"></div>${a.badge?`<img class="awbadge" src="${esc(a.badge)}" alt="">`:`<span class="awyr">${esc(a.year||'')}</span>`}<img class="awcut" src="${esc(a.cut)}" alt="${T(a.t)}"><span class="awtag">${T(a.tag)}</span><figcaption><b>${T(a.t)}</b><span>${T(a.s)}</span></figcaption></figure>`:a.img?`<figure class="aw4 ph idf stg"><img src="${esc(a.img)}" alt="${T(a.t)}" style="object-position:${esc(a.pos||'50% 50%')}">${a.tag?`<span class="awtag">${T(a.tag)}</span>`:''}<figcaption><b>${T(a.t)}</b><span>${T(a.s)}</span></figcaption></figure>`
   :`<figure class="aw4 ty ${a.tone||'bl'} stg"><div class="bg" style="--n:${String(a.big).length}">${esc(a.big)}</div><figcaption><b>${T(a.t)}</b><span>${T(a.s)}</span>${a.url?`<a class="awurl" href="${esc(a.url)}" target="_blank" rel="noopener" dir="ltr">${esc(a.url.replace(/^https?:\/\//,'').replace(/\/$/,''))} ↗</a>`:''}</figcaption></figure>`;
  const cm=(A.committees||[]).map((x,i)=>`<div class="cm stg" style="--i:${i}"><span class="ix">${String(i+1).padStart(2,'0')}</span><b>${T(x.n)}</b><p>${T(x.t)}</p></div>`).join('');
  return [{cls:'awc',h:`<p class="k">${L('מרכז ההוקרה','Awards Center')}</p>${hd(L('הוקרה מצה״ל','Recognized by the IDF'),L('ומהתעשייה.','and the industry.'))}<div class="aw4g">${A.awards.map(card).join('')}</div>`},
@@ -1540,9 +1591,9 @@ V.pedagogy=()=>{const P=C.pedagogy;if(!P)return [];
  const ST={run:L('פועל','Running'),roll:L('בפריסה','Rolling out'),pilot:L('פיילוט','Pilot'),plan:L('בתכנון','In design')};
  const col=(c,ci)=>`<div class="pcol k${ci}"><div class="pch"><span dir="ltr">${esc(c.k)}</span><b>${T(c.t)}</b><small>${T(c.s)}</small></div>${c.items.map((x,i)=>`<div class="pit stg" style="--i:${i}"><b>${T(x.t)}</b><p>${T(x.d)}</p>${x.g?`<small dir="ltr">${typeof x.g==='string'?esc(x.g):T(x.g)}</small>`:''}</div>`).join('')}</div>`;
  return [
- {cls:'pdg bdb',h:`<p class="k">${L('התפיסה שלנו','Our approach')}</p><h2 class="bdb-h">${L('המסגרת שלנו:','Our frame:')} <b>${L('מי הלומד, מה הוא עושה, ולמי הוא הופך.','who the learner is, what they do, and who they become.')}</b></h2><p class="bdb-src">${L('מתוך המדע התעסוקתי (Wilcock)','From occupational science (Wilcock)')}</p>
+ {cls:'pdg bdb',h:`<div class="bdb-top"><div><p class="k">${L('התפיסה שלנו','Our approach')}</p><h2 class="bdb-h">${T(P.frame.h1)} <b>${T(P.frame.h2)}</b></h2><p class="bdb-sub">${T(P.frame.sub)}</p></div><p class="bdb-src" dir="${lang==='he'?'rtl':'ltr'}">${T(P.frame.ref)}</p></div>
 <div class="bdb-rail" aria-hidden="true"><i></i><b class="n0"></b><b class="n1"></b><b class="n2"></b><em dir="ltr">GROWTH</em></div>
-<div class="bdb-g">${P.cols.map((c,ci)=>`<div class="bdb-c c${ci}"><div class="bdb-w" dir="ltr">${esc(c.k)}.</div><p class="bdb-s">${T(c.s)}</p><ul>${c.items.map((x,i)=>`<li class="stg" style="--i:${i}">${T(x.t)}</li>`).join('')}</ul></div>`).join('')}</div>`},
+<div class="bdb-g">${P.cols.map((c,ci)=>`<div class="bdb-c c${ci}"><div class="bdb-hd"><div class="bdb-w" dir="ltr">${esc(c.k)}.</div></div><p class="bdb-s">${T(c.s)}${c.tag?` <span class="bdb-tag" dir="ltr">${T(c.tag)}</span>`:''}</p><ul>${c.items.map((x,i)=>`<li class="stg${x.hl?' hl':''}${x.pu?' pu':''}" style="--i:${i}"><b>${T(x.t)}</b>${x.d?`<small>${T(x.d)}</small>`:''}</li>`).join('')}</ul></div>`).join('')}</div>`},
  {cls:'pdg',h:`<p class="k">${L('מחקרי העוגן','Anchor research')}</p>${hd(L('על מה','What we'),L('אנחנו נשענים.','stand on.'))}<div class="rsg">${P.research.map((r,i)=>`<div class="rs stg k-${r.k}" style="--i:${i}"><span class="tg" dir="ltr">${esc(r.k)}</span><b>${T(r.n)}</b><p dir="ltr">${esc(r.r)}</p></div>`).join('')}</div>`},
  {cls:'pdg',h:`<div class="hz"><span class="on">2030–2035</span><i></i><span>2035–2040</span></div><p class="k">${L('מה אנחנו קוראים','What we are reading')}</p>${hd(L('הדוחות','The reports'),L('שמכוונים את 2030–2035.','steering 2030–2035.'))}<div class="rpz">${P.reports.map((r,i)=>`<div class="rpx stg" style="--i:${i}"><span class="y" dir="ltr">${esc(r.y)}</span><b ${typeof r.n==='string'?'dir="ltr"':''}>${typeof r.n==='string'?esc(r.n):T(r.n)}</b><p>${T(r.d)}</p></div>`).join('')}</div>`},
  {cls:'pdg',h:`<div class="hz"><span>2030–2035</span><i></i><span class="on">2035–2040</span></div><p class="k">${L('מעבדת המו״פ','The R&D lab')}</p>${hd(L('מה שאנחנו בונים עכשיו,','What we are building now,'),L('בשביל 2035–2040.','for 2035–2040.'))}<div class="lbz">${P.lab.map((x,i)=>`<div class="lbx stg s-${x.s}" style="--i:${i}"><span class="st">${ST[x.s]}</span><b>${typeof x.t==='string'?esc(x.t):T(x.t)}</b><p>${T(x.d)}</p></div>`).join('')}</div>`}]};
