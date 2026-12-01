@@ -1084,6 +1084,11 @@ html[dir=ltr] .sk6l em{font:600 16px/1.2 var(--num,Poppins);letter-spacing:0;tex
 .sk6lt .sk6l-x{font-family:var(--num,Poppins);font-weight:600;opacity:.85}
 .sk6lt .sk6l-s{fill:#4A5274;font-weight:400}
 @media (prefers-reduced-motion:reduce){.sk6lt{animation:none}}
+.aw4g{grid-template-columns:1.3fr 1.3fr 1fr!important}
+.aw4.idf{position:relative;box-shadow:0 0 0 2px #3659F2,0 18px 40px -18px rgba(11,42,143,.55)}
+.awtag{position:absolute;top:12px;inset-inline-start:12px;background:#FD515A;color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em;padding:5px 11px;border-radius:999px}
+.awurl{margin-top:6px;font-size:12.5px;color:#fff;opacity:.85;text-decoration:underline;text-underline-offset:3px;align-self:flex-start}
+@media (max-width:900px),(orientation:portrait){.aw4g{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
 <script>(function(){function f(){var w=innerWidth,h=innerHeight,r=Math.min(w/1280,h/800);if(w<h)r=Math.min(w/900,h/1200);var v=Math.max(.82,Math.min(1.45,r));if(w<=800)v=Math.max(.85,Math.min(1,w/430));document.documentElement.style.setProperty('--s',v.toFixed(3))}f();addEventListener('resize',function(){f();if(window.rail&&window.view!==undefined){}});addEventListener('orientationchange',function(){setTimeout(f,150)})})()</script></head>
 <body>
@@ -1485,10 +1490,10 @@ I.awards='<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h
 TITLES.awards=['מרכז ההוקרה','Awards Center'];
 const GAL=()=>(C.gallery||[]).map(g=>g.src);
 V.awards=()=>{const A=ANS();if(!A)return [];const g=GAL();
- const card=a=>a.img?`<figure class="aw4 ph stg"><img src="${esc(a.img)}" alt="${T(a.t)}" style="object-position:${esc(a.pos||'50% 50%')}"><figcaption><b>${T(a.t)}</b><span>${T(a.s)}</span></figcaption></figure>`
-  :`<figure class="aw4 ty ${a.tone||'bl'} stg"><div class="bg" style="--n:${String(a.big).length}">${esc(a.big)}</div><figcaption><b>${T(a.t)}</b><span>${T(a.s)}</span></figcaption></figure>`;
+ const card=a=>a.img?`<figure class="aw4 ph idf stg"><img src="${esc(a.img)}" alt="${T(a.t)}" style="object-position:${esc(a.pos||'50% 50%')}">${a.tag?`<span class="awtag">${T(a.tag)}</span>`:''}<figcaption><b>${T(a.t)}</b><span>${T(a.s)}</span></figcaption></figure>`
+  :`<figure class="aw4 ty ${a.tone||'bl'} stg"><div class="bg" style="--n:${String(a.big).length}">${esc(a.big)}</div><figcaption><b>${T(a.t)}</b><span>${T(a.s)}</span>${a.url?`<a class="awurl" href="${esc(a.url)}" target="_blank" rel="noopener" dir="ltr">${esc(a.url.replace(/^https?:\/\//,'').replace(/\/$/,''))} ↗</a>`:''}</figcaption></figure>`;
  const cm=(A.committees||[]).map((x,i)=>`<div class="cm stg" style="--i:${i}"><span class="ix">${String(i+1).padStart(2,'0')}</span><b>${T(x.n)}</b><p>${T(x.t)}</p></div>`).join('');
- return [{cls:'awc',h:`<p class="k">${L('מרכז ההוקרה','Awards Center')}</p>${hd(L('הכרה','Recognized'),L('מהמקומות הנכונים.','by the right places.'))}<div class="aw4g">${A.awards.map(card).join('')}</div>`},
+ return [{cls:'awc',h:`<p class="k">${L('מרכז ההוקרה','Awards Center')}</p>${hd(L('הוקרה מצה״ל','Recognized by the IDF'),L('ומהתעשייה.','and the industry.'))}<div class="aw4g">${A.awards.map(card).join('')}</div>`},
   {cls:'awc',h:`<div class="cmw"><div class="cmh"><p class="k">${L('תהליכים וועדות לאומיות','National processes & committees')}</p>${hd(L('בחדרים','In the rooms'),L('שבהם מחליטים.','where it gets decided.'))}<p class="lead">${L('אנשי הצוות שלנו שותפים בתהליכים שמעצבים את חינוך הטכנולוגיה בישראל.','Our team takes part in the processes shaping tech education in Israel.')}</p><div class="cms">${cm}</div></div><div class="cmpx">${g.slice(0,4).map((s,i)=>`<img class="stg" style="--i:${i}" src="${s}" alt="" loading="lazy">`).join('')}</div></div>`}]};
 /* impact: recognition row -> awards center entry + field gallery page */
 {const imp2=V.impact;V.impact=()=>{const p=imp2()||[];if(!p.length)return p;const A=ANS(),g=GAL();
