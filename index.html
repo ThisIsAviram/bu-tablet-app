@@ -1284,7 +1284,7 @@ html.mxon #mxfab,body:has(.sheet.on) #mxfab,body:has(.dlg[open]) #mxfab{opacity:
 .mxplay{position:absolute;left:0;right:0;bottom:22px;margin-inline:auto;width:fit-content;z-index:5;display:flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:8px 20px 8px 8px;background:rgba(255,255,255,.96);color:#182853;font:700 15px 'BU Sans',sans-serif;cursor:pointer;box-shadow:0 20px 50px -16px rgba(0,0,0,.7)}
 .mxplay[hidden]{display:none}.mxplay span{width:38px;height:38px;border-radius:50%;background:#E0303A;color:#fff;display:grid;place-items:center;font-size:14px;padding-left:3px;animation:mxpulse 2.4s ease-out infinite}
 .mxplay.go{background:#182853;color:#fff}
-#mx .mxx{z-index:8;opacity:1!important;pointer-events:auto!important}#mx.popped .mxx{top:calc(3vh + 11px);background:rgba(255,255,255,.14)}.mxsh{padding-left:70px!important}</style>
+#mx .mxx{z-index:8;opacity:1!important;pointer-events:auto!important}#mx.popped .mxx{top:calc(3vh + 11px);background:rgba(255,255,255,.14)}.mxsh{padding-left:70px!important}#mx.mxvid .mxhit{pointer-events:none}#mx.mxvid .mxhit .l,#mx.mxvid .mxhit .r{pointer-events:auto}#mximg{z-index:0}#mxcanva{z-index:1}</style>
 <script>(function(){function f(){var w=innerWidth,h=innerHeight,r=Math.min(w/1280,h/800);if(w<h)r=Math.min(w/900,h/1200);var v=Math.max(.82,Math.min(1.45,r));if(w<=800)v=Math.max(.85,Math.min(1,w/430));document.documentElement.style.setProperty('--s',v.toFixed(3))}f();addEventListener('resize',function(){f();if(window.rail&&window.view!==undefined){}});addEventListener('orientationchange',function(){setTimeout(f,150)})})()</script></head>
 <body>
 <div class="app">
@@ -1803,16 +1803,16 @@ const EMB=new URLSearchParams(location.search).has('embed');if(EMB)document.docu
 const BOB={canva:'https://www.canva.com/design/DAHcfqF8ifE/g_K5tD8pMAWfaewuncrU_A/view?embed',n:11,video:[1],snap:{1:1,2:1,3:1,4:1,5:1,6:1,7:1,8:1,9:1,11:1},
 proofs:{2:'im',3:'yv',4:'th',6:'bu',7:'bu'}};
 const PROOF={im:{v:'awards',img:'assets/brand/award-aka.jpg',k:'What BU brings',t:'The awards behind the 62%',d:'IDF Chief of Staff Prize 2022 and Manpower Directorate Award 2026.'},yv:{v:'projects',dos:'yv',live:'https://memory-search-quest.base44.app/',img:'assets/proj-yv.jpg',k:'Why BU?',t:'Yad Vashem: a real student project',d:'The live AI search teens built on the Yad Vashem archive, and 15 more projects.'},
-th:{v:'thesis',img:'assets/mentor.jpg',k:'Our goals',t:'The graduate profile and the college path',d:'Project work as real evidence. Never an admission promise.'},
+th:{v:'skills-4',img:'assets/mentor.jpg',k:'Our goals',t:'Skills for life, and the path to college',d:'Six durable skills, the graduate they build, and how project work reads to a college.'},
 bu:{v:'beitudi-3',img:'assets/beitudi/lab/l01.jpg',k:'Why a physical center?',t:'Beit Udi, Be\'er Sheva: a center already running',d:'The lab in action: teens, mentors, robots and real hardware.'}};
-const NAMES={impact:'Impact',awards:'Awards',projects:'Projects',thesis:'The thesis',israel:'Israel','beitudi-3':'Beit Udi'};
+const NAMES={'skills-4':'Skills',impact:'Impact',awards:'Awards',projects:'Projects',thesis:'The thesis',israel:'Israel','beitudi-3':'Beit Udi'};
 const MX={p:1,o:false,pop:null,live:true,t:0};
 function mxFab(){if(EMB||document.getElementById('mxfab'))return;const b=document.createElement('button');b.id='mxfab';b.type='button';b.setAttribute('aria-label','BU Manhattan Experience');
 b.innerHTML='<span class="mxr" aria-hidden="true"></span><img src="assets/brand/mark-navy.png" alt=""><span class="t"><b>MANHATTAN</b><i>EXPERIENCE</i></span>';b.onclick=()=>mxOpen(MX.p);document.body.appendChild(b)}
 function mxPages(){return MX.live?Array.from({length:BOB.n},(_,k)=>k+1):Object.keys(BOB.snap).map(Number)}
 function mxOpen(p){if(EMB)return;let M=document.getElementById('mx');if(M)M.remove();M=document.createElement('div');M.id='mx';M.dir='ltr';M.lang='en';M.setAttribute('role','dialog');M.setAttribute('aria-label','BU Manhattan, The Vision');
 MX.o=true;MX.live=navigator.onLine;document.documentElement.classList.add('mxon');
-M.innerHTML=`<div class="mxstage" id="mxstage">${MX.live?`<iframe id="mxcanva" title="BU Manhattan deck" allow="fullscreen; autoplay" src="${BOB.canva}#${p||1}"></iframe>`:`<img id="mximg" alt="" draggable="false">`}<div class="mxhit" id="mxhit"><i class="l"></i><i class="c"></i><i class="r"></i></div></div>
+M.innerHTML=`<div class="mxstage" id="mxstage"><img id="mximg" alt="" draggable="false">${MX.live?`<iframe id="mxcanva" title="BU Manhattan deck" allow="fullscreen; autoplay" src="${BOB.canva}#1"></iframe>`:''}<div class="mxhit" id="mxhit"><i class="l"></i><i class="c"></i><i class="r"></i></div></div>
 <button class="mxic mxx" id="mxx" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <div class="mxcnt" id="mxn"></div>
 <button class="mxa mxp" id="mxprev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="mxa mxnx" id="mxnext" type="button" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -1820,7 +1820,7 @@ M.innerHTML=`<div class="mxstage" id="mxstage">${MX.live?`<iframe id="mxcanva" t
 <div class="mxsheet" id="mxpop"><div class="mxsc"><div class="mxsh"><div><em id="mxpk"></em><b id="mxpt"></b></div><span class="mxsr"><button type="button" id="mxlive" class="mxlv" hidden>Open the live system<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></button><button type="button" id="mxpx"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Back to slide <span id="mxpn"></span></button></span></div><iframe id="mxif" title="BU proof" src="index.html?embed=1&v=projects#projects"></iframe></div></div>`;
 document.body.appendChild(M);
 const fi=M.querySelector('#mxif');fi.addEventListener('load',()=>{fi.dataset.ok=1});
-const cf=M.querySelector('#mxcanva');if(cf){let first=true;cf.addEventListener('load',()=>{if(first){first=false;setTimeout(()=>{try{cf.src=BOB.canva+'#'+MX.p}catch(e){}},700)}M.classList.add('ready')});setTimeout(()=>M.classList.add('ready'),2500)}else M.classList.add('ready');
+const cf=M.querySelector('#mxcanva');if(cf){cf.dataset.at='1';cf.addEventListener('load',()=>{M.classList.add('ready')});setTimeout(()=>M.classList.add('ready'),2500)}else M.classList.add('ready');
 M.querySelector('#mxx').onclick=mxClose;M.querySelector('#mxplay').onclick=()=>{M.classList.add('pass');mxWake();clearTimeout(MX.pf);MX.pf=setTimeout(()=>mxRearm(),8000);const b=M.querySelector('#mxplay');b.classList.add('go');b.querySelector('b').textContent='Now tap the video';clearTimeout(MX.pt);MX.pt=setTimeout(()=>b.hidden=true,2600)};M.querySelector('#mxprev').onclick=()=>mxStep(-1);M.querySelector('#mxnext').onclick=()=>mxStep(1);M.querySelector('#mxpx').onclick=mxUnpop;
 const H=M.querySelector('#mxhit');let x0=null,dx=0;
 H.addEventListener('pointerdown',e=>{x0=e.clientX;dx=0;H.setPointerCapture(e.pointerId)});
@@ -1833,9 +1833,9 @@ try{if(!matchMedia('(display-mode: standalone)').matches&&document.documentEleme
 function mxWake(tog){const M=document.getElementById('mx');if(!M)return;if(tog&&!M.classList.contains('idle')){M.classList.add('idle');return}M.classList.remove('idle');clearTimeout(MX.t);MX.t=setTimeout(()=>{if(!MX.pop&&!M.classList.contains('pass'))M.classList.add('idle')},3000)}
 function mxStep(d){const L=mxPages(),k=L.indexOf(MX.p);mxGo(L[Math.max(0,Math.min(L.length-1,(k<0?0:k)+d))])}
 function mxGo(p){const M=document.getElementById('mx');if(!M)return;const L=mxPages();if(!L.includes(p))p=L[0];MX.p=p;
-const cf=M.querySelector('#mxcanva'),im=M.querySelector('#mximg');
-if(cf){try{cf.src=BOB.canva+'#'+p}catch(e){}}if(im){im.src='assets/bob/p'+String(p).padStart(2,'0')+'.jpg'}
-M.classList.toggle('mxvid',!!cf&&BOB.video.includes(p));M.classList.remove('pass');{const b=M.querySelector('#mxplay');clearTimeout(MX.pt);b.classList.remove('go');b.querySelector('b').textContent='Play the film';b.hidden=!(cf&&BOB.video.includes(p))}
+const cf=M.querySelector('#mxcanva'),im=M.querySelector('#mximg'),useLive=!!cf&&(p===1||!BOB.snap[p]);
+if(useLive){const want=BOB.canva+'#'+p;if(cf.dataset.at!==String(p)){cf.dataset.at=p;try{cf.src=want}catch(e){}}cf.style.visibility='visible';im.style.visibility='hidden'}else{if(cf)cf.style.visibility='hidden';im.src='assets/bob/p'+String(p).padStart(2,'0')+'.jpg';im.style.visibility='visible'}
+M.classList.toggle('mxvid',useLive&&BOB.video.includes(p));M.classList.remove('pass');{const b=M.querySelector('#mxplay');clearTimeout(MX.pt);b.classList.remove('go');b.querySelector('b').textContent='Play the film';b.hidden=true}
 M.querySelector('#mxn').textContent=String(p).padStart(2,'0')+' / '+String(MX.live?BOB.n:L[L.length-1]).padStart(2,'0')+(MX.live?'':' · offline');
 M.querySelector('#mxprev').disabled=p===L[0];M.querySelector('#mxnext').disabled=p===L[L.length-1];mxDock()}
 function mxDock(){const M=document.getElementById('mx'),d=M.querySelector('#mxdock'),q=PROOF[BOB.proofs[MX.p]];
